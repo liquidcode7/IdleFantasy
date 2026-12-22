@@ -37,6 +37,7 @@ import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import android.content.Context
 import com.fantasyidler.R
+import com.fantasyidler.simulator.BladeOil
 import dagger.hilt.android.qualifiers.ApplicationContext
 
 data class WorkerSkillsUiState(
@@ -161,8 +162,12 @@ class WorkerSkillsViewModel @Inject constructor(
         buildCookingRecipes(gameData).filter { it.key !in com.fantasyidler.data.model.ElderContent.COOKING_RECIPES }
     }
     val fletchingRecipes: List<CraftableRecipe> by lazy { buildFletchingRecipes(gameData) }
-    val jewelleryRecipes: List<CraftableRecipe> by lazy { buildCraftingRecipes(gameData) }
-    val herbloreRecipes: List<CraftableRecipe> by lazy { buildHerbloreRecipes(gameData) }
+    val jewelleryRecipes: List<CraftableRecipe> by lazy {
+        buildCraftingRecipes(gameData).filter { workerCanCraft(it.outputKey) }
+    }
+    val herbloreRecipes: List<CraftableRecipe> by lazy {
+        buildHerbloreRecipes(gameData).filter { workerCanCraft(it.outputKey) }
+    }
     val constructionRecipes: List<CraftableRecipe> by lazy { buildConstructionRecipes(gameData) }
 
     // ------------------------------------------------------------------
@@ -444,3 +449,7 @@ class WorkerSkillsViewModel @Inject constructor(
     // ------------------------------------------------------------------
 
 }
+
+/** Workers never make Elder Isle items: no `elder_` pieces and no Elder Blade Oil. */
+internal fun workerCanCraft(outputKey: String): Boolean =
+    !outputKey.startsWith("elder_") && outputKey != BladeOil.ITEM_KEY
