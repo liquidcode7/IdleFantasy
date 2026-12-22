@@ -1055,13 +1055,13 @@
     "display_name": "Arcane Staff",
     "slot": "weapon",
     "combat_style": "magic",
-    "attack_speed": 1.5,
+    "attack_speed": 2.0,
     "description": "A staff recovered from the Arcane Ruins, still humming with contained magical energy from the catastrophe that destroyed the spire above.",
     "attack_bonus": 38,
     "strength_bonus": 0,
     "defense_bonus": 12,
     "magic_attack_bonus": 52,
-    "magic_damage_bonus": 15,
+    "magic_damage_bonus": 6,
     "requirements": {
       "magic": 55
     }
@@ -5356,7 +5356,7 @@
     "strength_bonus": 0,
     "defense_bonus": 6,
     "magic_attack_bonus": 10,
-    "magic_damage_bonus": 4,
+    "magic_damage_bonus": 2,
     "requirements": {
       "magic": 40
     }
@@ -5366,13 +5366,13 @@
     "display_name": "Bloomwood Staff",
     "slot": "weapon",
     "combat_style": "magic",
-    "attack_speed": 1.5,
+    "attack_speed": 2.0,
     "description": "A flowering branch from the Wildgrove that never wilts. Spells bloom from its tip.",
     "attack_bonus": 38,
     "strength_bonus": 0,
     "defense_bonus": 12,
     "magic_attack_bonus": 56,
-    "magic_damage_bonus": 16,
+    "magic_damage_bonus": 3,
     "requirements": {
       "magic": 55
     }
@@ -5387,7 +5387,7 @@
     "strength_bonus": 0,
     "defense_bonus": 8,
     "magic_attack_bonus": 4,
-    "magic_damage_bonus": 2,
+    "magic_damage_bonus": 0,
     "requirements": {}
   },
   "leather_coif": {
