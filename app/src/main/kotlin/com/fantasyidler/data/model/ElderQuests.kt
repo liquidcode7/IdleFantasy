@@ -30,10 +30,15 @@ object ElderQuests {
         val target: Int,
     )
 
-    private val ELDER_PIECES = listOf(
-        "elder_helm", "elder_platebody", "elder_platelegs", "elder_boots",
-        "elder_cape", "elder_shield", "elder_signet_ring", "elder_amulet",
-    )
+    /** Quest target: the melee set has 8 pieces; a complete ranged or magic set also counts as 8. */
+    private const val FULL_SET_TARGET = 8
+
+    /** Progress toward a full Elder set of any one style; a finished set reads as [FULL_SET_TARGET]. */
+    private fun fullSetProgress(inventory: Map<String, Int>): Int {
+        if (ElderContent.hasFullSet(inventory)) return FULL_SET_TARGET
+        val best = ElderContent.ALL_SETS.maxOf { set -> set.count { (inventory[it] ?: 0) >= 1 } }
+        return best.coerceAtMost(FULL_SET_TARGET - 1)
+    }
     private val COASTAL_PIECES = listOf("coastal_helm", "coastal_platebody", "coastal_platelegs", "coastal_boots")
     private val GROVE_PIECES   = listOf("grove_helm", "grove_platebody", "grove_platelegs", "grove_boots")
     private val VOLCANIC_PIECES = listOf("volcanic_helm", "volcanic_platebody", "volcanic_platelegs", "volcanic_boots")
@@ -151,10 +156,10 @@ object ElderQuests {
             roman     = "IV.2",
             actLabel  = "Act IV: The Last Elder",
             title     = "Assemble the Full Elder Set",
-            objective = "Craft all 8 Elder BIS armor pieces. Only a full set can survive the seal.",
+            objective = "Craft a full Elder armor set (melee, ranged or magic). Only a full set can survive the seal.",
             reward    = "The final revelation about the Ritual's true cost.",
-            counter   = { ELDER_PIECES.count { key -> (it.inventory[key] ?: 0) >= 1 } },
-            target    = 8,
+            counter   = { fullSetProgress(it.inventory) },
+            target    = FULL_SET_TARGET,
         ),
         Quest(
             id        = "act4_face_last_elder",

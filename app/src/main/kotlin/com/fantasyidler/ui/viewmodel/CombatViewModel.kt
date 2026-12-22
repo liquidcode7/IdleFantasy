@@ -17,6 +17,7 @@ import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EnemyData
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.SpellData
+import com.fantasyidler.data.model.ElderContent
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.GearPreset
 import com.fantasyidler.data.model.MainStory
@@ -216,11 +217,8 @@ class CombatViewModel @Inject constructor(
         val ELDER_DUNGEON_KEYS = setOf("beach_and_cliffs", "ancient_forest", "volcano_peak", "abyssal_depths")
         /** Elder Isle bosses — same swap treatment. */
         val ELDER_BOSS_KEYS    = setOf("last_elder")
-        /** The 8 Elder BIS pieces. Owning all of them opens the Last Elder fight. */
-        val ELDER_PIECE_KEYS   = setOf(
-            "elder_helm", "elder_platebody", "elder_platelegs", "elder_boots",
-            "elder_cape", "elder_shield", "elder_signet_ring", "elder_amulet",
-        )
+        /** The Elder pieces of all three styles. Owning every piece of any one style set opens the Last Elder fight. */
+        val ELDER_PIECE_KEYS   = ElderContent.ALL_PIECES
     }
 
     /** Enemy keys wanted by active, unclaimed daily/weekly "kill_enemy" quests (target = species, not "any"). */
@@ -410,7 +408,7 @@ class CombatViewModel @Inject constructor(
                 storyBossUnlocked       = MainStory.storyBossUnlocked(flags.storyStarted, flags.storyChapter),
                 totalLevel              = Skills.ALL.sumOf { levels[it] ?: 1 },
                 onElderIsle             = flags.onElderIsle,
-                hasFullElderSet         = ELDER_PIECE_KEYS.all { (inventory[it] ?: 0) >= 1 },
+                hasFullElderSet         = ElderContent.hasFullSet(inventory),
                 isQueueFull             = flags.sessionQueue.size >= playerRepo.maxQueueSize(flags),
                 queuedActivities        = QueuedActivities.from(flags, session),
                 mercPool                = mercRepo.dailyPool(flags),

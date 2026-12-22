@@ -24,6 +24,8 @@ data class ElderPieceRow(
     val key: String,
     val displayName: String,
     val slot: String,
+    /** "melee", "ranged" or "magic": which Elder set this piece belongs to. */
+    val style: String,
     val materials: List<MaterialSlot>,
     val crafted: Boolean,
     val progress: Float,
@@ -60,26 +62,7 @@ class ElderArmorMasterViewModel @Inject constructor(
     private val json: Json,
 ) : ViewModel() {
 
-    private val recipes = listOf(
-        Recipe("elder_helm",        "Elder Helm",      "Head",
-            listOf("starforged_bar" to 5, "starwood_log" to 3, "ancient_sigil" to 5)),
-        Recipe("elder_platebody",   "Elder Platebody", "Body",
-            listOf("starforged_bar" to 8, "starwood_log" to 4, "ancient_sigil" to 5)),
-        Recipe("elder_platelegs",   "Elder Platelegs", "Legs",
-            listOf("starforged_bar" to 7, "starwood_log" to 4, "ancient_sigil" to 5)),
-        Recipe("elder_boots",       "Elder Boots",     "Boots",
-            listOf("starforged_bar" to 4, "starwood_log" to 2, "ancient_sigil" to 5)),
-        Recipe("elder_cape",        "Elder Cape",      "Cape",
-            listOf("abyssal_log"    to 20, "starforged_bar" to 2, "ancient_sigil" to 5)),
-        Recipe("elder_shield",      "Elder Shield",    "Shield",
-            listOf("starforged_bar" to 6, "abyssal_log" to 4, "ancient_sigil" to 5)),
-        Recipe("elder_signet_ring", "Elder Ring",      "Ring",
-            listOf("starforged_bar" to 3, "elder_ruby"  to 1, "ancient_sigil" to 5)),
-        Recipe("elder_amulet",      "Elder Amulet",    "Necklace",
-            listOf("starforged_bar" to 3, "elder_sapphire" to 1, "ancient_sigil" to 5)),
-    )
-
-    private data class Recipe(val key: String, val displayName: String, val slot: String, val materials: List<Pair<String, Int>>)
+    private val recipes = ELDER_RECIPES
 
     private val recipeByKey = recipes.associateBy { it.key }
 
@@ -90,6 +73,10 @@ class ElderArmorMasterViewModel @Inject constructor(
         "ancient_sigil"  to "Ancient Sigil",
         "elder_ruby"     to "Elder Ruby",
         "elder_sapphire" to "Elder Sapphire",
+        "elder_emerald"  to "Elder Emerald",
+        "elder_essence"  to "Elder Essence",
+        "wyvern_hide"    to "Wyvern Hide",
+        "shadow_silk"    to "Shadow Silk",
     )
 
     /** Sigil stones the player can embed. Reuses the existing Elder gem items as stones. */
@@ -133,10 +120,11 @@ class ElderArmorMasterViewModel @Inject constructor(
                 key           = r.key,
                 displayName   = r.displayName,
                 slot          = r.slot,
+                style         = r.style,
                 materials     = mats,
-                crafted       = (inv[r.key] ?: 0) >= 1,
+                crafted       = isCrafted(inv, r.key),
                 progress      = if (totalReq == 0) 0f else totalOwned.toFloat() / totalReq,
-                canCraft      = mats.all { it.met } && (inv[r.key] ?: 0) == 0,
+                canCraft      = mats.all { it.met } && !isCrafted(inv, r.key),
                 embeddedSigil = embedded[r.key],
             )
         }
@@ -200,3 +188,68 @@ class ElderArmorMasterViewModel @Inject constructor(
 
     fun snackbarConsumed() { _snack.value = null }
 }
+
+const val ELDER_STYLE_MELEE  = "melee"
+const val ELDER_STYLE_RANGED = "ranged"
+const val ELDER_STYLE_MAGIC  = "magic"
+
+/** One Elder piece the Armor Master offers. [materials] must match the game's recipe JSON. */
+internal data class ElderRecipe(
+    val key: String,
+    val displayName: String,
+    val slot: String,
+    val style: String,
+    val materials: List<Pair<String, Int>>,
+)
+
+/**
+ * Elder recipes, grouped by style. Melee pieces mirror recipes/smithing.json; ranged and
+ * magic pieces mirror recipes/crafting.json (ElderArmorMasterRecipesTest keeps them equal).
+ */
+internal val ELDER_RECIPES: List<ElderRecipe> = listOf(
+    ElderRecipe("elder_helm",        "Elder Helm",      "Head",     ELDER_STYLE_MELEE,
+        listOf("starforged_bar" to 5, "starwood_log" to 3, "ancient_sigil" to 5)),
+    ElderRecipe("elder_platebody",   "Elder Platebody", "Body",     ELDER_STYLE_MELEE,
+        listOf("starforged_bar" to 8, "starwood_log" to 4, "ancient_sigil" to 5)),
+    ElderRecipe("elder_platelegs",   "Elder Platelegs", "Legs",     ELDER_STYLE_MELEE,
+        listOf("starforged_bar" to 7, "starwood_log" to 4, "ancient_sigil" to 5)),
+    ElderRecipe("elder_boots",       "Elder Boots",     "Boots",    ELDER_STYLE_MELEE,
+        listOf("starforged_bar" to 4, "starwood_log" to 2, "ancient_sigil" to 5)),
+    ElderRecipe("elder_cape",        "Elder Cape",      "Cape",     ELDER_STYLE_MELEE,
+        listOf("abyssal_log" to 20, "starforged_bar" to 2, "ancient_sigil" to 5)),
+    ElderRecipe("elder_shield",      "Elder Shield",    "Shield",   ELDER_STYLE_MELEE,
+        listOf("starforged_bar" to 6, "abyssal_log" to 4, "ancient_sigil" to 5)),
+    ElderRecipe("elder_signet_ring", "Elder Ring",      "Ring",     ELDER_STYLE_MELEE,
+        listOf("starforged_bar" to 3, "elder_ruby" to 1, "ancient_sigil" to 5)),
+    ElderRecipe("elder_amulet",      "Elder Amulet",    "Necklace", ELDER_STYLE_MELEE,
+        listOf("starforged_bar" to 3, "elder_sapphire" to 1, "ancient_sigil" to 5)),
+
+    ElderRecipe("elder_coif",          "Elder Coif",        "Head",     ELDER_STYLE_RANGED,
+        listOf("wyvern_hide" to 5, "elder_essence" to 3, "ancient_sigil" to 5)),
+    ElderRecipe("elder_hide_body",     "Elder Hide Body",   "Body",     ELDER_STYLE_RANGED,
+        listOf("wyvern_hide" to 8, "elder_essence" to 4, "ancient_sigil" to 5)),
+    ElderRecipe("elder_chaps",         "Elder Chaps",       "Legs",     ELDER_STYLE_RANGED,
+        listOf("wyvern_hide" to 7, "elder_essence" to 4, "ancient_sigil" to 5)),
+    ElderRecipe("elder_hide_boots",    "Elder Hide Boots",  "Boots",    ELDER_STYLE_RANGED,
+        listOf("wyvern_hide" to 4, "elder_essence" to 2, "ancient_sigil" to 5)),
+    ElderRecipe("elder_ranger_ring",   "Elder Ranger Ring", "Ring",     ELDER_STYLE_RANGED,
+        listOf("starforged_bar" to 3, "elder_emerald" to 1, "ancient_sigil" to 5)),
+    ElderRecipe("elder_ranger_amulet", "Elder Ranger Amulet", "Necklace", ELDER_STYLE_RANGED,
+        listOf("starforged_bar" to 3, "elder_emerald" to 1, "ancient_sigil" to 5)),
+
+    ElderRecipe("elder_hood",          "Elder Hood",        "Head",     ELDER_STYLE_MAGIC,
+        listOf("shadow_silk" to 5, "elder_essence" to 3, "ancient_sigil" to 5)),
+    ElderRecipe("elder_robe_top",      "Elder Robe Top",    "Body",     ELDER_STYLE_MAGIC,
+        listOf("shadow_silk" to 8, "elder_essence" to 4, "ancient_sigil" to 5)),
+    ElderRecipe("elder_robe_bottom",   "Elder Robe Bottom", "Legs",     ELDER_STYLE_MAGIC,
+        listOf("shadow_silk" to 7, "elder_essence" to 4, "ancient_sigil" to 5)),
+    ElderRecipe("elder_mage_boots",    "Elder Mage Boots",  "Boots",    ELDER_STYLE_MAGIC,
+        listOf("shadow_silk" to 4, "elder_essence" to 2, "ancient_sigil" to 5)),
+    ElderRecipe("elder_mage_ring",     "Elder Mage Ring",   "Ring",     ELDER_STYLE_MAGIC,
+        listOf("starforged_bar" to 3, "elder_sapphire" to 1, "ancient_sigil" to 5)),
+    ElderRecipe("elder_mage_amulet",   "Elder Mage Amulet", "Necklace", ELDER_STYLE_MAGIC,
+        listOf("starforged_bar" to 3, "elder_sapphire" to 1, "ancient_sigil" to 5)),
+)
+
+/** True when [inventory] holds at least one of exactly [key]. Per piece key, never per slot. */
+internal fun isCrafted(inventory: Map<String, Int>, key: String): Boolean = (inventory[key] ?: 0) >= 1

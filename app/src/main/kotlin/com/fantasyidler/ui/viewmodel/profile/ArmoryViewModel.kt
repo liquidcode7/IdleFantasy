@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fantasyidler.R
 import com.fantasyidler.data.json.EquipmentData
+import com.fantasyidler.data.model.ElderContent
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.CarnivalRepository
@@ -258,7 +259,7 @@ class ArmoryViewModel @Inject constructor(
             "elder_helm",   "elder_platebody",   "elder_platelegs",   "elder_boots",
             "elder_cape",   "elder_shield",      "elder_signet_ring", "elder_amulet",
             "ancient_signet",
-        )
+        ) + ElderContent.RANGED_SET + ElderContent.MAGIC_SET
 
         fun formatChancePct(chance: Double): String {
             if (chance >= 1.0) return "Always"

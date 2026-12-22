@@ -35,4 +35,26 @@ object ElderContent {
         "elder_volcano_scramble",
         "elder_abyssal_ascent",
     )
+
+    /** The Elder armour sets, by combat style. Melee is the original 8-piece set. */
+    val MELEE_SET = listOf(
+        "elder_helm", "elder_platebody", "elder_platelegs", "elder_boots",
+        "elder_cape", "elder_shield", "elder_signet_ring", "elder_amulet",
+    )
+    val RANGED_SET = listOf(
+        "elder_coif", "elder_hide_body", "elder_chaps", "elder_hide_boots",
+        "elder_ranger_ring", "elder_ranger_amulet",
+    )
+    val MAGIC_SET = listOf(
+        "elder_hood", "elder_robe_top", "elder_robe_bottom", "elder_mage_boots",
+        "elder_mage_ring", "elder_mage_amulet",
+    )
+    val ALL_SETS: List<List<String>> = listOf(MELEE_SET, RANGED_SET, MAGIC_SET)
+
+    /** Every Elder armour piece, all three styles. */
+    val ALL_PIECES: Set<String> = ALL_SETS.flatten().toSet()
+
+    /** True when [inventory] holds every piece of at least one Elder set (any one style). */
+    fun hasFullSet(inventory: Map<String, Int>): Boolean =
+        ALL_SETS.any { set -> set.all { (inventory[it] ?: 0) >= 1 } }
 }

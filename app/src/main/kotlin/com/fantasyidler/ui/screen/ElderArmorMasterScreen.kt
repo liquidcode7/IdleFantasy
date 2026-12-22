@@ -46,6 +46,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
+import com.fantasyidler.ui.viewmodel.ELDER_STYLE_MAGIC
+import com.fantasyidler.ui.viewmodel.ELDER_STYLE_MELEE
+import com.fantasyidler.ui.viewmodel.ELDER_STYLE_RANGED
 import com.fantasyidler.ui.viewmodel.ElderArmorMasterViewModel
 import com.fantasyidler.ui.viewmodel.ElderPieceRow
 
@@ -252,15 +255,26 @@ private fun SigilEmbedderCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(10.dp))
-            rows.forEach { row ->
-                SigilSocketRow(
-                    row            = row,
-                    stoneNameOf    = stoneNameOf,
-                    stoneEffectOf  = stoneEffectOf,
-                    onEmbedTapped  = onEmbedTapped,
-                    onRemoveTapped = onRemoveTapped,
+            listOf(ELDER_STYLE_MELEE, ELDER_STYLE_RANGED, ELDER_STYLE_MAGIC).forEach { style ->
+                val styleRows = rows.filter { it.style == style }
+                if (styleRows.isEmpty()) return@forEach
+                Text(
+                    text       = stringResource(styleLabelRes(style)),
+                    style      = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color      = MaterialTheme.colorScheme.primary,
                 )
                 Spacer(Modifier.height(6.dp))
+                styleRows.forEach { row ->
+                    SigilSocketRow(
+                        row            = row,
+                        stoneNameOf    = stoneNameOf,
+                        stoneEffectOf  = stoneEffectOf,
+                        onEmbedTapped  = onEmbedTapped,
+                        onRemoveTapped = onRemoveTapped,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                }
             }
         }
     }
@@ -325,4 +339,10 @@ private fun SigilSocketRow(
             }
         }
     }
+}
+
+private fun styleLabelRes(style: String): Int = when (style) {
+    ELDER_STYLE_RANGED -> R.string.label_ranged_style
+    ELDER_STYLE_MAGIC  -> R.string.label_magic_style
+    else               -> R.string.label_melee
 }
