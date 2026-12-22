@@ -1,8 +1,10 @@
 # Combat styles: one curve, and everyone pays at the top
 
-Hi Tristin. I play Idle Fantasy as a wizard, and I've enjoyed it a lot. This is a write-up of something that bugged me the whole way up, what I found when I measured it, and a branch that fixes it. The short version: I can't have my wizard fantasy and eat it too.
+Hi Tristin. While playing Idle Fantasy, I got the sense that magic isn't as good as the other combat styles. That hunch is my whole contribution here.
 
-The patch notes come first if you just want to skim. The story, the numbers and the reasoning follow, starting at [What I noticed](#what-i-noticed).
+**I used AI for the rest.** Claude, Anthropic's AI model, running in Claude Code, did the measuring, found the causes, designed the changes, and wrote the code, the tests and this document. I'm not claiming any of that as my own work. Please review it with that in mind. The automated tests pass, but nobody has played these changes on a device yet.
+
+The patch notes come first if you just want to skim. The numbers and the reasoning follow, starting at [What prompted this](#what-prompted-this).
 
 ## Patch notes
 
@@ -48,19 +50,17 @@ The patch notes come first if you just want to skim. The story, the numbers and 
 
 The smaller nerfs and trade-offs are in [Things you might not like](#things-you-might-not-like).
 
-## What I noticed
+## What prompted this
 
-Leveling a mage feels amazing. My spells out-damaged melee in all but two dungeons, from level 1 to 99. Then I got to the Elder era, and on the Tower and against bosses my wizard did about half of what a melee character in the same seat would do.
+It started with a feeling that magic falls behind. Claude measured it, and the picture is more mixed than that.
 
-So magic doesn't scale. It's too strong while leveling and falls apart at the top, which is exactly backwards for a class whose whole fantasy is "studies hard, becomes terrifying".
+Magic is actually ahead while leveling: when it pays runes, it out-damages melee in all but two dungeons. In the Elder era that flips. On the Tower and against bosses, magic does about half of what melee does with equivalent gear. It's too strong early and too weak at the top.
 
 Ranged has it worse. It trails melee for most of the game, gets a short good window in the level 82 to 99 dungeons, and then lands at about half of melee on the Tower and against every boss, same as magic.
 
-I wanted to know if that was just my gear, so I measured it.
+## What was measured
 
-## What I measured
-
-I wrote a harness that runs the game's own `CombatSimulator` and `MagicDamage` code against the shipped JSON. For every dungeon, it builds each style's best setup a player could own at that level, then takes expected DPS against that dungeon's spawn table. It does the same on Tower floors 1, 100, 250, 500 and 1000, and against all 16 bosses, with level 99 Elder-era gear and with fully enchanted gear. Everything below is "style DPS as a share of melee DPS at the same stage", with no potions. The raw rows are in [`docs/combat-balance/baseline/`](docs/combat-balance/baseline/).
+Claude wrote a test harness that runs the game's own `CombatSimulator` and `MagicDamage` code against the shipped JSON. For every dungeon, it builds each style's best setup a player could own at that level, then takes expected DPS against that dungeon's spawn table. It does the same on Tower floors 1, 100, 250, 500 and 1000, and against all 16 bosses, with level 99 Elder-era gear and with fully enchanted gear. Everything below is "style DPS as a share of melee DPS at the same stage", with no potions. The raw rows are in [`docs/combat-balance/baseline/`](docs/combat-balance/baseline/).
 
 **Dungeons, today.** Median across the dungeons in each level group:
 
@@ -96,7 +96,7 @@ It comes down to the formula, the gear and the enchants.
 
 Ranged also had its strength in the bow instead of the armor, so it scaled with whatever bow you had and not much else.
 
-## The rule I'd propose
+## The proposed rule
 
 Melee is easy to pick up. You swing a sword and it works, so melee should lead early.
 
@@ -114,7 +114,7 @@ As bands, all against melee at the same stage (these live in `BalanceBands.kt`):
 | 71–99, Tower Elder and enchanted | 103–117% | 93–107% |
 | Bosses (kill time vs melee) | 80–105% | |
 
-Each dungeon level group passes when the median dungeon is inside the band and every single dungeon is within 12 points of it. Dungeons at the same level have different defenses, so some favor one style. I like that about the game and didn't want to sand it off. The median keeps the curve honest. Levels 1 to 5 aren't banded, because a 1-point change on a max hit of 3 moves the ratio by 30%. There the test only checks that melee stays ahead.
+Each dungeon level group passes when the median dungeon is inside the band and every single dungeon is within 12 points of it. Dungeons at the same level have different defenses, so some favor one style. That variety is part of the game, so the bands leave room for it. The median keeps the curve honest. Levels 1 to 5 aren't banded, because a 1-point change on a max hit of 3 moves the ratio by 30%. There the test only checks that melee stays ahead.
 
 ## What changes
 
@@ -147,7 +147,7 @@ Each dungeon level group passes when the median dungeon is inside the band and e
 | 60–70 | 79.7% → 98.2% | 125.2% → 97.6% | 102.5% → 86.9% |
 | 71–99 | 123.7% → 109.8% | 144.0% → 103.7% | 116.3% → 97.7% |
 
-With each style's best potion the medians move by at most 3 points and stay in band. At 60–70 ranged and rune magic sit just under melee, and from 71 they're ahead. Single dungeons still vary: magic paying runes runs from 75.0% of melee in the Spider Den to 116.6% at Volcano Peak, which is the per-dungeon variety I mentioned.
+With each style's best potion the medians move by at most 3 points and stay in band. At 60–70 ranged and rune magic sit just under melee, and from 71 they're ahead. Single dungeons still vary: magic paying runes runs from 75.0% of melee in the Spider Den to 116.6% at Volcano Peak, which is the per-dungeon variety mentioned above.
 
 **Tower floor 250**, no potions:
 
@@ -166,10 +166,10 @@ Every number here is in [`docs/combat-balance/APPENDIX.md`](docs/combat-balance/
 
 ## Things you might not like
 
-I'd rather you hear these from me than find them.
+These are the trade-offs, so you don't have to find them yourself.
 
-- Mage at levels 1 to 5 drops from 107–263% of melee to 36–53%. That's the wind strike cut (3 → 1) and the new formula. Everyone sits on a max hit of 1 to 3 there, so there's no middle ground: wind strike at 2 would put a level 1 mage at 100–106% of melee, and the test that keeps melee ahead at levels 1 to 5 forbids that. Ranged still has no setup before level 6, so I didn't tune for it.
-- Staff of Blood, the arcane staff and the bloomwood staff go from 1.5s to 2.0s attacks and lose some magic damage (15 → 12, 15 → 6 and 16 → 3). Their accuracy is unchanged. I couldn't find a way to keep the speed without them dwarfing everything around them.
+- Mage at levels 1 to 5 drops from 107–263% of melee to 36–53%. That's the wind strike cut (3 → 1) and the new formula. Everyone sits on a max hit of 1 to 3 there, so there's no middle ground: wind strike at 2 would put a level 1 mage at 100–106% of melee, and the test that keeps melee ahead at levels 1 to 5 forbids that. Ranged still has no setup before level 6, so it wasn't tuned for.
+- Staff of Blood, the arcane staff and the bloomwood staff go from 1.5s to 2.0s attacks and lose some magic damage (15 → 12, 15 → 6 and 16 → 3). Their accuracy is unchanged. No damage value kept the faster speed without them dwarfing everything around them.
 - Glacial Longbow becomes a maple-tier sidegrade: ranged accuracy 82 → 40, strength 56 → 5, and 1.8s → 2.0s attacks. The level requirement stays at 55 so nobody who owns it loses it.
 - Magic Longbow loses strength (60 → 18) and keeps its 92 accuracy. Most bows lose strength for the same reason, since it moved into hides. Someone using a shortbow without hides will do less damage than before. Bow and staff accuracy mostly went up: oak bow 9 → 28, maple shortbow 29 → 41, Tower Crossbow 78 → 100, staff of air 5 → 10, and the basic staff gets 12 where it had none.
 - Existing Power enchant rolls stay on their items, but a Power roll is a percentage of the item's own bonus. Ranged strength moved from bows to hides (elven shortbow 55 → 5, yew shortbow 34 → 5, Magic Longbow 60 → 18), so a Power roll on a bow is now worth much less, and one on hides or robes is worth more than it was. Someone who spent their best scrolls on a bow will feel that.
@@ -181,7 +181,7 @@ I'd rather you hear these from me than find them.
 - New strings are English only, and the new items reuse existing icons.
 - `LightArmorTest` now expects 64 hide and robe recipes instead of 56 (the two new 4-piece Elder sets), and its material check also reads dungeon rare drops, because ancient sigils come from the Elder Isle dungeons' rare drops. Those are the only changes to existing tests.
 
-## How I tested it, and how to rerun it
+## How it was tested, and how to rerun it
 
 The band checks are ordinary unit tests in `CombatBalanceBandsTest`, so they run with everything else:
 
@@ -197,9 +197,9 @@ BALANCE_SWEEP=1 ./gradlew cleanTestDebugUnitTest testDebugUnitTest --tests '*Com
 
 That writes the CSVs, `APPENDIX.md` and the SVG charts to `app/build/balance/`. The ones in `docs/combat-balance/` are copies. Every check runs twice, once with no potions and once with each style's best potion. The `cleanTestDebugUnitTest` is there because Gradle otherwise treats the test task as up to date and skips the sweep.
 
-`:app:compileReleaseKotlin` passes. I couldn't run `assembleRelease` without your keystore.
+`:app:compileReleaseKotlin` passes. `assembleRelease` wasn't run, because it needs your keystore.
 
-## What I left alone, and the knobs
+## What was left alone, and the knobs
 
 Melee's existing gear is untouched. It's the yardstick. The new runite ruby jewelry gives melee a crafted top tier like the others, and a test keeps melee's best-in-slot from rising more than 5%. Ranged's formula didn't change either; its problem was gear. Prestige, race bonuses and existing potion recipes are as they were. No save migrations, and no item keys were renamed.
 
@@ -214,4 +214,4 @@ If the feel is off, these are the dials:
 
 Item stats are plain data in `equipment.json` and the recipe files. Change a number, rerun the sweep, and the charts show where it landed.
 
-Thanks for reading this far. Happy to change any of it.
+Thanks for reading this far. Any of it can change.
