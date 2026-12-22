@@ -17,7 +17,7 @@ import java.util.Locale
  * [DUNGEON_ENVELOPE]. Tower stages are still checked one by one against the band.
  *
  * The enchanted-vs-Elder check compares each style's primary loadout in the two endgame tiers;
- * for ranged the Elder tier wears the Elder hide set (Task 7). Task 8 does the same for the robes.
+ * the Elder tier wears the Elder hide set for ranged (Task 7) and the Elder robes for magic (Task 8).
  */
 @Ignore("enabled in Task 9 once tuning lands")
 class CombatBalanceBandsTest {

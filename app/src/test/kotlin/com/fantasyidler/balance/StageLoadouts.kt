@@ -245,7 +245,10 @@ object StageLoadouts {
     private val wyvernhide = listOf("wyvernhide_coif", "wyvernhide_body", "wyvernhide_chaps", "wyvernhide_boots")
     private val elderHide = listOf("elder_coif", "elder_hide_body", "elder_chaps", "elder_hide_boots",
         "elder_ranger_amulet", "elder_ranger_ring")
+    private val elderRobes = listOf("elder_hood", "elder_robe_top", "elder_robe_bottom", "elder_mage_boots",
+        "elder_mage_amulet", "elder_mage_ring")
     private val elderJewelry = listOf("elder_shield", "amulet_of_the_void", "midas_band", "tower_cape", "ancient_signet")
+    private val runiteSapphire = listOf("runite_sapphire_necklace", "runite_sapphire_ring", "tower_cape", "ancient_signet")
 
     /**
      * The old harness's level-99 tiers: [ELDER] (maxed heirlooms, Elder armor, unenchanted) and
@@ -254,27 +257,29 @@ object StageLoadouts {
      * Ranged: the Elder tier wears the Elder hide set and its jewelry; the enchanted tier is
      * enchanted wyvernhide and the top crafted (runite emerald) jewelry on the Tower Crossbow,
      * the ranged counterpart of melee's raid Void Reaver (no crafted bow can carry the tier).
+     * Magic mirrors ranged: the Elder tier wears the Elder robes and their jewelry on the heirloom
+     * staff (the Void Staff row is the free-rune line); the enchanted tier is enchanted celestial
+     * and the top crafted (runite sapphire) jewelry on the Kraken's trident.
      */
     fun endgameTiers(data: BalanceData, withPotions: Boolean): Map<String, List<Loadout>> {
         val tiers = mapOf(
             ELDER to listOf(
                 Loadout("melee", MAX_LEVEL, listOf("heirloom_greathammer") + elderPlate + elderJewelry),
                 Loadout("ranged", MAX_LEVEL, listOf("heirloom_longbow") + elderHide + listOf("tower_cape", "ancient_signet"), arrow = "runite_arrow"),
-                Loadout("magic", MAX_LEVEL, listOf("heirloom_staff") + celestial + elderJewelry, spell = "blood_wave", paysRunes = true),
+                Loadout("magic", MAX_LEVEL, listOf("heirloom_staff") + elderRobes + listOf("tower_cape", "ancient_signet"), spell = "blood_wave", paysRunes = true),
                 Loadout("magic", MAX_LEVEL, listOf("heirloom_staff") + elderPlate + elderJewelry, spell = "blood_wave", paysRunes = true),
-                Loadout("magic", MAX_LEVEL, listOf("void_staff") + celestial + elderJewelry, spell = "blood_wave"),
+                Loadout("magic", MAX_LEVEL, listOf("void_staff") + elderRobes + listOf("tower_cape", "ancient_signet"), spell = "blood_wave"),
             ),
             ENCHANTED to listOf(
                 Loadout("melee", MAX_LEVEL, listOf("void_reaver", "volcanic_helm", "volcanic_platebody", "volcanic_platelegs", "volcanic_boots",
                     "amulet_of_the_void", "ring_of_flame", "tower_cape", "ancient_signet"), enchanted = true),
                 Loadout("ranged", MAX_LEVEL, listOf("tower_crossbow") + wyvernhide +
                     listOf("runite_emerald_necklace", "runite_emerald_ring", "tower_cape", "ancient_signet"), enchanted = true, arrow = "runite_arrow"),
-                Loadout("magic", MAX_LEVEL, listOf("trident_of_the_seas") + celestial +
-                    listOf("amulet_of_the_void", "kraken_tentacle", "tower_cape", "ancient_signet"), enchanted = true, spell = "blood_wave", paysRunes = true),
-                Loadout("magic", MAX_LEVEL, listOf("heirloom_staff") + celestial +
-                    listOf("amulet_of_the_void", "kraken_tentacle", "tower_cape", "ancient_signet"), enchanted = true, spell = "blood_wave", paysRunes = true),
-                Loadout("magic", MAX_LEVEL, listOf("void_staff") + celestial +
-                    listOf("amulet_of_the_void", "kraken_tentacle", "tower_cape", "ancient_signet"), enchanted = true, spell = "blood_wave"),
+                Loadout("magic", MAX_LEVEL, listOf("trident_of_the_seas") + celestial + runiteSapphire,
+                    enchanted = true, spell = "blood_wave", paysRunes = true),
+                Loadout("magic", MAX_LEVEL, listOf("heirloom_staff") + celestial + runiteSapphire,
+                    enchanted = true, spell = "blood_wave", paysRunes = true),
+                Loadout("magic", MAX_LEVEL, listOf("void_staff") + celestial + runiteSapphire, enchanted = true, spell = "blood_wave"),
             ),
         )
         if (!withPotions) return tiers

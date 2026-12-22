@@ -1094,7 +1094,7 @@
     "strength_bonus": 0,
     "defense_bonus": 12,
     "magic_attack_bonus": 72,
-    "magic_damage_bonus": 20,
+    "magic_damage_bonus": 50,
     "requirements": {
       "magic": 70
     }
@@ -1110,7 +1110,7 @@
     "strength_bonus": 0,
     "defense_bonus": 15,
     "magic_attack_bonus": 95,
-    "magic_damage_bonus": 28,
+    "magic_damage_bonus": 110,
     "infinite_runes": "all",
     "requirements": {
       "magic": 75
@@ -1127,7 +1127,7 @@
     "strength_bonus": 0,
     "defense_bonus": 15,
     "magic_attack_bonus": 88,
-    "magic_damage_bonus": 25,
+    "magic_damage_bonus": 105,
     "requirements": {
       "magic": 85
     }
@@ -2252,6 +2252,32 @@
     "magic_damage_bonus": 8,
     "requirements": {}
   },
+  "runite_sapphire_ring": {
+    "name": "runite_sapphire_ring",
+    "display_name": "Runite Sapphire Ring",
+    "slot": "ring",
+    "combat_style": "magic",
+    "description": "A runite ring set with a sapphire. Enhances magic.",
+    "attack_bonus": 4,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "magic_attack_bonus": 15,
+    "magic_damage_bonus": 10,
+    "requirements": {}
+  },
+  "runite_sapphire_necklace": {
+    "name": "runite_sapphire_necklace",
+    "display_name": "Runite Sapphire Necklace",
+    "slot": "necklace",
+    "combat_style": "magic",
+    "description": "A runite necklace set with a sapphire. Enhances magic.",
+    "attack_bonus": 5,
+    "strength_bonus": 0,
+    "defense_bonus": 6,
+    "magic_attack_bonus": 20,
+    "magic_damage_bonus": 18,
+    "requirements": {}
+  },
   "platinum_emerald_necklace": {
     "name": "platinum_emerald_necklace",
     "display_name": "Platinum Emerald Necklace",
@@ -2838,7 +2864,7 @@
     "ranged_attack_bonus": 14,
     "ranged_strength_bonus": 14,
     "magic_attack_bonus": 12,
-    "magic_damage_bonus": 5
+    "magic_damage_bonus": 15
   },
   "mining_cape": {
     "name": "mining_cape",
@@ -4815,12 +4841,12 @@
     "strength_bonus": 0,
     "defense_bonus": 0,
     "magic_attack_bonus": 132,
-    "magic_damage_bonus": 38,
+    "magic_damage_bonus": 120,
     "requirements": {},
     "heirloom_skill": "magic",
     "heirloom_base": {
       "magic_attack_bonus": 12,
-      "magic_damage_bonus": 4
+      "magic_damage_bonus": 12
     }
   },
   "midas_band": {
@@ -5145,6 +5171,84 @@
     "ranged_strength_bonus": 15,
     "requirements": {}
   },
+  "elder_hood": {
+    "name": "elder_hood",
+    "display_name": "Elder Hood",
+    "slot": "head",
+    "combat_style": "magic",
+    "description": "The Elders' casting hood. Shadow silk steeped in elder essence.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 60,
+    "magic_attack_bonus": 15,
+    "magic_damage_bonus": 30,
+    "requirements": {}
+  },
+  "elder_robe_top": {
+    "name": "elder_robe_top",
+    "display_name": "Elder Robe Top",
+    "slot": "body",
+    "combat_style": "magic",
+    "description": "Sigil-stitched robes that hum when a spell is drawn.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 105,
+    "magic_attack_bonus": 15,
+    "magic_damage_bonus": 30,
+    "requirements": {}
+  },
+  "elder_robe_bottom": {
+    "name": "elder_robe_bottom",
+    "display_name": "Elder Robe Bottom",
+    "slot": "legs",
+    "combat_style": "magic",
+    "description": "Elder-woven robes, light as smoke and twice as warm.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 95,
+    "magic_attack_bonus": 15,
+    "magic_damage_bonus": 25,
+    "requirements": {}
+  },
+  "elder_mage_boots": {
+    "name": "elder_mage_boots",
+    "display_name": "Elder Mage Boots",
+    "slot": "boots",
+    "combat_style": "magic",
+    "description": "Soft boots from the isle's spellwrights. Isle-woven.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 55,
+    "magic_attack_bonus": 15,
+    "magic_damage_bonus": 20,
+    "requirements": {}
+  },
+  "elder_mage_ring": {
+    "name": "elder_mage_ring",
+    "display_name": "Elder Mage Ring",
+    "slot": "ring",
+    "combat_style": "magic",
+    "description": "A sapphire from the isle, set to steady the casting hand.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 20,
+    "magic_attack_bonus": 20,
+    "magic_damage_bonus": 20,
+    "requirements": {}
+  },
+  "elder_mage_amulet": {
+    "name": "elder_mage_amulet",
+    "display_name": "Elder Mage Amulet",
+    "slot": "necklace",
+    "combat_style": "magic",
+    "description": "An Elder sapphire on a starforged chain. Spells lean toward it.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 15,
+    "magic_attack_bonus": 25,
+    "magic_damage_bonus": 20,
+    "requirements": {}
+  },
   "ancient_signet": {
     "name": "ancient_signet",
     "display_name": "Ancient Signet",
@@ -5156,6 +5260,8 @@
     "defense_bonus": 25,
     "ranged_attack_bonus": 25,
     "ranged_strength_bonus": 30,
+    "magic_attack_bonus": 25,
+    "magic_damage_bonus": 20,
     "requirements": {}
   },
   "sunstone_ring": {

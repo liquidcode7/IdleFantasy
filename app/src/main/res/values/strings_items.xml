@@ -429,6 +429,10 @@
     <string name="item_platinum_sapphire_ring_desc">A platinum ring set with a sapphire.</string>
     <string name="item_platinum_sapphire_necklace_name">Platinum Sapphire Necklace</string>
     <string name="item_platinum_sapphire_necklace_desc">A platinum necklace set with a sapphire.</string>
+    <string name="item_runite_sapphire_ring_name">Runite Sapphire Ring</string>
+    <string name="item_runite_sapphire_ring_desc">A runite ring set with a sapphire. Enhances magic.</string>
+    <string name="item_runite_sapphire_necklace_name">Runite Sapphire Necklace</string>
+    <string name="item_runite_sapphire_necklace_desc">A runite necklace set with a sapphire. Enhances magic.</string>
 
     <!-- Jewellery — emerald -->
     <string name="item_gold_emerald_ring_name">Gold Emerald Ring</string>
@@ -1405,6 +1409,18 @@
     <string name="item_elder_ranger_ring_desc">An emerald from the isle, set to steady the bow hand.</string>
     <string name="item_elder_ranger_amulet_name">Elder Ranger Amulet</string>
     <string name="item_elder_ranger_amulet_desc">An Elder emerald on a starforged chain. It pulls toward the target.</string>
+    <string name="item_elder_hood_name">Elder Hood</string>
+    <string name="item_elder_hood_desc">The Elders\' casting hood. Shadow silk steeped in elder essence.</string>
+    <string name="item_elder_robe_top_name">Elder Robe Top</string>
+    <string name="item_elder_robe_top_desc">Sigil-stitched robes that hum when a spell is drawn.</string>
+    <string name="item_elder_robe_bottom_name">Elder Robe Bottom</string>
+    <string name="item_elder_robe_bottom_desc">Elder-woven robes, light as smoke and twice as warm.</string>
+    <string name="item_elder_mage_boots_name">Elder Mage Boots</string>
+    <string name="item_elder_mage_boots_desc">Soft boots from the isle\'s spellwrights. Isle-woven.</string>
+    <string name="item_elder_mage_ring_name">Elder Mage Ring</string>
+    <string name="item_elder_mage_ring_desc">A sapphire from the isle, set to steady the casting hand.</string>
+    <string name="item_elder_mage_amulet_name">Elder Mage Amulet</string>
+    <string name="item_elder_mage_amulet_desc">An Elder sapphire on a starforged chain. Spells lean toward it.</string>
     <string name="item_wool_hat_name">Wool Hat</string>
     <string name="item_wool_hat_desc">A wool robe piece woven from cloth.</string>
     <string name="item_wool_robe_top_name">Wool Robe Top</string>

@@ -36,7 +36,7 @@ class LightArmorTest {
     @Test
     fun `every hide and robe recipe makes wearable armour of its style`() {
         val armour = recipes.filterValues { it.type in armourTypes }
-        assertEquals("7 tiers x 4 pieces x 2 styles, plus the 4-piece Elder hide set", 60, armour.size)
+        assertEquals("7 tiers x 4 pieces x 2 styles, plus the 4-piece Elder hide and robe sets", 64, armour.size)
         for ((key, recipe) in armour) {
             val item = equipment[key] ?: error("$key has a recipe but no equipment entry")
             val style = armourTypes.getValue(recipe.type)
