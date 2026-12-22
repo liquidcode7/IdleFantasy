@@ -352,7 +352,7 @@ object CombatSimulator {
     }
 
     // ------------------------------------------------------------------
-    // Private helpers
+    // Max hit formulas
     // ------------------------------------------------------------------
 
     /**
@@ -368,6 +368,10 @@ object CombatSimulator {
         val effStr   = effRanged + strBonus
         return max(1, 1 + effStr * (strBonus + 64) / 640)
     }
+
+    // ------------------------------------------------------------------
+    // Private helpers
+    // ------------------------------------------------------------------
 
     private fun distributeXp(totalXp: Long, style: String): Map<String, Long> {
         val hp   = (totalXp * 0.15).toLong()
