@@ -69,6 +69,53 @@ object ElderContent {
     /** Every Elder armour piece, all three styles. */
     val ALL_PIECES: Set<String> = ALL_SETS.flatten().toSet()
 
+    /** Equipment slot of each Elder piece, as in equipment.json. */
+    val PIECE_SLOTS: Map<String, String> = mapOf(
+        "elder_helm" to "head", "elder_platebody" to "body", "elder_platelegs" to "legs",
+        "elder_boots" to "boots", "elder_cape" to "cape", "elder_shield" to "shield",
+        "elder_signet_ring" to "ring", "elder_amulet" to "necklace",
+        "elder_coif" to "head", "elder_hide_body" to "body", "elder_chaps" to "legs",
+        "elder_hide_boots" to "boots", "elder_ranger_ring" to "ring", "elder_ranger_amulet" to "necklace",
+        "elder_hood" to "head", "elder_robe_top" to "body", "elder_robe_bottom" to "legs",
+        "elder_mage_boots" to "boots", "elder_mage_ring" to "ring", "elder_mage_amulet" to "necklace",
+    )
+
+    /** Embedded stones after an embed, and the stones that go back to the inventory. */
+    data class SigilEmbedResult(val embedded: Map<String, String>, val refunded: List<String>)
+
+    /**
+     * Other Elder pieces in the same equipment slot as [pieceKey] that hold a stone. Sigil stones
+     * count once per slot across the three sets, so embedding into [pieceKey] moves these out.
+     */
+    fun sameSlotStonePieces(embedded: Map<String, String>, pieceKey: String): List<String> {
+        val slot = PIECE_SLOTS[pieceKey] ?: return emptyList()
+        return embedded.keys.filter { it != pieceKey && PIECE_SLOTS[it] == slot }
+    }
+
+    /**
+     * Embeds [stoneKey] into [pieceKey]. The piece's previous stone and any stone in another
+     * Elder piece of the same slot come out and are refunded.
+     */
+    fun embedSigil(embedded: Map<String, String>, pieceKey: String, stoneKey: String): SigilEmbedResult {
+        val cleared = sameSlotStonePieces(embedded, pieceKey) + pieceKey
+        val refunded = cleared.mapNotNull { embedded[it] }
+        return SigilEmbedResult(embedded = (embedded - cleared.toSet()) + (pieceKey to stoneKey), refunded = refunded)
+    }
+
+    /**
+     * The stones that give bonuses: at most one per equipment slot (melee set first, then
+     * ranged, then magic), so the cap stays at eight stones however many sets are crafted.
+     * Keys that are not Elder pieces count as their own slot.
+     */
+    fun countedSigils(embedded: Map<String, String>): Map<String, String> {
+        val order = ALL_SETS.flatten()
+        val sorted = embedded.entries.sortedBy { e -> order.indexOf(e.key).let { if (it < 0) Int.MAX_VALUE else it } }
+        val seenSlots = mutableSetOf<String>()
+        return sorted
+            .filter { (key, _) -> seenSlots.add(PIECE_SLOTS[key] ?: "key:$key") }
+            .associate { it.key to it.value }
+    }
+
     /** True when [inventory] holds every piece of at least one Elder set (any one style). */
     fun hasFullSet(inventory: Map<String, Int>): Boolean =
         ALL_SETS.any { set -> set.all { (inventory[it] ?: 0) >= 1 } }

@@ -180,6 +180,17 @@ fun ElderArmorMasterScreen(
                     style      = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )
+                val embedded = state.rows.mapNotNull { r -> r.embeddedSigil?.let { r.key to it } }.toMap()
+                val moving = ElderContent.sameSlotStonePieces(embedded, target).toSet()
+                val movingFrom = state.rows.filter { it.key in moving }
+                if (movingFrom.isNotEmpty()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text  = stringResource(R.string.elder_armor_stone_moves, movingFrom.joinToString { it.displayName }),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 Spacer(Modifier.height(12.dp))
                 state.sigilStones.forEach { row ->
                     val enabled = row.owned > 0

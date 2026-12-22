@@ -2355,7 +2355,7 @@ fun isSkillSessionStillEligible(
  * Isle bypasses every mainland multiplier and stores raw base XP.
  */
 internal fun sigilXpMult(embeddedSigils: Map<String, String>): Double =
-    1.0 + embeddedSigils.values.count { it == "elder_sapphire" } * 0.05
+    1.0 + ElderContent.countedSigils(embeddedSigils).values.count { it == "elder_sapphire" } * 0.05
 
 internal fun displayStoredXp(
     baseXp: Long,

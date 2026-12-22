@@ -1795,6 +1795,7 @@
     <string name="elder_armor_sigil_embed">Embed</string>
     <string name="elder_armor_sigil_remove">Remove</string>
     <string name="elder_armor_pick_stone">Pick a sigil stone</string>
+    <string name="elder_armor_stone_moves">Stones count once per slot across your Elder sets. The stone in %1$s goes back to your inventory.</string>
     <string name="item_mythrite_ore_name">Mythrite Ore</string>
     <string name="item_abyssal_ore_name">Abyssal Ore</string>
     <string name="item_voidsteel_ore_name">Voidsteel Ore</string>

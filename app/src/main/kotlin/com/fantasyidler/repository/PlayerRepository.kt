@@ -61,7 +61,7 @@ internal fun elderLevelXpMult(elderLevel: Int): Double =
  * isle XP numbers match what is granted.
  */
 internal fun isleXpMult(elderLevel: Int, embeddedSigils: Map<String, String>): Double =
-    elderLevelXpMult(elderLevel) * (1.0 + embeddedSigils.values.count { it == "elder_sapphire" } * 0.05)
+    elderLevelXpMult(elderLevel) * (1.0 + ElderContent.countedSigils(embeddedSigils).values.count { it == "elder_sapphire" } * 0.05)
 
 /**
  * Isle payout XP for a batch of pre-simulated frames. Combat frames scale per skill (each
@@ -418,7 +418,7 @@ class PlayerRepository @Inject constructor(
         val boneMult: Double,
     )
     private fun sigilBonusesFrom(flags: PlayerFlags): SigilBonuses {
-        val stones = flags.embeddedSigils.values
+        val stones = ElderContent.countedSigils(flags.embeddedSigils).values
         return SigilBonuses(
             xpMult      = 1.0 + stones.count { it == "elder_sapphire" } * 0.05,
             coinMult    = 1.0 + stones.count { it == "elder_ruby" }     * 0.05,

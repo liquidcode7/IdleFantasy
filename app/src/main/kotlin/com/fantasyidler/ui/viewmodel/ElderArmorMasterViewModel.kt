@@ -149,8 +149,9 @@ class ElderArmorMasterViewModel @Inject constructor(
     }
 
     /**
-     * Embed a sigil stone into an Elder piece. Consumes one stone from inventory, replaces
-     * any previously-embedded stone (returning it to inventory).
+     * Embed a sigil stone into an Elder piece. Consumes one stone from inventory and returns
+     * to inventory the piece's previous stone and any stone in another Elder piece of the same
+     * slot (one stone per slot across the sets; see [ElderContent.embedSigil]).
      */
     fun embedSigil(pieceKey: String, stoneKey: String) {
         viewModelScope.launch {
@@ -162,13 +163,12 @@ class ElderArmorMasterViewModel @Inject constructor(
                 _snack.value = context.withAppLocale().getString(R.string.elder_armor_missing_stone)
                 return@launch
             }
-            // Refund any previously embedded stone.
-            val previous = flags.embeddedSigils[pieceKey]
-            if (previous != null) {
-                playerRepo.addItems(mapOf(previous to 1))
+            val result = ElderContent.embedSigil(flags.embeddedSigils, pieceKey, stoneKey)
+            val refunds = result.refunded.groupingBy { it }.eachCount()
+            if (refunds.isNotEmpty()) {
+                playerRepo.addItems(refunds)
             }
-            val next = flags.embeddedSigils.toMutableMap().apply { put(pieceKey, stoneKey) }
-            playerRepo.updateFlags(flags.copy(embeddedSigils = next))
+            playerRepo.updateFlags(flags.copy(embeddedSigils = result.embedded))
             _snack.value = context.withAppLocale().getString(
                 R.string.elder_armor_stone_embedded,
                 sigilStoneByKey[stoneKey]?.displayName ?: stoneKey,
