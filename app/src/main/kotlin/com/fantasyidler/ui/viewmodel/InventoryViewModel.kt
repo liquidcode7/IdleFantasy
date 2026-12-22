@@ -57,6 +57,7 @@ import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import com.fantasyidler.R
 import com.fantasyidler.data.model.OwnedPet
+import com.fantasyidler.simulator.BladeOil
 import dagger.hilt.android.qualifiers.ApplicationContext
 
 /** One row on the Profile Banners tab — either an earned banner or a locked placeholder for a known event. */
@@ -691,7 +692,8 @@ class InventoryViewModel @Inject constructor(
             else -> InventoryCategory.ARMOUR
         }
         if (key in gameData.foodHealValues)  return InventoryCategory.FOOD
-        if (key in gameData.potionEffects)   return InventoryCategory.POTIONS
+        // Elder Blade Oil isn't a potion (no potion effects) but sits with them as a herblore consumable.
+        if (key in gameData.potionEffects || key == BladeOil.ITEM_KEY) return InventoryCategory.POTIONS
         if (key.endsWith("_arrow"))          return InventoryCategory.AMMUNITION
         if (key in gameData.ores || key in gameData.gems || key.endsWith("_bar"))
                                              return InventoryCategory.ORES
