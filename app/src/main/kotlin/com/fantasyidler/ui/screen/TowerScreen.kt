@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.BuildConfig
 import com.fantasyidler.R
+import com.fantasyidler.simulator.BladeOil
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.SpellData
 import com.fantasyidler.data.model.EquipSlot
@@ -307,6 +308,17 @@ private fun TowerHeaderCard(
                     selectedPotionKey = selectedPotionKey,
                     context           = context,
                     onPotionSelected  = onPotionSelected,
+                )
+            }
+
+            // Melee runs burn one Elder Blade Oil at start (TowerViewModel), like dungeons and bosses.
+            val bladeOilOwned = inventory[BladeOil.ITEM_KEY] ?: 0
+            if (BladeOil.appliesTo(combatStyle ?: "attack") && bladeOilOwned > 0) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text  = stringResource(R.string.combat_blade_oil_line, bladeOilOwned),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
