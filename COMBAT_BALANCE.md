@@ -143,7 +143,7 @@ The band checks are ordinary unit tests in `CombatBalanceBandsTest`, so they run
 ./gradlew testDebugUnitTest
 ```
 
-On this branch that's 558 tests: 557 pass and one is skipped, the sweep. It's opt-in because it's slow and writes files:
+On this branch that's 574 tests: 573 pass and one is skipped, the sweep. It's opt-in because it's slow and writes files:
 
 ```
 BALANCE_SWEEP=1 ./gradlew cleanTestDebugUnitTest testDebugUnitTest --tests '*CombatBalanceSweep*'
@@ -157,7 +157,7 @@ That writes the CSVs, `APPENDIX.md` and the SVG charts to `app/build/balance/`. 
 
 Melee's existing gear is untouched. It's the yardstick. The new runite ruby jewelry gives melee a crafted top tier like the others, and a test keeps melee's best-in-slot from rising more than 5%. Ranged's formula didn't change either; its problem was gear. Prestige, race bonuses and existing potion recipes are as they were. No save migrations, and no item keys were renamed.
 
-The dials:
+If the feel is off, these are the dials:
 
 - `MagicDamage.GEAR_OFFSET` (16): how much magic level matters for lightly geared casters.
 - `MagicDamage.CURVE_DIVISOR` (640): the size of the curve overall.
@@ -166,4 +166,6 @@ The dials:
 - `Enchanting.LEGENDARY_FUSE_EXTRA` (3 Elder Essence per fuse into Legendary).
 - The bands themselves: `BalanceBands.EARLY`, `MID`, `CROSSOVER`, `LATE`, `DUNGEON_ENVELOPE`, `BLADE_OIL_BAND` and `BOSS_TTK_BAND`, in `app/src/test/kotlin/com/fantasyidler/balance/BalanceBands.kt`.
 
-Item stats are plain data in `equipment.json` and the recipe files. Change a number, rerun the sweep, and the charts show where it landed. Happy to change any of it.
+Item stats are plain data in `equipment.json` and the recipe files. Change a number, rerun the sweep, and the charts show where it landed.
+
+Thanks for reading this far. Happy to change any of it.
