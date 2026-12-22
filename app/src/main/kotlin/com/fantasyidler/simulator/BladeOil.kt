@@ -1,7 +1,7 @@
 package com.fantasyidler.simulator
 
 /**
- * Elder Blade Oil: melee's per-fight consumable, the counterpart of ranged's arrows and
+ * Elder Blade Oil: melee's per-run consumable, the counterpart of ranged's arrows and
  * magic's runes. It is not a potion, so it stacks with whatever potion is drunk. A melee
  * session burns one oil at start when the player owns any.
  */

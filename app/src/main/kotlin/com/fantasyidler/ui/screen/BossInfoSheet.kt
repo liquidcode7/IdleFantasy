@@ -272,7 +272,7 @@ internal fun BossInfoSheet(
         if (BladeOil.appliesTo(combatStyle) && bladeOilOwned > 0) {
             Spacer(Modifier.height(8.dp))
             Text(
-                text  = stringResource(R.string.combat_blade_oil_line, bladeOilOwned),
+                text  = stringResource(R.string.combat_blade_oil_line, bladeOilOwned, BladeOil.DAMAGE_PCT),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

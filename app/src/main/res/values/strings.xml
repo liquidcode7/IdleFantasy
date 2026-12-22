@@ -696,7 +696,7 @@
     <string name="combat_no_potion">No Potion</string>
     <string name="label_potion">Potion</string>
     <!-- Translator note: %1$d = oil owned; %%  is a literal percent sign -->
-    <string name="combat_blade_oil_line">Elder Blade Oil: %1$d (1 used per melee fight, +10%% max hit)</string>
+    <string name="combat_blade_oil_line">Elder Blade Oil: %1$d (1 used per melee run, +%2$d%% max hit)</string>
     <string name="combat_req_level">Required combat level</string>
     <string name="combat_duration">Duration</string>
     <!-- Translator note: %1$d = minutes -->
