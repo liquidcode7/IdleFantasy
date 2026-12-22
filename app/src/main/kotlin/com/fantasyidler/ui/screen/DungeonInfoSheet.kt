@@ -50,6 +50,7 @@ import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EnemyData
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.SpellData
+import com.fantasyidler.simulator.BladeOil
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.ui.viewmodel.CombatViewModel.Companion.MAX_DUNGEON_REPEAT_COUNT
 import com.fantasyidler.ui.viewmodel.combatLevelFrom
@@ -71,6 +72,7 @@ internal fun DungeonInfoSheet(
     availablePotions: Map<String, Int>,
     potionEffects: Map<String, Map<String, Int>>,
     selectedPotionKey: String?,
+    bladeOilOwned: Int = 0,
     isStarting: Boolean,
     isQueueFull: Boolean = false,
     repeatCount: Int,
@@ -237,6 +239,15 @@ internal fun DungeonInfoSheet(
                 selectedPotionKey = selectedPotionKey,
                 context           = context,
                 onPotionSelected  = onPotionSelected,
+            )
+        }
+
+        if (BladeOil.appliesTo(combatStyle) && bladeOilOwned > 0) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text  = stringResource(R.string.combat_blade_oil_line, bladeOilOwned),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
 

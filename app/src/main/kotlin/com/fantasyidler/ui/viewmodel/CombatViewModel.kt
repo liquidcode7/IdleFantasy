@@ -46,6 +46,7 @@ import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.repository.WeeklyQuestRepository
 import com.fantasyidler.simulator.HeirloomStats
 import com.fantasyidler.simulator.MagicDamage
+import com.fantasyidler.simulator.BladeOil
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.PrestigeBoosts
 import com.fantasyidler.simulator.SkillSimulator
@@ -813,6 +814,10 @@ class CombatViewModel @Inject constructor(
                     boostRepo.boostedPotionEffects(flags, gameData.potionEffects[potionKey] ?: emptyMap())
                 } else emptyMap()
 
+                // Elder Blade Oil: one per melee session, burned at start alongside the potion.
+                val bladeOilPct = BladeOil.damagePctFor(combatStyle, inventory[BladeOil.ITEM_KEY] ?: 0)
+                if (bladeOilPct > 0) playerRepo.consumeItems(mapOf(BladeOil.ITEM_KEY to 1))
+
                 // Issue #2066: on the isle duration uses elder Agility only;
                 // mainland floor/Chronos are neutralized like the queued path.
                 val isElderDirect = flags.onElderIsle
@@ -834,6 +839,7 @@ class CombatViewModel @Inject constructor(
                     combatStyle         = combatStyle,
                     playerRanged        = (levels[Skills.RANGED]    ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
                     playerMagic         = (levels[Skills.MAGIC]     ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                    meleeDamagePct      = bladeOilPct,
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit         = MagicDamage.spellMaxHit(
                         spellBase  = selectedSpell?.maxHit ?: 0,
@@ -1006,6 +1012,9 @@ class CombatViewModel @Inject constructor(
                     "strength" -> "strength"
                     else       -> "melee"
                 }
+                // Elder Blade Oil: one per melee session, burned at start alongside the potion.
+                val bladeOilPct = BladeOil.damagePctFor(combatStyle, inventory[BladeOil.ITEM_KEY] ?: 0)
+                if (bladeOilPct > 0) playerRepo.consumeItems(mapOf(BladeOil.ITEM_KEY to 1))
                 val totalAtkBonus = EquipSlot.ARMOR_SLOTS.sumOf { slot ->
                     val eq = equipMap[equipped[slot]] ?: return@sumOf 0
                     eq.attackBonus + when (combatStyle) {
@@ -1063,6 +1072,7 @@ class CombatViewModel @Inject constructor(
                     weaponAttackBonus  = totalAtkBonus,
                     weaponStrBonus     = totalStrBonus,
                     combatStyle        = combatStyle,
+                    meleeDamagePct     = bladeOilPct,
                     playerRanged       = (levels[Skills.RANGED] ?: 1) + (potionBonuses["ranged"] ?: 0) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
                     playerMagic        = magicLevel + (potionBonuses["magic"] ?: 0) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
                     rangedGearStrengthBonus = bossRangedStrBonus,
@@ -1363,6 +1373,7 @@ class CombatViewModel @Inject constructor(
                     weaponAttackBonus   = lo.totalAtk,
                     weaponStrengthBonus = lo.totalStr,
                     combatStyle         = lo.combatStyle,
+                    meleeDamagePct      = BladeOil.damagePctFor(lo.combatStyle, inventory[BladeOil.ITEM_KEY] ?: 0),
                     playerRanged        = lo.rng,
                     playerMagic         = lo.mgc,
                     rangedGearStrengthBonus = if (lo.combatStyle == "ranged") lo.totalStr else 0,
@@ -1481,6 +1492,7 @@ class CombatViewModel @Inject constructor(
             weaponAttackBonus  = totalAtkBonus,
             weaponStrBonus     = totalStrBonus,
             combatStyle        = combatStyle,
+            meleeDamagePct     = BladeOil.damagePctFor(combatStyle, inventory[BladeOil.ITEM_KEY] ?: 0),
             playerRanged       = (levels[Skills.RANGED] ?: 1) + (potionBonuses["ranged"] ?: 0) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
             playerMagic        = magicLevel + (potionBonuses["magic"] ?: 0) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
             rangedGearStrengthBonus = bossRangedStrBonus,

@@ -687,6 +687,8 @@
     <string name="item_super_ranging_potion_name">Super Ranging Potion</string>
     <string name="item_super_magic_potion_name">Super Magic Potion</string>
     <string name="item_overload_potion_name">Overload Potion</string>
+    <string name="item_elder_blade_oil_name">Elder Blade Oil</string>
+    <string name="item_elder_blade_oil_desc">Coat a blade before battle. Each melee fight burns one coating: +10% melee max hit.</string>
 
     <!-- Enhanced potions -->
     <string name="item_enhanced_attack_brew_name">Enhanced Attack Brew</string>

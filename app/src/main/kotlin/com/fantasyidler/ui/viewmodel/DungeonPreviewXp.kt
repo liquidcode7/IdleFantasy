@@ -13,6 +13,7 @@ import com.fantasyidler.repository.ChurchRepository
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.repository.blessingPrayerCapeMult
+import com.fantasyidler.simulator.BladeOil
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.HeirloomStats
 import com.fantasyidler.simulator.MagicDamage
@@ -98,6 +99,7 @@ internal fun estimateDungeonPreviewXp(
         weaponAttackBonus   = totalAttackBonus,
         weaponStrengthBonus = totalStrengthBonus,
         combatStyle         = combatStyle,
+        meleeDamagePct      = BladeOil.damagePctFor(combatStyle, inventory[BladeOil.ITEM_KEY] ?: 0),
         playerRanged        = (levels[Skills.RANGED]    ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
         playerMagic         = (levels[Skills.MAGIC]     ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
         rangedGearStrengthBonus = totalRangedStrBonus,

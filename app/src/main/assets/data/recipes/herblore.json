@@ -142,5 +142,14 @@
     "xp_per_item": 350.0,
     "time_per_item": 120,
     "effects": { "attack": 10, "strength": 10, "defense": 10, "ranged": 10, "magic": 10 }
+  },
+  "elder_blade_oil": {
+    "display_name": "Elder Blade Oil",
+    "level_required": 93,
+    "materials": { "elder_essence": 1, "starwood_log": 1, "void_lotus": 1 },
+    "output_quantity": 1,
+    "xp_per_item": 330.0,
+    "time_per_item": 120,
+    "effects": {}
   }
 }

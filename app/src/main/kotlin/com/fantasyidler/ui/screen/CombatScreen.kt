@@ -83,6 +83,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
 import com.fantasyidler.repository.MercenaryRepository
+import com.fantasyidler.simulator.BladeOil
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.data.json.BossData
 import com.fantasyidler.data.json.DungeonData
@@ -502,6 +503,7 @@ fun CombatScreen(
                 availablePotions     = state.availablePotions,
                 potionEffects        = viewModel.potionEffects,
                 selectedPotionKey    = state.selectedPotionKey,
+                bladeOilOwned        = state.inventory[BladeOil.ITEM_KEY] ?: 0,
                 isStarting           = state.startingSession,
                 isQueueFull          = state.isQueueFull,
                 repeatCount          = state.selectedBossRepeatCount,
@@ -537,6 +539,7 @@ fun CombatScreen(
                 availablePotions     = state.availablePotions,
                 potionEffects        = viewModel.potionEffects,
                 selectedPotionKey    = state.selectedPotionKey,
+                bladeOilOwned        = state.inventory[BladeOil.ITEM_KEY] ?: 0,
                 isStarting           = state.startingSession,
                 isQueueFull          = state.isQueueFull,
                 repeatCount          = state.selectedDungeonRepeatCount,

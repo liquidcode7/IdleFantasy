@@ -35,6 +35,7 @@ import com.fantasyidler.repository.SlayerRepository
 import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.simulator.HeirloomStats
 import com.fantasyidler.simulator.MagicDamage
+import com.fantasyidler.simulator.BladeOil
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.SkillSimulator
 import com.fantasyidler.simulator.TowerScaling
@@ -362,6 +363,10 @@ class TowerViewModel @Inject constructor(
                     boostRepo.boostedPotionEffects(flags, gameData.potionEffects[potionKey] ?: emptyMap())
                 } else emptyMap()
 
+                // Elder Blade Oil: one per melee session, burned at start alongside the potion.
+                val bladeOilPct = BladeOil.damagePctFor(combatStyle, inventory[BladeOil.ITEM_KEY] ?: 0)
+                if (bladeOilPct > 0) playerRepo.consumeItems(mapOf(BladeOil.ITEM_KEY to 1))
+
                 val towerHpBonus = flags.towerHpBonus
 
                 val dungeon    = buildFloorDungeon(floor)
@@ -399,6 +404,7 @@ class TowerViewModel @Inject constructor(
                     weaponAttackBonus   = totalAttackBonus,
                     weaponStrengthBonus = totalStrengthBonus,
                     combatStyle         = combatStyle,
+                    meleeDamagePct      = bladeOilPct,
                     playerRanged        = (levels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1) + flags.towerAttackBonus,
                     playerMagic         = (levels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + flags.towerAttackBonus,
                     rangedGearStrengthBonus = totalRangedStrBonus,

@@ -40,6 +40,7 @@ import com.fantasyidler.data.json.EnchantingRecipe
 import com.fantasyidler.data.model.ActiveEnchantBonuses
 import com.fantasyidler.data.model.EnchantLine
 import com.fantasyidler.data.model.Enchanting
+import com.fantasyidler.simulator.BladeOil
 import com.fantasyidler.data.json.HouseTilesData
 import com.fantasyidler.data.json.SeasonalEventData
 import com.fantasyidler.data.json.ThemeData
@@ -300,13 +301,7 @@ class GameDataRepository @Inject constructor(
     }
 
     /** Potion key → map of stat name → flat bonus value. Includes enhanced_* variants at 2× base. */
-    val potionEffects: Map<String, Map<String, Int>> by lazy {
-        val base = herbloreRecipes.mapValues { (_, recipe) -> recipe.effects }
-        val enhanced = herbloreRecipes.mapValues { (_, recipe) ->
-            recipe.effects.mapValues { (_, v) -> (v * 2.0).toInt().coerceAtLeast(v + 1) }
-        }.mapKeys { (key, _) -> "enhanced_$key" }
-        base + enhanced
-    }
+    val potionEffects: Map<String, Map<String, Int>> by lazy { potionEffectsFrom(herbloreRecipes) }
 
     // ------------------------------------------------------------------ marketplace
 
@@ -455,4 +450,14 @@ class GameDataRepository @Inject constructor(
             addAll(MainStory.KEEPSAKES)
         }
     }
+}
+
+/** Potion effects from the herblore recipes, plus enhanced_* at 2×. Elder Blade Oil is no potion. */
+internal fun potionEffectsFrom(recipes: Map<String, HerbloreRecipe>): Map<String, Map<String, Int>> {
+    val potions = recipes - BladeOil.ITEM_KEY
+    val base = potions.mapValues { (_, recipe) -> recipe.effects }
+    val enhanced = potions.mapValues { (_, recipe) ->
+        recipe.effects.mapValues { (_, v) -> (v * 2.0).toInt().coerceAtLeast(v + 1) }
+    }.mapKeys { (key, _) -> "enhanced_$key" }
+    return base + enhanced
 }

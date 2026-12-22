@@ -49,6 +49,7 @@ import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.data.json.BossData
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.SpellData
+import com.fantasyidler.simulator.BladeOil
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.res.painterResource
@@ -78,6 +79,7 @@ internal fun BossInfoSheet(
     availablePotions: Map<String, Int>,
     potionEffects: Map<String, Map<String, Int>>,
     selectedPotionKey: String?,
+    bladeOilOwned: Int = 0,
     isStarting: Boolean,
     isQueueFull: Boolean = false,
     repeatCount: Int,
@@ -264,6 +266,15 @@ internal fun BossInfoSheet(
                 selectedPotionKey = selectedPotionKey,
                 context           = context,
                 onPotionSelected  = onPotionSelected,
+            )
+        }
+
+        if (BladeOil.appliesTo(combatStyle) && bladeOilOwned > 0) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text  = stringResource(R.string.combat_blade_oil_line, bladeOilOwned),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
 

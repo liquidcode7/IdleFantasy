@@ -1,5 +1,6 @@
 package com.fantasyidler.repository
 
+import com.fantasyidler.simulator.BladeOil
 import com.fantasyidler.simulator.CraftPetRolls
 import com.fantasyidler.simulator.ArrowStats
 import com.fantasyidler.simulator.PetBattle
@@ -919,6 +920,9 @@ class QueuedSessionStarter @Inject constructor(
                     "strength" -> "strength"
                     else       -> "melee"
                 }
+                // Elder Blade Oil: one per melee session, burned at start alongside the potion.
+                val bossOilPct = BladeOil.damagePctFor(combatStyle, inventory[BladeOil.ITEM_KEY] ?: 0)
+                if (bossOilPct > 0) playerRepo.consumeItemsUnlocked(mapOf(BladeOil.ITEM_KEY to 1))
                 val totalAtkBonus    = (EquipSlot.ARMOR_SLOTS.mapNotNull { combatEquipMap[bossEquipped[it]] } + listOfNotNull(bossWeapon)).sumOf { eq ->
                     eq.attackBonus + when (combatStyle) { "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0 }
                 }
@@ -954,6 +958,7 @@ class QueuedSessionStarter @Inject constructor(
                     weaponAttackBonus  = totalAtkBonus,
                     weaponStrBonus     = totalStrBonus,
                     combatStyle        = combatStyle,
+                    meleeDamagePct     = bossOilPct,
                     playerRanged       = (bossLevels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, bossLevels[Skills.RANGED] ?: 1) + (bossPotionBonuses["ranged"] ?: 0),
                     playerMagic        = (bossLevels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, bossLevels[Skills.MAGIC] ?: 1) + (bossPotionBonuses["magic"]  ?: 0),
                     rangedGearStrengthBonus = totalRangedStrBonus,
@@ -1044,6 +1049,9 @@ class QueuedSessionStarter @Inject constructor(
                     "strength" -> "strength"
                     else       -> "attack"
                 }
+                // Elder Blade Oil: one per melee session, burned at start alongside the potion.
+                val combatOilPct = BladeOil.damagePctFor(combatStyle, inventory[BladeOil.ITEM_KEY] ?: 0)
+                if (combatOilPct > 0) playerRepo.consumeItemsUnlocked(mapOf(BladeOil.ITEM_KEY to 1))
                 val preferredArrow = combatArrowKey?.takeIf { (inventory[it] ?: 0) > 0 }
                 val orderedCombatArrowKeys = if (preferredArrow != null)
                     listOf(preferredArrow) + ARROW_TIERS.reversed().filter { it != preferredArrow && (inventory[it] ?: 0) > 0 }
@@ -1077,6 +1085,7 @@ class QueuedSessionStarter @Inject constructor(
                     weaponAttackBonus   = totalAtkBonus,
                     weaponStrengthBonus = totalStrBonus,
                     combatStyle         = combatStyle,
+                    meleeDamagePct      = combatOilPct,
                     playerRanged        = (combatLevels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, combatLevels[Skills.RANGED] ?: 1) + (combatPotBonuses["ranged"] ?: 0),
                     playerMagic         = (combatLevels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, combatLevels[Skills.MAGIC] ?: 1) + (combatPotBonuses["magic"]  ?: 0),
                     rangedGearStrengthBonus = totalRangedStrBonus,

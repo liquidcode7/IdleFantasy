@@ -7,6 +7,7 @@ import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.model.EnchantLine
 import com.fantasyidler.data.model.Enchanting
 import com.fantasyidler.simulator.ArrowStats
+import com.fantasyidler.simulator.BladeOil
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.MagicDamage
 
@@ -22,9 +23,6 @@ object StyleDps {
     private const val HIT_CAP = 0.95
     private const val MIN_ATTACK_SPEED_SEC = 1.2
     private const val SECONDS_PER_FRAME = 60.0
-
-    /** Melee damage % the blade oil adds. Task 5 replaces this with BladeOil.DAMAGE_PCT. */
-    private const val BLADE_OIL_DAMAGE_PCT = 0
 
     /** Two Legendary Empowered lines at the top roll (+40% each): the TowerScalingTest "x1.8" tier. */
     private val doubleEmpowered = List(2) { EnchantLine(effect = "empowered", tier = "legendary", value = 40, quality = 1f) }
@@ -79,7 +77,7 @@ object StyleDps {
         "melee" -> CombatSimulator.meleeMaxHit(
             effStrength = l.level + potionBonus(l, "strength", data) + s.gearStr,
             strengthBonus = s.gearStr,
-            meleeDamagePct = if (l.bladeOil) BLADE_OIL_DAMAGE_PCT else 0,
+            meleeDamagePct = if (l.bladeOil) BladeOil.DAMAGE_PCT else 0,
         )
         else -> error("unknown style ${l.style}")
     }
