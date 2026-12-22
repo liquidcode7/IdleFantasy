@@ -34,6 +34,7 @@ import com.fantasyidler.repository.SaveSlotRepository
 import com.fantasyidler.repository.SlayerRepository
 import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.simulator.HeirloomStats
+import com.fantasyidler.simulator.MagicDamage
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.SkillSimulator
 import com.fantasyidler.simulator.TowerScaling
@@ -401,7 +402,12 @@ class TowerViewModel @Inject constructor(
                     playerRanged        = (levels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1) + flags.towerAttackBonus,
                     playerMagic         = (levels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + flags.towerAttackBonus,
                     rangedGearStrengthBonus = totalRangedStrBonus,
-                    spellMaxHit         = (selectedSpell?.maxHit ?: 0) + totalMagicDmgBonus,
+                    spellMaxHit         = MagicDamage.spellMaxHit(
+                        spellBase  = selectedSpell?.maxHit ?: 0,
+                        magicLevel = (levels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                        gearDamage = totalMagicDmgBonus,
+                        paysRunes  = runeKey != null,
+                    ),
                     agilityLevel        = levels[Skills.AGILITY] ?: 1,
                     floorReductionMin     = boostRepo.sessionFloorReductionMin(flags),
                     petBoostPct         = petBoostFor(player.pets, flags.ironman),

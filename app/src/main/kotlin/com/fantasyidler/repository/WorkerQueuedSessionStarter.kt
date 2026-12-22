@@ -8,6 +8,7 @@ import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.simulator.ArrowStats
 import com.fantasyidler.simulator.HeirloomStats
+import com.fantasyidler.simulator.MagicDamage
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.SkillSimulator
 import com.fantasyidler.simulator.ThievingSimulator
@@ -324,7 +325,13 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     playerRanged       = ((levels[Skills.RANGED] ?: 1) * rangedCapeMult).toInt(),
                     playerMagic        = ((levels[Skills.MAGIC]  ?: 1) * magicCapeMult).toInt(),
                     arrowStrengthBonuses = ARROW_STRENGTH_BONUS,
-                    spellMaxHit        = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
+                    spellMaxHit        = MagicDamage.spellMaxHit(
+                        spellBase  = spell?.maxHit ?: 0,
+                        magicLevel = ((levels[Skills.MAGIC] ?: 1) * magicCapeMult).toInt(),
+                        gearDamage = totalMagicDmgBonus,
+                        // Worker sessions never consume runes, so they never get the rune bonus.
+                        paysRunes  = false,
+                    ),
                     availableArrows    = availableArrows,
                     equippedFood       = availableFood,
                     foodHealValues     = boostRepo.boostedFoodHeal(flags, gameData.foodHealValues),
@@ -380,7 +387,13 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     playerRanged        = ((levels[Skills.RANGED]    ?: 1) * rangedCapeMult).toInt(),
                     playerMagic         = ((levels[Skills.MAGIC]     ?: 1) * magicCapeMult).toInt(),
                     arrowStrengthBonuses = ARROW_STRENGTH_BONUS,
-                    spellMaxHit         = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
+                    spellMaxHit         = MagicDamage.spellMaxHit(
+                        spellBase  = spell?.maxHit ?: 0,
+                        magicLevel = ((levels[Skills.MAGIC] ?: 1) * magicCapeMult).toInt(),
+                        gearDamage = totalMagicDmgBonus,
+                        // Worker sessions never consume runes, so they never get the rune bonus.
+                        paysRunes  = false,
+                    ),
                     agilityLevel        = agilityLevel,
                     floorReductionMin     = boostRepo.sessionFloorReductionMin(flags),
                     petBoostPct         = 0,

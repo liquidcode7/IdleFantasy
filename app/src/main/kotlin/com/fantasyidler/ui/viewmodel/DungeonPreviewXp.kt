@@ -15,6 +15,7 @@ import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.repository.blessingPrayerCapeMult
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.HeirloomStats
+import com.fantasyidler.simulator.MagicDamage
 import kotlinx.serialization.json.Json
 
 internal val PREVIEW_ARROW_TIERS = listOf(
@@ -100,7 +101,12 @@ internal fun estimateDungeonPreviewXp(
         playerRanged        = (levels[Skills.RANGED]    ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
         playerMagic         = (levels[Skills.MAGIC]     ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
         rangedGearStrengthBonus = totalRangedStrBonus,
-        spellMaxHit         = (selectedSpell?.maxHit ?: 0) + totalMagicDmgBonus,
+        spellMaxHit         = MagicDamage.spellMaxHit(
+            spellBase  = selectedSpell?.maxHit ?: 0,
+            magicLevel = (levels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+            gearDamage = totalMagicDmgBonus,
+            paysRunes  = simulatorRuneKey != null,
+        ),
         agilityLevel        = levels[Skills.AGILITY]   ?: 1,
         floorReductionMin     = boostRepo.sessionFloorReductionMin(flags),
         petBoostPct         = petBoostPct,

@@ -45,6 +45,7 @@ import com.fantasyidler.repository.SlayerRepository
 import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.repository.WeeklyQuestRepository
 import com.fantasyidler.simulator.HeirloomStats
+import com.fantasyidler.simulator.MagicDamage
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.PrestigeBoosts
 import com.fantasyidler.simulator.SkillSimulator
@@ -349,8 +350,13 @@ class CombatViewModel @Inject constructor(
                 totalAttack             = effectiveLevel(attackSkill) + totalAtk,
                 totalStrength           = when (displayStyle) {
                     "ranged" -> effectiveLevel(Skills.RANGED) + totalStr
-                    "magic" -> (spell?.maxHit ?: 0) + (equippedWeapon?.magicDamageBonus ?: 0) +
-                        EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.magicDamageBonus ?: 0 }
+                    "magic" -> MagicDamage.spellMaxHit(
+                        spellBase  = spell?.maxHit ?: 0,
+                        magicLevel = effectiveLevel(Skills.MAGIC),
+                        gearDamage = (equippedWeapon?.magicDamageBonus ?: 0) +
+                            EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.magicDamageBonus ?: 0 },
+                        paysRunes  = spell != null && !MagicDamage.staffCoversRunes(equippedWeapon, spell),
+                    )
                     else -> effectiveLevel(Skills.STRENGTH) + totalStr
                 },
                 totalDefense            = effectiveLevel(Skills.DEFENSE) + totalDef +
@@ -829,7 +835,12 @@ class CombatViewModel @Inject constructor(
                     playerRanged        = (levels[Skills.RANGED]    ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
                     playerMagic         = (levels[Skills.MAGIC]     ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
                     rangedGearStrengthBonus = totalRangedStrBonus,
-                    spellMaxHit         = (selectedSpell?.maxHit ?: 0) + totalMagicDmgBonus,
+                    spellMaxHit         = MagicDamage.spellMaxHit(
+                        spellBase  = selectedSpell?.maxHit ?: 0,
+                        magicLevel = (levels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                        gearDamage = totalMagicDmgBonus,
+                        paysRunes  = simulatorRuneKey != null,
+                    ),
                     agilityLevel        = if (isElderDirect) 1 else mainlandAgilityDirect,
                     floorReductionMin     = if (isElderDirect) 0.0 else mainlandFloorDirect,
                     petBoostPct         = petBoostFor(player.pets, flags.ironman),
@@ -1054,7 +1065,12 @@ class CombatViewModel @Inject constructor(
                     playerRanged       = (levels[Skills.RANGED] ?: 1) + (potionBonuses["ranged"] ?: 0) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
                     playerMagic        = magicLevel + (potionBonuses["magic"] ?: 0) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
                     rangedGearStrengthBonus = bossRangedStrBonus,
-                    spellMaxHit        = (selectedSpell?.maxHit ?: 0) + bossMagicDmgBonus,
+                    spellMaxHit        = MagicDamage.spellMaxHit(
+                        spellBase  = selectedSpell?.maxHit ?: 0,
+                        magicLevel = magicLevel + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                        gearDamage = bossMagicDmgBonus,
+                        paysRunes  = bossRuneKey != null,
+                    ),
                     availableArrows    = availableArrows,
                     arrowStrengthBonuses = ARROW_STRENGTH_BONUS,
                     equippedFood       = availableFood,
@@ -1460,7 +1476,12 @@ class CombatViewModel @Inject constructor(
             playerRanged       = (levels[Skills.RANGED] ?: 1) + (potionBonuses["ranged"] ?: 0) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
             playerMagic        = magicLevel + (potionBonuses["magic"] ?: 0) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
             rangedGearStrengthBonus = bossRangedStrBonus,
-            spellMaxHit        = (selectedSpell?.maxHit ?: 0) + bossMagicDmgBonus,
+            spellMaxHit        = MagicDamage.spellMaxHit(
+                spellBase  = selectedSpell?.maxHit ?: 0,
+                magicLevel = magicLevel + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                gearDamage = bossMagicDmgBonus,
+                paysRunes  = bossRuneKey != null,
+            ),
             availableArrows    = ARROW_TIERS.associateWith { Int.MAX_VALUE },
             arrowStrengthBonuses = ARROW_STRENGTH_BONUS,
             equippedFood       = flags.equippedFood.keys.associateWith { Int.MAX_VALUE },

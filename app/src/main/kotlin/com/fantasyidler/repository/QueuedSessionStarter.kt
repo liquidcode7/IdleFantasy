@@ -19,6 +19,7 @@ import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.Enchanting
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.simulator.HeirloomStats
+import com.fantasyidler.simulator.MagicDamage
 import com.fantasyidler.simulator.CarnivalSimulator
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.MercantileSimulator
@@ -956,7 +957,12 @@ class QueuedSessionStarter @Inject constructor(
                     playerRanged       = (bossLevels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, bossLevels[Skills.RANGED] ?: 1) + (bossPotionBonuses["ranged"] ?: 0),
                     playerMagic        = (bossLevels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, bossLevels[Skills.MAGIC] ?: 1) + (bossPotionBonuses["magic"]  ?: 0),
                     rangedGearStrengthBonus = totalRangedStrBonus,
-                    spellMaxHit        = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
+                    spellMaxHit        = MagicDamage.spellMaxHit(
+                        spellBase  = spell?.maxHit ?: 0,
+                        magicLevel = (bossLevels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, bossLevels[Skills.MAGIC] ?: 1),
+                        gearDamage = totalMagicDmgBonus,
+                        paysRunes  = bossRuneKey != null,
+                    ),
                     availableArrows    = availableArrows,
                     arrowStrengthBonuses = ARROW_STRENGTH_BONUS,
                     equippedFood       = availableFood,
@@ -1074,7 +1080,12 @@ class QueuedSessionStarter @Inject constructor(
                     playerRanged        = (combatLevels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, combatLevels[Skills.RANGED] ?: 1) + (combatPotBonuses["ranged"] ?: 0),
                     playerMagic         = (combatLevels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, combatLevels[Skills.MAGIC] ?: 1) + (combatPotBonuses["magic"]  ?: 0),
                     rangedGearStrengthBonus = totalRangedStrBonus,
-                    spellMaxHit         = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
+                    spellMaxHit         = MagicDamage.spellMaxHit(
+                        spellBase  = spell?.maxHit ?: 0,
+                        magicLevel = (combatLevels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, combatLevels[Skills.MAGIC] ?: 1),
+                        gearDamage = totalMagicDmgBonus,
+                        paysRunes  = queueRuneKey != null,
+                    ),
                     agilityLevel        = agilityLevel,
                     floorReductionMin     = boostRepo.sessionFloorReductionMin(flags),
                     petBoostPct         = combatPetBoost(player.pets, flags.ironman),
@@ -1158,7 +1169,12 @@ class QueuedSessionStarter @Inject constructor(
                     playerRanged        = (levels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1) + flags.towerAttackBonus,
                     playerMagic         = (levels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + flags.towerAttackBonus,
                     rangedGearStrengthBonus = totalRangedStrBonus,
-                    spellMaxHit         = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
+                    spellMaxHit         = MagicDamage.spellMaxHit(
+                        spellBase  = spell?.maxHit ?: 0,
+                        magicLevel = (levels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                        gearDamage = totalMagicDmgBonus,
+                        paysRunes  = towerRuneKey != null,
+                    ),
                     agilityLevel        = agilityLevel,
                     floorReductionMin     = boostRepo.sessionFloorReductionMin(flags),
                     petBoostPct         = combatPetBoost(player.pets, flags.ironman),
