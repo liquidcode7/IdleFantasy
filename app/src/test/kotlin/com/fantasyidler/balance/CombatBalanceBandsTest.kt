@@ -1,7 +1,6 @@
 package com.fantasyidler.balance
 
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 import java.io.File
 import java.util.Locale
@@ -19,7 +18,6 @@ import java.util.Locale
  * The enchanted-vs-Elder check compares each style's primary loadout in the two endgame tiers;
  * the Elder tier wears the Elder hide set for ranged (Task 7) and the Elder robes for magic (Task 8).
  */
-@Ignore("enabled in Task 9 once tuning lands")
 class CombatBalanceBandsTest {
 
     private data class Band(val lo: Double, val hi: Double) {
@@ -68,14 +66,6 @@ class CombatBalanceBandsTest {
     }
 
     private val data = BalanceData()
-
-    private fun bandFor(level: Int): BandRow? = when {
-        level <= EARLY_LEVELS_MAX -> null
-        level <= 30 -> EARLY
-        level <= 59 -> MID
-        level <= 70 -> CROSSOVER
-        else -> LATE
-    }
 
     private fun mean(l: Loadout, st: Stage) = StyleDps.meanDps(l, st.spawns, st.foes, data)
 
@@ -216,6 +206,7 @@ class CombatBalanceBandsTest {
 
     @Test
     fun `boss kill time for ranged and magic is 80 to 105 percent of melee`() {
+        check(data.bosses.isNotEmpty()) { "no bosses loaded, the boss checks would pass vacuously" }
         val misses = mutableListOf<String>()
         for ((mode, withPotions) in POTION_MODES) {
             val tiers = StageLoadouts.endgameTiers(data, withPotions)
