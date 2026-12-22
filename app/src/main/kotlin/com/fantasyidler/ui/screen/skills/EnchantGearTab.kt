@@ -948,7 +948,7 @@ private fun CompareCell(label: String, line: EnchantLine?, strengthMult: Double,
 internal fun FuseDialog(tier: EnchantTier, have: Int, inventory: Map<String, Int>, onFuse: (Int) -> Unit, onDismiss: () -> Unit) {
     val next = tier.next() ?: return
     val extra = Enchanting.fuseExtraFor(next)
-    val canMake = extra.entries.fold(have / Enchanting.FUSE_COST) { acc, (key, need) -> minOf(acc, (inventory[key] ?: 0) / need) }
+    val canMake = Enchanting.maxFuses(inventory, tier)
     AlertDialog(
         onDismissRequest = onDismiss,
         icon  = { Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = next.color()) },
@@ -963,8 +963,8 @@ internal fun FuseDialog(tier: EnchantTier, have: Int, inventory: Map<String, Int
                     "%,d".format(have),
                     "%,d".format(canMake),
                 ))
-                extra["elder_essence"]?.let {
-                    Text(stringResource(R.string.enchant_fuse_extra, it, "%,d".format(inventory["elder_essence"] ?: 0)))
+                extra.forEach { (key, need) ->
+                    Text(stringResource(R.string.enchant_fuse_extra, need, GameStrings.itemName(LocalContext.current, key), "%,d".format(inventory[key] ?: 0)))
                 }
             }
         },

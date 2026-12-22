@@ -119,15 +119,24 @@ object Enchanting {
         if (next == EnchantTier.LEGENDARY) LEGENDARY_FUSE_EXTRA else emptyMap()
 
     /**
+     * How many fuses of [tier] into the next tier [inventory] pays for: [FUSE_COST] scrolls plus
+     * the [fuseExtraFor] items each. 0 for the top tier.
+     */
+    fun maxFuses(inventory: Map<String, Int>, tier: EnchantTier): Int {
+        val next = tier.next() ?: return 0
+        return fuseExtraFor(next).entries.fold((inventory[tier.scrollKey] ?: 0) / FUSE_COST) { acc, (key, need) ->
+            minOf(acc, (inventory[key] ?: 0) / need)
+        }
+    }
+
+    /**
      * Fuses up to [times] scrolls of [tier] into the next tier. Returns how many were made and the
      * inventory after: scrolls and extras are spent together, so none are spent when none are made.
      */
     fun fuseResult(inventory: Map<String, Int>, tier: EnchantTier, times: Int): Pair<Int, Map<String, Int>> {
         val next = tier.next() ?: return 0 to inventory
         val extra = fuseExtraFor(next)
-        val made = extra.entries.fold(minOf(times, (inventory[tier.scrollKey] ?: 0) / FUSE_COST)) { acc, (key, need) ->
-            minOf(acc, (inventory[key] ?: 0) / need)
-        }
+        val made = minOf(times, maxFuses(inventory, tier))
         if (made <= 0) return 0 to inventory
         val result = inventory.toMutableMap()
         fun spend(key: String, amount: Int) {

@@ -342,8 +342,8 @@ private fun ScribeTab(
             val nextLevel = tier.next()?.let { next -> recipes.firstOrNull { it.key == next.scrollKey }?.levelRequired }
             val owned = craftState.inventory[recipe.outputKey] ?: 0
             ScrollTierCard(
-                canFuse  = !onElderIsle && nextLevel != null && level >= nextLevel && owned >= Enchanting.FUSE_COST &&
-                    Enchanting.fuseExtraFor(tier.next()!!).all { (key, need) -> (craftState.inventory[key] ?: 0) >= need },
+                canFuse  = !onElderIsle && nextLevel != null && level >= nextLevel &&
+                    Enchanting.maxFuses(craftState.inventory, tier) > 0,
                 onFuse   = { onFuse(tier) },
                 recipe   = recipe,
                 tier     = tier,

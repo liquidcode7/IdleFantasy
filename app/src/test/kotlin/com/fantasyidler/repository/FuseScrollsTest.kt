@@ -35,4 +35,22 @@ class FuseScrollsTest {
         assertEquals(null, after[grand])
         assertEquals(2, after[mythic])
     }
+
+    @Test
+    fun `max fuses is limited by scrolls`() {
+        assertEquals(2, Enchanting.maxFuses(mapOf(EnchantTier.GRAND.scrollKey to 11), EnchantTier.GRAND))
+        assertEquals(0, Enchanting.maxFuses(mapOf(EnchantTier.GRAND.scrollKey to 3), EnchantTier.GRAND))
+    }
+
+    @Test
+    fun `max fuses into legendary is limited by elder essence too`() {
+        assertEquals(0, Enchanting.maxFuses(mapOf(mythic to 8), EnchantTier.MYTHIC))
+        assertEquals(1, Enchanting.maxFuses(mapOf(mythic to 8, "elder_essence" to 5), EnchantTier.MYTHIC))
+        assertEquals(2, Enchanting.maxFuses(mapOf(mythic to 9, "elder_essence" to 100), EnchantTier.MYTHIC))
+    }
+
+    @Test
+    fun `the top tier cannot be fused`() {
+        assertEquals(0, Enchanting.maxFuses(mapOf(legendary to 40), EnchantTier.LEGENDARY))
+    }
 }
