@@ -2363,6 +2363,37 @@ class PlayerRepository @Inject constructor(
         ))
     }
 
+    /**
+     * Embeds [stoneKey] into the Elder piece [pieceKey] in one locked transaction: spends the
+     * stone, refunds any stone it displaces (see [ElderContent.embedSigil]) and saves the new
+     * sockets together, so a double tap or a crash can't create or lose a stone.
+     * Returns false, changing nothing, when the player has no [stoneKey].
+     */
+    suspend fun embedSigil(pieceKey: String, stoneKey: String): Boolean = playerMutex.withLock {
+        appDatabase.withTransaction {
+            if (!consumeItemsUnlocked(mapOf(stoneKey to 1))) return@withTransaction false
+            val result = ElderContent.embedSigil(getFlagsUnlocked().embeddedSigils, pieceKey, stoneKey)
+            addItemsUnlocked(result.refunded.groupingBy { it }.eachCount())
+            // Re-read: addItemsUnlocked also writes flags (seen items).
+            updateFlagsUnlocked(getFlagsUnlocked().copy(embeddedSigils = result.embedded))
+            true
+        }
+    }
+
+    /**
+     * Takes the stone out of [pieceKey] and returns it to the inventory in one locked
+     * transaction. Returns the stone's key, or null when the piece had none.
+     */
+    suspend fun removeSigil(pieceKey: String): String? = playerMutex.withLock {
+        appDatabase.withTransaction {
+            val stone = getFlagsUnlocked().embeddedSigils[pieceKey] ?: return@withTransaction null
+            addItemsUnlocked(mapOf(stone to 1))
+            val flags = getFlagsUnlocked()
+            updateFlagsUnlocked(flags.copy(embeddedSigils = flags.embeddedSigils - pieceKey))
+            stone
+        }
+    }
+
     /** Adds multiple items to inventory in a single DB write. */
     suspend fun addItems(items: Map<String, Int>) = playerMutex.withLock { addItemsUnlocked(items) }
 

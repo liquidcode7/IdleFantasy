@@ -157,18 +157,10 @@ class ElderArmorMasterViewModel @Inject constructor(
         viewModelScope.launch {
             if (recipeByKey[pieceKey] == null) return@launch
             if (sigilStoneByKey[stoneKey] == null) return@launch
-            val flags = playerRepo.getFlags()
-            val consumed = playerRepo.consumeItems(mapOf(stoneKey to 1))
-            if (!consumed) {
+            if (!playerRepo.embedSigil(pieceKey, stoneKey)) {
                 _snack.value = context.withAppLocale().getString(R.string.elder_armor_missing_stone)
                 return@launch
             }
-            val result = ElderContent.embedSigil(flags.embeddedSigils, pieceKey, stoneKey)
-            val refunds = result.refunded.groupingBy { it }.eachCount()
-            if (refunds.isNotEmpty()) {
-                playerRepo.addItems(refunds)
-            }
-            playerRepo.updateFlags(flags.copy(embeddedSigils = result.embedded))
             _snack.value = context.withAppLocale().getString(
                 R.string.elder_armor_stone_embedded,
                 sigilStoneByKey[stoneKey]?.displayName ?: stoneKey,
@@ -179,11 +171,7 @@ class ElderArmorMasterViewModel @Inject constructor(
 
     fun removeSigil(pieceKey: String) {
         viewModelScope.launch {
-            val flags = playerRepo.getFlags()
-            val previous = flags.embeddedSigils[pieceKey] ?: return@launch
-            playerRepo.addItems(mapOf(previous to 1))
-            val next = flags.embeddedSigils.toMutableMap().apply { remove(pieceKey) }
-            playerRepo.updateFlags(flags.copy(embeddedSigils = next))
+            playerRepo.removeSigil(pieceKey)
         }
     }
 
