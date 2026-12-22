@@ -1789,7 +1789,7 @@
     <string name="elder_armor_missing_stone">You don\'t own that sigil stone.</string>
     <string name="elder_armor_stone_embedded">Embedded %1$s in %2$s.</string>
     <string name="elder_set_progress_style">Elder Set Progress (%1$s)</string>
-    <string name="elder_armor_craft_hint">Craft Elder plate via the Smithing skill, and Elder hide and robes via the Crafting skill. This screen embeds sigil stones into the pieces you own.</string>
+    <string name="elder_armor_craft_hint">Craft Elder plate and the melee ring and amulet via the Smithing skill, and Elder hide, robes and their rings and amulets via the Crafting skill. This screen embeds sigil stones into the pieces you own.</string>
     <string name="elder_armor_sigil_embedder">Sigil Embedder</string>
     <string name="elder_armor_sigil_empty">Empty socket</string>
     <string name="elder_armor_sigil_change">Change</string>
