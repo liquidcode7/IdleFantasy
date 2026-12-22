@@ -375,4 +375,20 @@ class CombatSimulatorTest {
         assertTrue(CombatSimulator.timeoutWon(bossHpLeft = 500, partyHpLeft = 10, playerDps = 2.0, bossDps = 0.0))
         assertFalse(CombatSimulator.timeoutWon(bossHpLeft = 5, partyHpLeft = 500, playerDps = 0.0, bossDps = 2.0))
     }
+
+    @Test
+    fun `meleeMaxHit matches the inline formula`() {
+        assertEquals(maxOf(1, 1 + 99 * (195 + 64) / 640), CombatSimulator.meleeMaxHit(99, 195, 0))
+    }
+
+    @Test
+    fun `meleeMaxHit applies damage pct after the formula`() {
+        assertEquals((CombatSimulator.meleeMaxHit(99, 195, 0) * 110) / 100, CombatSimulator.meleeMaxHit(99, 195, 10))
+    }
+
+    @Test
+    fun `rangedMaxHit is unchanged`() {
+        // effStr = level + gear + arrow = 99 + 89; the bonus term is gear + arrow = 89.
+        assertEquals(maxOf(1, 1 + (99 + 89) * (89 + 64) / 640), CombatSimulator.rangedMaxHit(99, 40, 49))
+    }
 }

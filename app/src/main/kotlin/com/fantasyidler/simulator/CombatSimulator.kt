@@ -53,6 +53,7 @@ object CombatSimulator {
         chronosMultiplier: Float = 1.0f,
         doubleHitChance: Double = 0.0,
         secondChance: Boolean = false,
+        meleeDamagePct: Int = 0,
         random: Random = Random.Default,
     ): SkillSimulator.Result {
         val speed = attackSpeedSec.coerceIn(1.2, BASE_ATTACK_SPEED_SEC)
@@ -152,7 +153,7 @@ object CombatSimulator {
                     }
                     else -> {
                         val effStr   = effStrength + weaponStrengthBonus
-                        playerMaxHit = max(1, 1 + effStr * (weaponStrengthBonus + 64) / 640)
+                        playerMaxHit = meleeMaxHit(effStr, weaponStrengthBonus, meleeDamagePct)
                         playerEffAtk = effAttack + weaponAttackBonus
                         enemyDefStat = if (combatStyle == "strength") enemy.defensiveStats.strengthDefense
                                        else enemy.defensiveStats.attackDefense
@@ -354,8 +355,15 @@ object CombatSimulator {
     // Private helpers
     // ------------------------------------------------------------------
 
+    /**
+     * Melee max hit. [effStrength] already includes the weapon's [strengthBonus]; [meleeDamagePct]
+     * (e.g. a melee oil) scales the result after the base formula.
+     */
+    fun meleeMaxHit(effStrength: Int, strengthBonus: Int, meleeDamagePct: Int = 0): Int =
+        max(1, 1 + effStrength * (strengthBonus + 64) / 640) * (100 + meleeDamagePct) / 100
+
     /** Ranged max hit for the arrow currently being fired — [arrowStrengthBonus] varies per shot, [gearStrengthBonus] doesn't. */
-    private fun rangedMaxHit(effRanged: Int, gearStrengthBonus: Int, arrowStrengthBonus: Int): Int {
+    fun rangedMaxHit(effRanged: Int, gearStrengthBonus: Int, arrowStrengthBonus: Int): Int {
         val strBonus = gearStrengthBonus + arrowStrengthBonus
         val effStr   = effRanged + strBonus
         return max(1, 1 + effStr * (strBonus + 64) / 640)
@@ -434,6 +442,7 @@ object CombatSimulator {
         potionAttackBonus: Int = 0,
         potionStrengthBonus: Int = 0,
         potionDefenseBonus: Int = 0,
+        meleeDamagePct: Int = 0,
         random: Random = Random.Default,
     ): List<SessionFrame> {
         val speed = attackSpeedSec.coerceIn(1.2, BASE_ATTACK_SPEED_SEC)
@@ -457,7 +466,7 @@ object CombatSimulator {
             }
             else -> {
                 val effStr = playerStrength + weaponStrBonus
-                playerMax  = max(1, 1 + effStr * (weaponStrBonus + 64) / 640)
+                playerMax  = meleeMaxHit(effStr, weaponStrBonus, meleeDamagePct)
                 effAtk     = playerAttack + weaponAttackBonus
                 bossDefence = if (combatStyle == "strength") boss.defensiveStats.strengthDefense
                               else boss.defensiveStats.attackDefense
