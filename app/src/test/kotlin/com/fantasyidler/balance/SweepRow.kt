@@ -5,8 +5,8 @@ import java.util.Locale
 
 /**
  * One line of the sweep: a loadout's numbers at one stage. [section] is "dungeon", "tower",
- * "boss" or "ladder"; [potions] is "none" or "best". [ratioVsMelee] and [dps] keep the precision the
- * CSV prints (two and three decimals) so rows read back from a CSV equal rows built in memory.
+ * "boss" or "ladder"; [potions] is "none" or "best". Rows built by the sweep keep full precision;
+ * rows read back from a CSV carry only what it prints ([dps] two decimals, [ratioVsMelee] three).
  * [weapon] and [ammoOrSpell] only feed the CSV columns of the same name.
  */
 data class SweepRow(
