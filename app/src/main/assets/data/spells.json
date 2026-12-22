@@ -3,7 +3,7 @@
     "display_name": "Wind Strike",
     "rune_type": "air_rune",
     "magic_level_required": 1,
-    "max_hit": 3,
+    "max_hit": 1,
     "rune_cost": 1,
     "description": "A basic air spell that strikes your foe."
   },
@@ -27,7 +27,7 @@
     "display_name": "Wind Wave",
     "rune_type": "air_rune",
     "magic_level_required": 30,
-    "max_hit": 16,
+    "max_hit": 13,
     "rune_cost": 4,
     "description": "A devastating air spell that waves across your foe."
   },
@@ -35,7 +35,7 @@
     "display_name": "Water Strike",
     "rune_type": "water_rune",
     "magic_level_required": 5,
-    "max_hit": 4,
+    "max_hit": 5,
     "rune_cost": 1,
     "description": "A basic water spell that strikes your foe."
   },
@@ -67,7 +67,7 @@
     "display_name": "Earth Strike",
     "rune_type": "earth_rune",
     "magic_level_required": 10,
-    "max_hit": 4,
+    "max_hit": 5,
     "rune_cost": 1,
     "description": "A basic earth spell that strikes your foe."
   },
@@ -75,7 +75,7 @@
     "display_name": "Earth Bolt",
     "rune_type": "earth_rune",
     "magic_level_required": 20,
-    "max_hit": 8,
+    "max_hit": 9,
     "rune_cost": 2,
     "description": "A moderate earth spell that bolts your foe."
   },
@@ -83,7 +83,7 @@
     "display_name": "Earth Blast",
     "rune_type": "earth_rune",
     "magic_level_required": 30,
-    "max_hit": 13,
+    "max_hit": 12,
     "rune_cost": 3,
     "description": "A powerful earth spell that blasts your foe."
   },
@@ -107,7 +107,7 @@
     "display_name": "Fire Bolt",
     "rune_type": "fire_rune",
     "magic_level_required": 25,
-    "max_hit": 9,
+    "max_hit": 10,
     "rune_cost": 2,
     "description": "A moderate fire spell that bolts your foe."
   },
@@ -123,7 +123,7 @@
     "display_name": "Fire Wave",
     "rune_type": "fire_rune",
     "magic_level_required": 45,
-    "max_hit": 23,
+    "max_hit": 22,
     "rune_cost": 4,
     "description": "A devastating fire spell that waves across your foe."
   },
@@ -155,7 +155,7 @@
     "display_name": "Mind Wave",
     "rune_type": "mind_rune",
     "magic_level_required": 55,
-    "max_hit": 27,
+    "max_hit": 23,
     "rune_cost": 4,
     "description": "A devastating mind spell that waves across your foe."
   },
@@ -187,7 +187,7 @@
     "display_name": "Chaos Wave",
     "rune_type": "chaos_rune",
     "magic_level_required": 65,
-    "max_hit": 32,
+    "max_hit": 34,
     "rune_cost": 4,
     "description": "A devastating chaos spell that waves across your foe."
   },
@@ -251,7 +251,7 @@
     "display_name": "Blood Wave",
     "rune_type": "blood_rune",
     "magic_level_required": 95,
-    "max_hit": 44,
+    "max_hit": 45,
     "rune_cost": 4,
     "description": "A devastating blood spell that waves across your foe."
   }

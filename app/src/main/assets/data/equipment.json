@@ -917,6 +917,7 @@
     "attack_bonus": 3,
     "strength_bonus": 0,
     "defense_bonus": 1,
+    "magic_attack_bonus": 12,
     "requirements": {}
   },
   "apprentice_staff": {
@@ -941,7 +942,7 @@
     "attack_bonus": 5,
     "strength_bonus": 0,
     "defense_bonus": 2,
-    "magic_attack_bonus": 5,
+    "magic_attack_bonus": 10,
     "magic_damage_bonus": 2,
     "infinite_runes": "air_rune",
     "requirements": {
@@ -975,7 +976,7 @@
     "strength_bonus": 0,
     "defense_bonus": 4,
     "magic_attack_bonus": 12,
-    "magic_damage_bonus": 4,
+    "magic_damage_bonus": 5,
     "infinite_runes": "earth_rune",
     "requirements": {
       "magic": 10
@@ -1026,7 +1027,7 @@
     "strength_bonus": 0,
     "defense_bonus": 8,
     "magic_attack_bonus": 33,
-    "magic_damage_bonus": 9,
+    "magic_damage_bonus": 12,
     "infinite_runes": "chaos_rune",
     "requirements": {
       "magic": 35
@@ -1070,13 +1071,13 @@
     "display_name": "Staff of Blood",
     "slot": "weapon",
     "combat_style": "magic",
-    "attack_speed": 1.5,
+    "attack_speed": 2.0,
     "description": "A staff infused with blood runes. Provides infinite blood runes.",
     "attack_bonus": 40,
     "strength_bonus": 0,
     "defense_bonus": 12,
     "magic_attack_bonus": 58,
-    "magic_damage_bonus": 15,
+    "magic_damage_bonus": 12,
     "infinite_runes": "blood_rune",
     "requirements": {
       "magic": 65
@@ -2248,7 +2249,7 @@
     "strength_bonus": 0,
     "defense_bonus": 5,
     "magic_attack_bonus": 12,
-    "magic_damage_bonus": 5,
+    "magic_damage_bonus": 8,
     "requirements": {}
   },
   "platinum_emerald_necklace": {
@@ -2736,7 +2737,7 @@
     "strength_bonus": 0,
     "defense_bonus": 2,
     "magic_attack_bonus": 12,
-    "magic_damage_bonus": 3,
+    "magic_damage_bonus": 1,
     "requirements": {
       "magic": 60
     }
@@ -5797,7 +5798,7 @@
     "strength_bonus": 0,
     "defense_bonus": 9,
     "magic_attack_bonus": 3,
-    "magic_damage_bonus": 0,
+    "magic_damage_bonus": 1,
     "requirements": {
       "magic": 10,
       "defense": 5
@@ -5813,7 +5814,7 @@
     "strength_bonus": 0,
     "defense_bonus": 7,
     "magic_attack_bonus": 2,
-    "magic_damage_bonus": 0,
+    "magic_damage_bonus": 1,
     "requirements": {
       "magic": 10,
       "defense": 5
@@ -5925,7 +5926,7 @@
     "strength_bonus": 0,
     "defense_bonus": 20,
     "magic_attack_bonus": 7,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 2,
     "requirements": {
       "magic": 30,
       "defense": 15
@@ -5941,7 +5942,7 @@
     "strength_bonus": 0,
     "defense_bonus": 16,
     "magic_attack_bonus": 6,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 2,
     "requirements": {
       "magic": 30,
       "defense": 15
@@ -5973,7 +5974,7 @@
     "strength_bonus": 0,
     "defense_bonus": 13,
     "magic_attack_bonus": 5,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 3,
     "requirements": {
       "magic": 40,
       "defense": 20
@@ -5989,7 +5990,7 @@
     "strength_bonus": 0,
     "defense_bonus": 27,
     "magic_attack_bonus": 9,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 5,
     "requirements": {
       "magic": 40,
       "defense": 20
@@ -6005,7 +6006,7 @@
     "strength_bonus": 0,
     "defense_bonus": 22,
     "magic_attack_bonus": 8,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 5,
     "requirements": {
       "magic": 40,
       "defense": 20
@@ -6021,7 +6022,7 @@
     "strength_bonus": 0,
     "defense_bonus": 10,
     "magic_attack_bonus": 4,
-    "magic_damage_bonus": 0,
+    "magic_damage_bonus": 3,
     "requirements": {
       "magic": 40,
       "defense": 20
@@ -6037,7 +6038,7 @@
     "strength_bonus": 0,
     "defense_bonus": 18,
     "magic_attack_bonus": 6,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 4,
     "requirements": {
       "magic": 50,
       "defense": 25
@@ -6053,7 +6054,7 @@
     "strength_bonus": 0,
     "defense_bonus": 37,
     "magic_attack_bonus": 11,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 18,
     "requirements": {
       "magic": 50,
       "defense": 25
@@ -6069,7 +6070,7 @@
     "strength_bonus": 0,
     "defense_bonus": 31,
     "magic_attack_bonus": 10,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 16,
     "requirements": {
       "magic": 50,
       "defense": 25
@@ -6085,7 +6086,7 @@
     "strength_bonus": 0,
     "defense_bonus": 14,
     "magic_attack_bonus": 5,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 4,
     "requirements": {
       "magic": 50,
       "defense": 25
@@ -6101,7 +6102,7 @@
     "strength_bonus": 0,
     "defense_bonus": 27,
     "magic_attack_bonus": 9,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 8,
     "requirements": {
       "magic": 70,
       "defense": 35
@@ -6117,7 +6118,7 @@
     "strength_bonus": 0,
     "defense_bonus": 55,
     "magic_attack_bonus": 15,
-    "magic_damage_bonus": 2,
+    "magic_damage_bonus": 18,
     "requirements": {
       "magic": 70,
       "defense": 35
@@ -6133,7 +6134,7 @@
     "strength_bonus": 0,
     "defense_bonus": 46,
     "magic_attack_bonus": 13,
-    "magic_damage_bonus": 2,
+    "magic_damage_bonus": 18,
     "requirements": {
       "magic": 70,
       "defense": 35
@@ -6149,7 +6150,7 @@
     "strength_bonus": 0,
     "defense_bonus": 21,
     "magic_attack_bonus": 7,
-    "magic_damage_bonus": 1,
+    "magic_damage_bonus": 8,
     "requirements": {
       "magic": 70,
       "defense": 35
