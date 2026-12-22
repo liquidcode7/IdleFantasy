@@ -688,6 +688,7 @@
     <string name="combat_no_spells">No spells available at your magic level.</string>
     <string name="combat_only_castable">Only Castable</string>
     <string name="combat_max_hit">max hit</string>
+    <string name="combat_spell_base_hit">base hit %1$d</string>
     <string name="combat_you_have_runes">(you have %1$d %2$s)</string>
     <string name="combat_infinite_runes">(infinite %1$s)</string>
     <string name="combat_spell_locked">Requires Magic level %1$d</string>

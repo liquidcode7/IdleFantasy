@@ -200,7 +200,8 @@ internal fun SpellLoadoutPicker(
                             }
                             Column(horizontalAlignment = Alignment.End) {
                                 Text(
-                                    text  = "${stringResource(R.string.combat_max_hit)} ${spell.maxHit}",
+                                    // The spell's own base: the real max hit adds magic level and gear (MagicDamage).
+                                    text  = stringResource(R.string.combat_spell_base_hit, spell.maxHit),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
