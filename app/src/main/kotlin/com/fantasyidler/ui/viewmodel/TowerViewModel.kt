@@ -404,7 +404,7 @@ class TowerViewModel @Inject constructor(
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit         = MagicDamage.spellMaxHit(
                         spellBase  = selectedSpell?.maxHit ?: 0,
-                        magicLevel = (levels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                        magicLevel = (levels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + (potionBonuses["magic"] ?: 0),
                         gearDamage = totalMagicDmgBonus,
                         paysRunes  = runeKey != null,
                     ),

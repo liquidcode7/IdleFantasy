@@ -959,7 +959,7 @@ class QueuedSessionStarter @Inject constructor(
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit        = MagicDamage.spellMaxHit(
                         spellBase  = spell?.maxHit ?: 0,
-                        magicLevel = (bossLevels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, bossLevels[Skills.MAGIC] ?: 1),
+                        magicLevel = (bossLevels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, bossLevels[Skills.MAGIC] ?: 1) + (bossPotionBonuses["magic"] ?: 0),
                         gearDamage = totalMagicDmgBonus,
                         paysRunes  = bossRuneKey != null,
                     ),
@@ -1082,7 +1082,7 @@ class QueuedSessionStarter @Inject constructor(
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit         = MagicDamage.spellMaxHit(
                         spellBase  = spell?.maxHit ?: 0,
-                        magicLevel = (combatLevels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, combatLevels[Skills.MAGIC] ?: 1),
+                        magicLevel = (combatLevels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, combatLevels[Skills.MAGIC] ?: 1) + (combatPotBonuses["magic"] ?: 0),
                         gearDamage = totalMagicDmgBonus,
                         paysRunes  = queueRuneKey != null,
                     ),

@@ -1,5 +1,6 @@
 package com.fantasyidler.balance
 
+import com.fantasyidler.simulator.MagicDamage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -21,10 +22,14 @@ class StyleDpsTest {
     }
 
     @Test
-    fun `magic max hit is spell base plus gear damage today`() {
+    fun `magic max hit uses the shared formula with the magic potion added to level`() {
         val l = Loadout("magic", 70, listOf("staff_of_blood"), spell = "chaos_wave", paysRunes = true)
-        val expected = data.spells.getValue("chaos_wave").maxHit + (data.equipment.getValue("staff_of_blood").magicDamageBonus ?: 0)
-        assertEquals(expected, StyleDps.maxHit(l, data))
+        val base = data.spells.getValue("chaos_wave").maxHit
+        val gear = data.equipment.getValue("staff_of_blood").magicDamageBonus ?: 0
+        assertEquals(MagicDamage.spellMaxHit(base, 70, gear, true), StyleDps.maxHit(l, data))
+        val potted = l.copy(potion = "magic_potion")
+        val bonus = data.herblore.getValue("magic_potion").effects.getValue("magic")
+        assertEquals(MagicDamage.spellMaxHit(base, 70 + bonus, gear, true), StyleDps.maxHit(potted, data))
     }
 
     @Test

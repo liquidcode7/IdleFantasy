@@ -837,7 +837,8 @@ class CombatViewModel @Inject constructor(
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit         = MagicDamage.spellMaxHit(
                         spellBase  = selectedSpell?.maxHit ?: 0,
-                        magicLevel = (levels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                        // Magic potions raise spell damage, like strength and ranging potions do for melee and ranged.
+                        magicLevel = (levels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + (potionBonuses["magic"] ?: 0),
                         gearDamage = totalMagicDmgBonus,
                         paysRunes  = simulatorRuneKey != null,
                     ),
@@ -1067,7 +1068,7 @@ class CombatViewModel @Inject constructor(
                     rangedGearStrengthBonus = bossRangedStrBonus,
                     spellMaxHit        = MagicDamage.spellMaxHit(
                         spellBase  = selectedSpell?.maxHit ?: 0,
-                        magicLevel = magicLevel + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                        magicLevel = magicLevel + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + (potionBonuses["magic"] ?: 0),
                         gearDamage = bossMagicDmgBonus,
                         paysRunes  = bossRuneKey != null,
                     ),
@@ -1485,7 +1486,7 @@ class CombatViewModel @Inject constructor(
             rangedGearStrengthBonus = bossRangedStrBonus,
             spellMaxHit        = MagicDamage.spellMaxHit(
                 spellBase  = selectedSpell?.maxHit ?: 0,
-                magicLevel = magicLevel + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                magicLevel = magicLevel + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + (potionBonuses["magic"] ?: 0),
                 gearDamage = bossMagicDmgBonus,
                 paysRunes  = bossRuneKey != null,
             ),

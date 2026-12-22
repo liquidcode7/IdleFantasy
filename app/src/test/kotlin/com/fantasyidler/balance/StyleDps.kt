@@ -55,8 +55,8 @@ object StyleDps {
     private fun potionBonus(l: Loadout, stat: String, data: BalanceData): Int =
         l.potion?.let { data.herblore[it] ?: error("unknown potion $it") }?.effects?.get(stat) ?: 0
 
-    /** Magic level fed to MagicDamage.spellMaxHit. Task 4 adds the magic potion here. */
-    fun magicLevelFor(l: Loadout): Int = l.level
+    /** Magic level fed to MagicDamage.spellMaxHit: level plus the loadout's magic potion. */
+    fun magicLevelFor(l: Loadout, data: BalanceData): Int = l.level + potionBonus(l, "magic", data)
 
     /** The style's accuracy level before gear: level plus that style's potion. */
     private fun attackLevel(l: Loadout, data: BalanceData): Int = l.level + when (l.style) {
@@ -74,7 +74,7 @@ object StyleDps {
         )
         "magic" -> {
             val spell = data.spells.getValue(l.spell ?: error("magic loadout without a spell"))
-            MagicDamage.spellMaxHit(spell.maxHit, magicLevelFor(l), s.magicDmg, l.paysRunes).coerceAtLeast(1)
+            MagicDamage.spellMaxHit(spell.maxHit, magicLevelFor(l, data), s.magicDmg, l.paysRunes).coerceAtLeast(1)
         }
         "melee" -> CombatSimulator.meleeMaxHit(
             effStrength = l.level + potionBonus(l, "strength", data) + s.gearStr,
