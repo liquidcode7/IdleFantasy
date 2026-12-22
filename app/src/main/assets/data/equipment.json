@@ -2344,8 +2344,8 @@
     "requirements": {
       "attack": 50
     },
-    "ranged_attack_bonus": 10,
-    "ranged_strength_bonus": 4,
+    "ranged_attack_bonus": 6,
+    "ranged_strength_bonus": 3,
     "magic_attack_bonus": 10,
     "magic_damage_bonus": 3
   },
@@ -5203,8 +5203,8 @@
     "attack_bonus": 3,
     "strength_bonus": 0,
     "defense_bonus": 6,
-    "ranged_attack_bonus": 10,
-    "ranged_strength_bonus": 4,
+    "ranged_attack_bonus": 4,
+    "ranged_strength_bonus": 3,
     "requirements": {
       "ranged": 40
     }
@@ -5215,13 +5215,13 @@
     "slot": "weapon",
     "combat_style": "ranged",
     "two_handed": true,
-    "attack_speed": 1.8,
+    "attack_speed": 2.0,
     "description": "Carved from glacier ice that never thaws. Awarded to the Frostfall's most tireless defenders.",
     "attack_bonus": 0,
     "strength_bonus": 0,
     "defense_bonus": 0,
-    "ranged_attack_bonus": 82,
-    "ranged_strength_bonus": 56,
+    "ranged_attack_bonus": 40,
+    "ranged_strength_bonus": 5,
     "requirements": {
       "ranged": 55
     }
