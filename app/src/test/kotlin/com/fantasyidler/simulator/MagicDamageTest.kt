@@ -16,14 +16,14 @@ import java.io.File
 class MagicDamageTest {
 
     @Test
-    fun `spell max hit matches hand-computed values at the starting constants`() {
-        // Literals assume GEAR_OFFSET = 64, CURVE_DIVISOR = 640, RUNE_COST_BONUS_PCT = 10.
-        // 44 + (99+99)*(99+64)*110/64000 = 44 + 3550140/64000 = 44 + 55
-        assertEquals(99, MagicDamage.spellMaxHit(spellBase = 44, magicLevel = 99, gearDamage = 99, paysRunes = true))
-        // 32 + (70+31)*(31+64)*100/64000 = 32 + 959500/64000 = 32 + 14
-        assertEquals(46, MagicDamage.spellMaxHit(spellBase = 32, magicLevel = 70, gearDamage = 31, paysRunes = false))
-        // 9 + (50+0)*64*100/64000 = 9 + 5
-        assertEquals(14, MagicDamage.spellMaxHit(spellBase = 9, magicLevel = 50, gearDamage = 0, paysRunes = false))
+    fun `spell max hit matches hand-computed values at the tuned constants`() {
+        // Literals assume GEAR_OFFSET = 16, CURVE_DIVISOR = 640, RUNE_COST_BONUS_PCT = 10.
+        // 44 + (99+99)*(99+16)*110/64000 = 44 + 2504700/64000 = 44 + 39
+        assertEquals(83, MagicDamage.spellMaxHit(spellBase = 44, magicLevel = 99, gearDamage = 99, paysRunes = true))
+        // 32 + (70+31)*(31+16)*100/64000 = 32 + 474700/64000 = 32 + 7
+        assertEquals(39, MagicDamage.spellMaxHit(spellBase = 32, magicLevel = 70, gearDamage = 31, paysRunes = false))
+        // 9 + (50+0)*16*100/64000 = 9 + 1
+        assertEquals(10, MagicDamage.spellMaxHit(spellBase = 9, magicLevel = 50, gearDamage = 0, paysRunes = false))
     }
 
     @Test

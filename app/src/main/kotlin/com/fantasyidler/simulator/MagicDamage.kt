@@ -11,9 +11,11 @@ object MagicDamage {
 
     /**
      * Added to gear damage in the curve's second factor, the same role as the `+ 64` in melee's
-     * max hit. Higher values make level matter more for lightly geared casters.
+     * max hit. Higher values make level matter more for lightly geared casters. Magic sits well
+     * below melee's 64 because spells carry their own base damage: at 64 the curve alone put
+     * mid-game casters 10-50% ahead of melee before any robe bonus.
      */
-    const val GEAR_OFFSET = 64
+    const val GEAR_OFFSET = 16
 
     /** Divisor of the level-and-gear curve; 640 is melee's. Higher values shrink the curve's bonus. */
     const val CURVE_DIVISOR = 640
