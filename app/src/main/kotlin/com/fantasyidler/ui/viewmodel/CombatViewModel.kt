@@ -1314,6 +1314,8 @@ class CombatViewModel @Inject constructor(
                 "ranged" -> weapon?.rangedStrengthBonus ?: 0; else -> weapon?.strengthBonus ?: 0
             }
             val totalDef = armorDef + (weapon?.defenseBonus ?: 0)
+            val magicLevel = (levels[Skills.MAGIC] ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1)
+            val magicDmgBonus = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.magicDamageBonus ?: 0 } + (weapon?.magicDamageBonus ?: 0)
 
             return RatingLoadout(
                 weapon      = weapon,
@@ -1325,8 +1327,13 @@ class CombatViewModel @Inject constructor(
                 def = (levels[Skills.DEFENSE]   ?: 1) + totalDef + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
                 hp  = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.hpLevelBonus(flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
                 rng = (levels[Skills.RANGED]    ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
-                mgc = (levels[Skills.MAGIC]     ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
-                spellMaxHit = if (combatStyle == "magic") activeSpell?.maxHit ?: 0 else 0,
+                mgc = magicLevel,
+                spellMaxHit = if (combatStyle == "magic" && activeSpell != null) MagicDamage.spellMaxHit(
+                    spellBase  = activeSpell.maxHit,
+                    magicLevel = magicLevel,
+                    gearDamage = magicDmgBonus,
+                    paysRunes  = !MagicDamage.staffCoversRunes(weapon, activeSpell),
+                ) else 0,
             )
         }
         val mainland = loadoutFor(mainlandLevels)
