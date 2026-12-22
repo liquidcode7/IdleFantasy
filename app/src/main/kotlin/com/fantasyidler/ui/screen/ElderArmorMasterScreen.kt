@@ -47,9 +47,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
 import com.fantasyidler.data.model.ElderContent
-import com.fantasyidler.ui.viewmodel.ELDER_STYLE_MAGIC
-import com.fantasyidler.ui.viewmodel.ELDER_STYLE_MELEE
-import com.fantasyidler.ui.viewmodel.ELDER_STYLE_RANGED
 import com.fantasyidler.ui.viewmodel.ElderArmorMasterViewModel
 import com.fantasyidler.ui.viewmodel.ElderPieceRow
 
@@ -100,7 +97,7 @@ fun ElderArmorMasterScreen(
                     Column(Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text       = stringResource(R.string.elder_set_progress_style, stringResource(styleLabelRes(setProgress.style))),
+                                text       = stringResource(R.string.elder_set_progress_style, stringResource(elderStyleLabelRes(setProgress.style))),
                                 style      = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 modifier   = Modifier.weight(1f),
@@ -268,11 +265,11 @@ private fun SigilEmbedderCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(10.dp))
-            listOf(ELDER_STYLE_MELEE, ELDER_STYLE_RANGED, ELDER_STYLE_MAGIC).forEach { style ->
+            listOf(ElderContent.STYLE_MELEE, ElderContent.STYLE_RANGED, ElderContent.STYLE_MAGIC).forEach { style ->
                 val styleRows = rows.filter { it.style == style }
                 if (styleRows.isEmpty()) return@forEach
                 Text(
-                    text       = stringResource(styleLabelRes(style)),
+                    text       = stringResource(elderStyleLabelRes(style)),
                     style      = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color      = MaterialTheme.colorScheme.primary,
@@ -352,10 +349,4 @@ private fun SigilSocketRow(
             }
         }
     }
-}
-
-private fun styleLabelRes(style: String): Int = when (style) {
-    ELDER_STYLE_RANGED -> R.string.label_ranged_style
-    ELDER_STYLE_MAGIC  -> R.string.label_magic_style
-    else               -> R.string.label_melee
 }

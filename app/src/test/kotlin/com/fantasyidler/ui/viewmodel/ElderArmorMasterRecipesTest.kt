@@ -29,7 +29,7 @@ class ElderArmorMasterRecipesTest {
 
     /** Melee Elder pieces are smithed, so they are checked against smithing.json; ranged and magic pieces against crafting.json. */
     private fun sourceFor(r: ElderRecipe): JsonObject =
-        (if (r.style == ELDER_STYLE_MELEE) smithing else crafting)
+        (if (r.style == ElderContent.STYLE_MELEE) smithing else crafting)
             .getValue(r.key).jsonObject
 
     private fun materialsOf(recipe: JsonObject): Map<String, Int> =
@@ -39,7 +39,7 @@ class ElderArmorMasterRecipesTest {
     fun `every elder recipe has an equipment entry and a recipe entry with the same materials`() {
         ELDER_RECIPES.forEach { r ->
             assertTrue("${r.key} missing from equipment.json", equipment.containsKey(r.key))
-            val source = if (r.style == ELDER_STYLE_MELEE) smithing else crafting
+            val source = if (r.style == ElderContent.STYLE_MELEE) smithing else crafting
             assertTrue("${r.key} missing from its recipe file", source.containsKey(r.key))
             assertEquals("${r.key} materials drifted", materialsOf(sourceFor(r)), r.materials.toMap())
         }
@@ -53,26 +53,26 @@ class ElderArmorMasterRecipesTest {
     @Test
     fun `each style has head body legs boots ring and necklace`() {
         val core = setOf("Head", "Body", "Legs", "Boots", "Ring", "Necklace")
-        listOf(ELDER_STYLE_MELEE, ELDER_STYLE_RANGED, ELDER_STYLE_MAGIC).forEach { style ->
+        listOf(ElderContent.STYLE_MELEE, ElderContent.STYLE_RANGED, ElderContent.STYLE_MAGIC).forEach { style ->
             val slots = ELDER_RECIPES.filter { it.style == style }.map { it.slot }
             assertTrue("$style missing core slots", slots.containsAll(core))
             assertEquals("$style has duplicate slots", slots.size, slots.toSet().size)
         }
         assertEquals(
             setOf("Head", "Body", "Legs", "Boots", "Ring", "Necklace", "Cape", "Shield"),
-            ELDER_RECIPES.filter { it.style == ELDER_STYLE_MELEE }.map { it.slot }.toSet(),
+            ELDER_RECIPES.filter { it.style == ElderContent.STYLE_MELEE }.map { it.slot }.toSet(),
         )
-        assertEquals(8, ELDER_RECIPES.count { it.style == ELDER_STYLE_MELEE })
-        assertEquals(6, ELDER_RECIPES.count { it.style == ELDER_STYLE_RANGED })
-        assertEquals(6, ELDER_RECIPES.count { it.style == ELDER_STYLE_MAGIC })
+        assertEquals(8, ELDER_RECIPES.count { it.style == ElderContent.STYLE_MELEE })
+        assertEquals(6, ELDER_RECIPES.count { it.style == ElderContent.STYLE_RANGED })
+        assertEquals(6, ELDER_RECIPES.count { it.style == ElderContent.STYLE_MAGIC })
     }
 
     @Test
     fun `recipe keys are unique and match the ElderContent set lists`() {
         assertEquals(ELDER_RECIPES.size, ELDER_RECIPES.map { it.key }.toSet().size)
-        assertEquals(ElderContent.MELEE_SET.toSet(), ELDER_RECIPES.filter { it.style == ELDER_STYLE_MELEE }.map { it.key }.toSet())
-        assertEquals(ElderContent.RANGED_SET.toSet(), ELDER_RECIPES.filter { it.style == ELDER_STYLE_RANGED }.map { it.key }.toSet())
-        assertEquals(ElderContent.MAGIC_SET.toSet(), ELDER_RECIPES.filter { it.style == ELDER_STYLE_MAGIC }.map { it.key }.toSet())
+        assertEquals(ElderContent.MELEE_SET.toSet(), ELDER_RECIPES.filter { it.style == ElderContent.STYLE_MELEE }.map { it.key }.toSet())
+        assertEquals(ElderContent.RANGED_SET.toSet(), ELDER_RECIPES.filter { it.style == ElderContent.STYLE_RANGED }.map { it.key }.toSet())
+        assertEquals(ElderContent.MAGIC_SET.toSet(), ELDER_RECIPES.filter { it.style == ElderContent.STYLE_MAGIC }.map { it.key }.toSet())
     }
 
     @Test

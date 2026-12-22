@@ -256,10 +256,8 @@ class ArmoryViewModel @Inject constructor(
             "coastal_helm", "coastal_platebody", "coastal_platelegs", "coastal_boots",
             "grove_helm",   "grove_platebody",   "grove_platelegs",   "grove_boots",
             "volcanic_helm","volcanic_platebody","volcanic_platelegs","volcanic_boots",
-            "elder_helm",   "elder_platebody",   "elder_platelegs",   "elder_boots",
-            "elder_cape",   "elder_shield",      "elder_signet_ring", "elder_amulet",
             "ancient_signet",
-        ) + ElderContent.RANGED_SET + ElderContent.MAGIC_SET
+        ) + ElderContent.ALL_PIECES
 
         fun formatChancePct(chance: Double): String {
             if (chance >= 1.0) return "Always"

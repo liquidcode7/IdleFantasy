@@ -190,10 +190,6 @@ class ElderArmorMasterViewModel @Inject constructor(
     fun snackbarConsumed() { _snack.value = null }
 }
 
-const val ELDER_STYLE_MELEE  = ElderContent.STYLE_MELEE
-const val ELDER_STYLE_RANGED = ElderContent.STYLE_RANGED
-const val ELDER_STYLE_MAGIC  = ElderContent.STYLE_MAGIC
-
 /** One Elder piece the Armor Master offers. [materials] must match the game's recipe JSON. */
 internal data class ElderRecipe(
     val key: String,
@@ -208,47 +204,47 @@ internal data class ElderRecipe(
  * magic pieces mirror recipes/crafting.json (ElderArmorMasterRecipesTest keeps them equal).
  */
 internal val ELDER_RECIPES: List<ElderRecipe> = listOf(
-    ElderRecipe("elder_helm",        "Elder Helm",      "Head",     ELDER_STYLE_MELEE,
+    ElderRecipe("elder_helm",        "Elder Helm",      "Head",     ElderContent.STYLE_MELEE,
         listOf("starforged_bar" to 5, "starwood_log" to 3, "ancient_sigil" to 5)),
-    ElderRecipe("elder_platebody",   "Elder Platebody", "Body",     ELDER_STYLE_MELEE,
+    ElderRecipe("elder_platebody",   "Elder Platebody", "Body",     ElderContent.STYLE_MELEE,
         listOf("starforged_bar" to 8, "starwood_log" to 4, "ancient_sigil" to 5)),
-    ElderRecipe("elder_platelegs",   "Elder Platelegs", "Legs",     ELDER_STYLE_MELEE,
+    ElderRecipe("elder_platelegs",   "Elder Platelegs", "Legs",     ElderContent.STYLE_MELEE,
         listOf("starforged_bar" to 7, "starwood_log" to 4, "ancient_sigil" to 5)),
-    ElderRecipe("elder_boots",       "Elder Boots",     "Boots",    ELDER_STYLE_MELEE,
+    ElderRecipe("elder_boots",       "Elder Boots",     "Boots",    ElderContent.STYLE_MELEE,
         listOf("starforged_bar" to 4, "starwood_log" to 2, "ancient_sigil" to 5)),
-    ElderRecipe("elder_cape",        "Elder Cape",      "Cape",     ELDER_STYLE_MELEE,
+    ElderRecipe("elder_cape",        "Elder Cape",      "Cape",     ElderContent.STYLE_MELEE,
         listOf("abyssal_log" to 20, "starforged_bar" to 2, "ancient_sigil" to 5)),
-    ElderRecipe("elder_shield",      "Elder Shield",    "Shield",   ELDER_STYLE_MELEE,
+    ElderRecipe("elder_shield",      "Elder Shield",    "Shield",   ElderContent.STYLE_MELEE,
         listOf("starforged_bar" to 6, "abyssal_log" to 4, "ancient_sigil" to 5)),
-    ElderRecipe("elder_signet_ring", "Elder Ring",      "Ring",     ELDER_STYLE_MELEE,
+    ElderRecipe("elder_signet_ring", "Elder Ring",      "Ring",     ElderContent.STYLE_MELEE,
         listOf("starforged_bar" to 3, "elder_ruby" to 1, "ancient_sigil" to 5)),
-    ElderRecipe("elder_amulet",      "Elder Amulet",    "Necklace", ELDER_STYLE_MELEE,
+    ElderRecipe("elder_amulet",      "Elder Amulet",    "Necklace", ElderContent.STYLE_MELEE,
         listOf("starforged_bar" to 3, "elder_sapphire" to 1, "ancient_sigil" to 5)),
 
-    ElderRecipe("elder_coif",          "Elder Coif",        "Head",     ELDER_STYLE_RANGED,
+    ElderRecipe("elder_coif",          "Elder Coif",        "Head",     ElderContent.STYLE_RANGED,
         listOf("wyvern_hide" to 5, "elder_essence" to 3, "ancient_sigil" to 5)),
-    ElderRecipe("elder_hide_body",     "Elder Hide Body",   "Body",     ELDER_STYLE_RANGED,
+    ElderRecipe("elder_hide_body",     "Elder Hide Body",   "Body",     ElderContent.STYLE_RANGED,
         listOf("wyvern_hide" to 8, "elder_essence" to 4, "ancient_sigil" to 5)),
-    ElderRecipe("elder_chaps",         "Elder Chaps",       "Legs",     ELDER_STYLE_RANGED,
+    ElderRecipe("elder_chaps",         "Elder Chaps",       "Legs",     ElderContent.STYLE_RANGED,
         listOf("wyvern_hide" to 7, "elder_essence" to 4, "ancient_sigil" to 5)),
-    ElderRecipe("elder_hide_boots",    "Elder Hide Boots",  "Boots",    ELDER_STYLE_RANGED,
+    ElderRecipe("elder_hide_boots",    "Elder Hide Boots",  "Boots",    ElderContent.STYLE_RANGED,
         listOf("wyvern_hide" to 4, "elder_essence" to 2, "ancient_sigil" to 5)),
-    ElderRecipe("elder_ranger_ring",   "Elder Ranger Ring", "Ring",     ELDER_STYLE_RANGED,
+    ElderRecipe("elder_ranger_ring",   "Elder Ranger Ring", "Ring",     ElderContent.STYLE_RANGED,
         listOf("starforged_bar" to 3, "elder_emerald" to 1, "ancient_sigil" to 5)),
-    ElderRecipe("elder_ranger_amulet", "Elder Ranger Amulet", "Necklace", ELDER_STYLE_RANGED,
+    ElderRecipe("elder_ranger_amulet", "Elder Ranger Amulet", "Necklace", ElderContent.STYLE_RANGED,
         listOf("starforged_bar" to 3, "elder_emerald" to 1, "ancient_sigil" to 5)),
 
-    ElderRecipe("elder_hood",          "Elder Hood",        "Head",     ELDER_STYLE_MAGIC,
+    ElderRecipe("elder_hood",          "Elder Hood",        "Head",     ElderContent.STYLE_MAGIC,
         listOf("shadow_silk" to 5, "elder_essence" to 3, "ancient_sigil" to 5)),
-    ElderRecipe("elder_robe_top",      "Elder Robe Top",    "Body",     ELDER_STYLE_MAGIC,
+    ElderRecipe("elder_robe_top",      "Elder Robe Top",    "Body",     ElderContent.STYLE_MAGIC,
         listOf("shadow_silk" to 8, "elder_essence" to 4, "ancient_sigil" to 5)),
-    ElderRecipe("elder_robe_bottom",   "Elder Robe Bottom", "Legs",     ELDER_STYLE_MAGIC,
+    ElderRecipe("elder_robe_bottom",   "Elder Robe Bottom", "Legs",     ElderContent.STYLE_MAGIC,
         listOf("shadow_silk" to 7, "elder_essence" to 4, "ancient_sigil" to 5)),
-    ElderRecipe("elder_mage_boots",    "Elder Mage Boots",  "Boots",    ELDER_STYLE_MAGIC,
+    ElderRecipe("elder_mage_boots",    "Elder Mage Boots",  "Boots",    ElderContent.STYLE_MAGIC,
         listOf("shadow_silk" to 4, "elder_essence" to 2, "ancient_sigil" to 5)),
-    ElderRecipe("elder_mage_ring",     "Elder Mage Ring",   "Ring",     ELDER_STYLE_MAGIC,
+    ElderRecipe("elder_mage_ring",     "Elder Mage Ring",   "Ring",     ElderContent.STYLE_MAGIC,
         listOf("starforged_bar" to 3, "elder_sapphire" to 1, "ancient_sigil" to 5)),
-    ElderRecipe("elder_mage_amulet",   "Elder Mage Amulet", "Necklace", ELDER_STYLE_MAGIC,
+    ElderRecipe("elder_mage_amulet",   "Elder Mage Amulet", "Necklace", ElderContent.STYLE_MAGIC,
         listOf("starforged_bar" to 3, "elder_sapphire" to 1, "ancient_sigil" to 5)),
 )
 
