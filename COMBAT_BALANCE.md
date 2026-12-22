@@ -76,7 +76,7 @@ Each dungeon level group passes when the median dungeon is inside the band and e
 
 **Magic potions count** (`CombatViewModel`, `TowerViewModel`, `QueuedSessionStarter`). A magic potion now raises the magic level fed into the formula, the way a strength potion feeds melee. Before, it only helped accuracy.
 
-**Spell base hits** (`spells.json`). Small nudges where a band needed them: wind strike 3 → 1, wind wave 16 → 13, mind wave 27 → 23, and a handful of ±1 or ±2 changes elsewhere. The strikes from fire strike up each gained 1, so every strike hits harder than the one unlocked before it. Earth strike still ties water strike, as it does today.
+**Spell base hits** (`spells.json`). Small nudges where a band needed them: wind strike 3 → 1, wind wave 16 → 13, mind wave 27 → 23, and a handful of ±1 or ±2 changes elsewhere. The strikes from fire strike up each gained 1, so from fire strike on every strike hits harder than the one before it. Earth strike still ties water strike, as it does today.
 
 **Ranged and magic gear** (`equipment.json`). Crafted hides now carry 5–13 ranged strength a piece and crafted robes up to 18 magic damage, on roughly melee's scale. Ranged strength moved out of the bows and into the hides, so bows mostly bring accuracy and the armor brings damage. Crafted gem jewelry carries real numbers too. Raid, Tower and heirloom ranged and magic weapons got raised so they still sit at the top of their tier.
 
@@ -143,7 +143,7 @@ The band checks are ordinary unit tests in `CombatBalanceBandsTest`, so they run
 ./gradlew testDebugUnitTest
 ```
 
-On this branch that's 574 tests: 573 pass and one is skipped, the sweep. It's opt-in because it's slow and writes files:
+On this branch that's 578 tests: 577 pass and one is skipped, the sweep. It's opt-in because it's slow and writes files:
 
 ```
 BALANCE_SWEEP=1 ./gradlew cleanTestDebugUnitTest testDebugUnitTest --tests '*CombatBalanceSweep*'
