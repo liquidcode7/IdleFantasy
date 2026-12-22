@@ -26,11 +26,11 @@ level,where,style,variant,weapon,ammo_or_spell,max_hit,dps,ratio_vs_melee,potion
 15,shadow_den,melee,,iron_scimitar,,10,1.85,1.000,none
 15,shadow_den,ranged,,shortbow,iron_arrow,9,1.59,0.863,none
 15,shadow_den,magic,runes,staff_of_fire,water_bolt,7,1.61,0.871,none
-15,shadow_den,magic,free,staff_of_water,water_bolt,7,1.31,0.712,none
+15,shadow_den,magic,free,staff_of_fire,fire_strike,6,1.38,0.747,none
 18,fortress_ruins,melee,,bronze_2h_sword,,10,1.63,1.000,none
 18,fortress_ruins,ranged,,shortbow,iron_arrow,9,1.45,0.893,none
 18,fortress_ruins,magic,runes,staff_of_fire,water_bolt,7,1.55,0.952,none
-18,fortress_ruins,magic,free,staff_of_water,water_bolt,7,1.24,0.762,none
+18,fortress_ruins,magic,free,staff_of_fire,fire_strike,6,1.33,0.816,none
 20,ancient_forest_ruins,melee,,steel_scimitar,,15,2.51,1.000,none
 20,ancient_forest_ruins,ranged,,oak_shortbow,iron_arrow,11,2.20,0.878,none
 20,ancient_forest_ruins,magic,runes,staff_of_fire,wind_blast,11,2.03,0.812,none
@@ -174,11 +174,11 @@ level,where,style,variant,weapon,ammo_or_spell,max_hit,dps,ratio_vs_melee,potion
 15,shadow_den,melee,,iron_scimitar,,10,1.86,1.000,best
 15,shadow_den,ranged,,shortbow,iron_arrow,9,1.59,0.858,best
 15,shadow_den,magic,runes,staff_of_fire,water_bolt,7,1.61,0.867,best
-15,shadow_den,magic,free,staff_of_water,water_bolt,7,1.31,0.708,best
+15,shadow_den,magic,free,staff_of_fire,fire_strike,6,1.38,0.743,best
 18,fortress_ruins,melee,,bronze_2h_sword,,10,1.64,1.000,best
 18,fortress_ruins,ranged,,shortbow,iron_arrow,9,1.47,0.895,best
 18,fortress_ruins,magic,runes,staff_of_fire,water_bolt,7,1.55,0.941,best
-18,fortress_ruins,magic,free,staff_of_water,water_bolt,7,1.24,0.753,best
+18,fortress_ruins,magic,free,staff_of_fire,fire_strike,6,1.33,0.807,best
 20,ancient_forest_ruins,melee,,steel_scimitar,,16,2.67,1.000,best
 20,ancient_forest_ruins,ranged,,oak_shortbow,iron_arrow,11,2.22,0.831,best
 20,ancient_forest_ruins,magic,runes,staff_of_fire,wind_blast,11,2.03,0.761,best

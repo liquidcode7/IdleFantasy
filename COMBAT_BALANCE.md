@@ -76,7 +76,7 @@ Each dungeon level group passes when the median dungeon is inside the band and e
 
 **Magic potions count** (`CombatViewModel`, `TowerViewModel`, `QueuedSessionStarter`). A magic potion now raises the magic level fed into the formula, the way a strength potion feeds melee. Before, it only helped accuracy.
 
-**Spell base hits** (`spells.json`). Small nudges where a band needed them: wind strike 3 → 1, wind wave 16 → 13, mind wave 27 → 23, and a handful of ±1 or ±2 changes elsewhere.
+**Spell base hits** (`spells.json`). Small nudges where a band needed them: wind strike 3 → 1, wind wave 16 → 13, mind wave 27 → 23, and a handful of ±1 or ±2 changes elsewhere. The strikes from fire strike up each gained 1, so every strike hits harder than the one unlocked before it. Earth strike still ties water strike, as it does today.
 
 **Ranged and magic gear** (`equipment.json`). Crafted hides now carry 5–13 ranged strength a piece and crafted robes up to 18 magic damage, on roughly melee's scale. Ranged strength moved out of the bows and into the hides, so bows mostly bring accuracy and the armor brings damage. Crafted gem jewelry carries real numbers too. Raid, Tower and heirloom ranged and magic weapons got raised so they still sit at the top of their tier.
 
@@ -96,7 +96,7 @@ Each dungeon level group passes when the median dungeon is inside the band and e
 
 | Levels | Ranged before → after | Magic (runes) before → after | Magic (free) before → after |
 |---|---|---|---|
-| 6–30 | 49.0% → 88.7% | 141.6% → 88.5% | 112.1% → 75.8% |
+| 6–30 | 49.0% → 88.7% | 141.6% → 88.5% | 112.1% → 76.7% |
 | 31–59 | 75.4% → 94.1% | 150.5% → 101.2% | 129.0% → 90.6% |
 | 60–70 | 79.7% → 98.2% | 125.2% → 97.6% | 102.5% → 86.9% |
 | 71–99 | 123.7% → 109.8% | 144.0% → 103.7% | 116.3% → 97.7% |
