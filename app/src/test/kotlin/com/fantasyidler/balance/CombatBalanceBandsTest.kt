@@ -14,16 +14,15 @@ import java.util.Locale
 
 /**
  * The target curve for melee, ranged and magic, as DPS ratios against melee at the same stage.
- * Ships ignored: it is the goal tuning Tasks 7-9 drive to green, so the suite stays green until
- * then. Every test runs without potions and with each style's best potion, and its failure
- * message lists every miss, not just the first.
+ * Every test runs without potions and with each style's best potion, and its failure message
+ * lists every miss, not just the first.
  *
  * Dungeon bands are checked per level bucket: the median ratio of a style across the bucket's
  * dungeons must sit inside the band, and each single dungeon must sit inside the band widened by
  * [DUNGEON_ENVELOPE]. Tower stages are still checked one by one against the band.
  *
  * The enchanted-vs-Elder check compares each style's primary loadout in the two endgame tiers;
- * the Elder tier wears the Elder hide set for ranged (Task 7) and the Elder robes for magic (Task 8).
+ * the Elder tier wears the Elder hide set for ranged and the Elder robes for magic.
  */
 class CombatBalanceBandsTest {
 

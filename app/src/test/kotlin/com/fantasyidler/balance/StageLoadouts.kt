@@ -251,7 +251,7 @@ object StageLoadouts {
     private val runiteSapphire = listOf("runite_sapphire_necklace", "runite_sapphire_ring", "tower_cape", "ancient_signet")
 
     /**
-     * The old harness's level-99 tiers: [ELDER] (maxed heirlooms, Elder armor, unenchanted) and
+     * The two level-99 endgame tiers: [ELDER] (maxed heirlooms, Elder armor, unenchanted) and
      * [ENCHANTED] (double Empowered on every enchantable piece). In each list the order is
      * melee, ranged, magic paying runes (primary), extra magic rows, then the free-rune Void Staff.
      * Ranged: the Elder tier wears the Elder hide set and its jewelry; the enchanted tier is

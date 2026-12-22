@@ -27,7 +27,7 @@ class ElderArmorMasterRecipesTest {
     private val smithing = load("recipes/smithing.json")
     private val crafting = load("recipes/crafting.json")
 
-    /** R3: melee Elder recipes are compared to smithing.json, ranged/magic to crafting.json. */
+    /** Melee Elder pieces are smithed, so they are checked against smithing.json; ranged and magic pieces against crafting.json. */
     private fun sourceFor(r: ElderRecipe): JsonObject =
         (if (r.style == ELDER_STYLE_MELEE) smithing else crafting)
             .getValue(r.key).jsonObject
