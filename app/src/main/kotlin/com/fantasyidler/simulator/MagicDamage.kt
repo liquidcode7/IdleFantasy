@@ -10,14 +10,29 @@ import com.fantasyidler.data.json.SpellData
 object MagicDamage {
 
     /**
-     * Max hit of a spell with [spellBase] max hit and [gearDamage] total magic damage gear.
-     * [magicLevel] (level plus prestige bonuses, not potions) and [paysRunes] (true when the
-     * cast consumes runes) are threaded through for the level-and-gear curve that follows;
-     * they are not used yet.
+     * Added to gear damage in the curve's second factor, the same role as the `+ 64` in melee's
+     * max hit. Higher values make level matter more for lightly geared casters.
      */
-    @Suppress("UNUSED_PARAMETER")
-    fun spellMaxHit(spellBase: Int, magicLevel: Int, gearDamage: Int, paysRunes: Boolean): Int =
-        spellBase + gearDamage
+    const val GEAR_OFFSET = 64
+
+    /** Divisor of the level-and-gear curve; 640 is melee's. Higher values shrink the curve's bonus. */
+    const val CURVE_DIVISOR = 640
+
+    /** Percent bonus to the curve when the cast consumes runes, paying for the rune cost with damage. */
+    const val RUNE_COST_BONUS_PCT = 10
+
+    /**
+     * Max hit of a spell with [spellBase] max hit: the base plus a curve shaped like melee's,
+     * `(magicLevel + gearDamage) * (gearDamage + GEAR_OFFSET) / CURVE_DIVISOR`, scaled up by
+     * [RUNE_COST_BONUS_PCT] when [paysRunes] is true. [magicLevel] is level plus prestige bonus
+     * plus any magic potion. Computed in Long so extreme inputs cannot overflow.
+     */
+    fun spellMaxHit(spellBase: Int, magicLevel: Int, gearDamage: Int, paysRunes: Boolean): Int {
+        val runePct = if (paysRunes) 100 + RUNE_COST_BONUS_PCT else 100
+        val curve = (magicLevel.toLong() + gearDamage) * (gearDamage + GEAR_OFFSET) * runePct /
+            (CURVE_DIVISOR * 100L)
+        return (spellBase + curve).toInt()
+    }
 
     /** True when [weapon] gives infinite runes for [spell], so casting it costs nothing. */
     fun staffCoversRunes(weapon: EquipmentData?, spell: SpellData?): Boolean =

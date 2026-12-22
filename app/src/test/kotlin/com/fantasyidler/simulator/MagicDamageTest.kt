@@ -10,24 +10,69 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Pins [MagicDamage.spellMaxHit] to today's shipped rule, spell base plus magic damage gear,
- * whatever the magic level or rune payment, and [MagicDamage.staffCoversRunes].
+ * Pins [MagicDamage.spellMaxHit] to melee's level-and-gear shape, and
+ * [MagicDamage.staffCoversRunes] to shipped staff data.
  */
 class MagicDamageTest {
 
     @Test
-    fun `spell max hit is spell base plus gear damage`() {
-        assertEquals(44 + 99, MagicDamage.spellMaxHit(spellBase = 44, magicLevel = 99, gearDamage = 99, paysRunes = true))
-        assertEquals(32 + 31, MagicDamage.spellMaxHit(spellBase = 32, magicLevel = 70, gearDamage = 31, paysRunes = false))
-        assertEquals(9, MagicDamage.spellMaxHit(spellBase = 9, magicLevel = 50, gearDamage = 0, paysRunes = false))
+    fun `spell max hit matches hand-computed values at the starting constants`() {
+        // Literals assume GEAR_OFFSET = 64, CURVE_DIVISOR = 640, RUNE_COST_BONUS_PCT = 10.
+        // 44 + (99+99)*(99+64)*110/64000 = 44 + 3550140/64000 = 44 + 55
+        assertEquals(99, MagicDamage.spellMaxHit(spellBase = 44, magicLevel = 99, gearDamage = 99, paysRunes = true))
+        // 32 + (70+31)*(31+64)*100/64000 = 32 + 959500/64000 = 32 + 14
+        assertEquals(46, MagicDamage.spellMaxHit(spellBase = 32, magicLevel = 70, gearDamage = 31, paysRunes = false))
+        // 9 + (50+0)*64*100/64000 = 9 + 5
+        assertEquals(14, MagicDamage.spellMaxHit(spellBase = 9, magicLevel = 50, gearDamage = 0, paysRunes = false))
     }
 
     @Test
-    fun `magic level and rune payment do not change the max hit`() {
-        val expected = MagicDamage.spellMaxHit(20, 1, 40, true)
-        for (level in listOf(1, 50, 99, 120)) for (runes in listOf(true, false)) {
-            assertEquals(expected, MagicDamage.spellMaxHit(20, level, 40, runes))
+    fun `spell max hit follows the formula symbolically`() {
+        val level = 80
+        val gear = 60
+        val base = 25
+        val curve = (level + gear).toLong() * (gear + MagicDamage.GEAR_OFFSET)
+        val free = base + (curve * 100 / (MagicDamage.CURVE_DIVISOR * 100L)).toInt()
+        val paying = base + (curve * (100 + MagicDamage.RUNE_COST_BONUS_PCT) /
+            (MagicDamage.CURVE_DIVISOR * 100L)).toInt()
+        assertEquals(free, MagicDamage.spellMaxHit(base, level, gear, paysRunes = false))
+        assertEquals(paying, MagicDamage.spellMaxHit(base, level, gear, paysRunes = true))
+    }
+
+    @Test
+    fun `max hit never falls as magic level or gear damage rises`() {
+        for (runes in listOf(true, false)) {
+            for (gear in 0..400 step 10) {
+                var previous = 0
+                for (level in 1..120) {
+                    val hit = MagicDamage.spellMaxHit(30, level, gear, runes)
+                    assertTrue("level $level gear $gear runes $runes", hit >= previous)
+                    previous = hit
+                }
+            }
+            for (level in 1..120 step 7) {
+                var previous = 0
+                for (gear in 0..400) {
+                    val hit = MagicDamage.spellMaxHit(30, level, gear, runes)
+                    assertTrue("level $level gear $gear runes $runes", hit >= previous)
+                    previous = hit
+                }
+            }
         }
+    }
+
+    @Test
+    fun `paying runes never lowers the max hit`() {
+        for (level in 1..120 step 7) for (gear in 0..400 step 9) {
+            assertTrue(
+                MagicDamage.spellMaxHit(30, level, gear, true) >= MagicDamage.spellMaxHit(30, level, gear, false),
+            )
+        }
+    }
+
+    @Test
+    fun `extreme inputs do not overflow`() {
+        assertTrue(MagicDamage.spellMaxHit(100, 5000, 100_000, true) > 0)
     }
 
     @Test
