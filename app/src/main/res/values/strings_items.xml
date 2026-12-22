@@ -443,6 +443,10 @@
     <string name="item_platinum_emerald_ring_desc">A platinum ring set with an emerald.</string>
     <string name="item_platinum_emerald_necklace_name">Platinum Emerald Necklace</string>
     <string name="item_platinum_emerald_necklace_desc">A platinum necklace set with an emerald.</string>
+    <string name="item_runite_ruby_ring_name">Runite Ruby Ring</string>
+    <string name="item_runite_ruby_ring_desc">A runite ring set with a ruby. Enhances melee.</string>
+    <string name="item_runite_ruby_necklace_name">Runite Ruby Necklace</string>
+    <string name="item_runite_ruby_necklace_desc">A runite necklace set with a ruby. Enhances melee.</string>
     <string name="item_runite_emerald_ring_name">Runite Emerald Ring</string>
     <string name="item_runite_emerald_ring_desc">A runite ring set with an emerald. Enhances ranged.</string>
     <string name="item_runite_emerald_necklace_name">Runite Emerald Necklace</string>

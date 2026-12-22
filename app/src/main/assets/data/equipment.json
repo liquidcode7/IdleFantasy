@@ -2317,6 +2317,28 @@
     "ranged_strength_bonus": 12,
     "requirements": {}
   },
+  "runite_ruby_ring": {
+    "name": "runite_ruby_ring",
+    "display_name": "Runite Ruby Ring",
+    "slot": "ring",
+    "combat_style": "attack",
+    "description": "A runite ring set with a ruby. Enhances melee.",
+    "attack_bonus": 12,
+    "strength_bonus": 6,
+    "defense_bonus": 5,
+    "requirements": {}
+  },
+  "runite_ruby_necklace": {
+    "name": "runite_ruby_necklace",
+    "display_name": "Runite Ruby Necklace",
+    "slot": "necklace",
+    "combat_style": "attack",
+    "description": "A runite necklace set with a ruby. Enhances melee.",
+    "attack_bonus": 16,
+    "strength_bonus": 7,
+    "defense_bonus": 6,
+    "requirements": {}
+  },
   "platinum_ruby_necklace": {
     "name": "platinum_ruby_necklace",
     "display_name": "Platinum Ruby Necklace",

@@ -257,6 +257,30 @@
     "xp_per_item": 440,
     "time_per_item": 60
   },
+  "runite_ruby_ring": {
+    "type": "jewelry",
+    "display_name": "Runite Ruby Ring",
+    "level_required": 80,
+    "materials": {
+      "runite_bar": 1,
+      "ruby": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 350,
+    "time_per_item": 60
+  },
+  "runite_ruby_necklace": {
+    "type": "jewelry",
+    "display_name": "Runite Ruby Necklace",
+    "level_required": 84,
+    "materials": {
+      "runite_bar": 2,
+      "ruby": 1
+    },
+    "output_quantity": 1,
+    "xp_per_item": 440,
+    "time_per_item": 60
+  },
   "silver_ruby_ring": {
     "type": "jewelry",
     "display_name": "Silver Ruby Ring",
