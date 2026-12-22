@@ -719,9 +719,9 @@
     "attack_bonus": 0,
     "strength_bonus": 0,
     "defense_bonus": 0,
-    "ranged_attack_bonus": 8,
+    "ranged_attack_bonus": 10,
     "requirements": {},
-    "ranged_strength_bonus": 3
+    "ranged_strength_bonus": 1
   },
   "oak_bow": {
     "name": "oak_bow",
@@ -733,11 +733,11 @@
     "attack_bonus": 0,
     "strength_bonus": 0,
     "defense_bonus": 0,
-    "ranged_attack_bonus": 9,
+    "ranged_attack_bonus": 28,
     "requirements": {
       "ranged": 5
     },
-    "ranged_strength_bonus": 7
+    "ranged_strength_bonus": 9
   },
   "oak_shortbow": {
     "name": "oak_shortbow",
@@ -754,7 +754,7 @@
     "requirements": {
       "ranged": 5
     },
-    "ranged_strength_bonus": 9
+    "ranged_strength_bonus": 5
   },
   "willow_shortbow": {
     "name": "willow_shortbow",
@@ -767,11 +767,11 @@
     "attack_bonus": 0,
     "strength_bonus": 0,
     "defense_bonus": 0,
-    "ranged_attack_bonus": 20,
+    "ranged_attack_bonus": 21,
     "requirements": {
       "ranged": 20
     },
-    "ranged_strength_bonus": 18
+    "ranged_strength_bonus": 5
   },
   "maple_shortbow": {
     "name": "maple_shortbow",
@@ -784,11 +784,11 @@
     "attack_bonus": 0,
     "strength_bonus": 0,
     "defense_bonus": 0,
-    "ranged_attack_bonus": 29,
+    "ranged_attack_bonus": 41,
     "requirements": {
       "ranged": 30
     },
-    "ranged_strength_bonus": 26
+    "ranged_strength_bonus": 5
   },
   "yew_shortbow": {
     "name": "yew_shortbow",
@@ -805,7 +805,7 @@
     "requirements": {
       "ranged": 40
     },
-    "ranged_strength_bonus": 34
+    "ranged_strength_bonus": 5
   },
   "yew_longbow": {
     "name": "yew_longbow",
@@ -822,7 +822,7 @@
     "requirements": {
       "ranged": 50
     },
-    "ranged_strength_bonus": 48
+    "ranged_strength_bonus": 24
   },
   "magic_shortbow": {
     "name": "magic_shortbow",
@@ -839,7 +839,7 @@
     "requirements": {
       "ranged": 50
     },
-    "ranged_strength_bonus": 42
+    "ranged_strength_bonus": 5
   },
   "elven_shortbow": {
     "name": "elven_shortbow",
@@ -856,7 +856,7 @@
     "requirements": {
       "ranged": 75
     },
-    "ranged_strength_bonus": 55
+    "ranged_strength_bonus": 5
   },
   "elven_longbow": {
     "name": "elven_longbow",
@@ -873,7 +873,7 @@
     "requirements": {
       "ranged": 85
     },
-    "ranged_strength_bonus": 80
+    "ranged_strength_bonus": 36
   },
   "magic_longbow": {
     "name": "magic_longbow",
@@ -890,7 +890,7 @@
     "requirements": {
       "ranged": 60
     },
-    "ranged_strength_bonus": 60
+    "ranged_strength_bonus": 18
   },
   "tower_crossbow": {
     "name": "tower_crossbow",
@@ -2143,7 +2143,7 @@
     "strength_bonus": 0,
     "defense_bonus": 3,
     "ranged_attack_bonus": 7,
-    "ranged_strength_bonus": 3,
+    "ranged_strength_bonus": 5,
     "requirements": {}
   },
   "silver_ruby_necklace": {
@@ -2202,7 +2202,7 @@
     "strength_bonus": 0,
     "defense_bonus": 4,
     "ranged_attack_bonus": 10,
-    "ranged_strength_bonus": 4,
+    "ranged_strength_bonus": 6,
     "requirements": {}
   },
   "gold_ruby_necklace": {
@@ -2261,7 +2261,7 @@
     "strength_bonus": 0,
     "defense_bonus": 5,
     "ranged_attack_bonus": 13,
-    "ranged_strength_bonus": 5,
+    "ranged_strength_bonus": 10,
     "requirements": {}
   },
   "platinum_ruby_necklace": {
@@ -2588,7 +2588,7 @@
     "strength_bonus": 0,
     "defense_bonus": 4,
     "ranged_attack_bonus": 9,
-    "ranged_strength_bonus": 4,
+    "ranged_strength_bonus": 6,
     "requirements": {}
   },
   "platinum_ruby_ring": {
@@ -5187,7 +5187,7 @@
     "strength_bonus": 0,
     "defense_bonus": 4,
     "ranged_attack_bonus": 1,
-    "ranged_strength_bonus": 0,
+    "ranged_strength_bonus": 7,
     "requirements": {}
   },
   "leather_body": {
@@ -5200,7 +5200,7 @@
     "strength_bonus": 0,
     "defense_bonus": 7,
     "ranged_attack_bonus": 1,
-    "ranged_strength_bonus": 0,
+    "ranged_strength_bonus": 5,
     "requirements": {}
   },
   "leather_chaps": {
@@ -5213,7 +5213,7 @@
     "strength_bonus": 0,
     "defense_bonus": 6,
     "ranged_attack_bonus": 1,
-    "ranged_strength_bonus": 0,
+    "ranged_strength_bonus": 7,
     "requirements": {}
   },
   "leather_boots": {
@@ -5226,7 +5226,7 @@
     "strength_bonus": 0,
     "defense_bonus": 3,
     "ranged_attack_bonus": 1,
-    "ranged_strength_bonus": 0,
+    "ranged_strength_bonus": 7,
     "requirements": {}
   },
   "hardleather_coif": {
@@ -5239,7 +5239,7 @@
     "strength_bonus": 0,
     "defense_bonus": 6,
     "ranged_attack_bonus": 2,
-    "ranged_strength_bonus": 1,
+    "ranged_strength_bonus": 7,
     "requirements": {
       "ranged": 10,
       "defense": 5
@@ -5255,7 +5255,7 @@
     "strength_bonus": 0,
     "defense_bonus": 13,
     "ranged_attack_bonus": 3,
-    "ranged_strength_bonus": 1,
+    "ranged_strength_bonus": 5,
     "requirements": {
       "ranged": 10,
       "defense": 5
@@ -5271,7 +5271,7 @@
     "strength_bonus": 0,
     "defense_bonus": 11,
     "ranged_attack_bonus": 2,
-    "ranged_strength_bonus": 1,
+    "ranged_strength_bonus": 7,
     "requirements": {
       "ranged": 10,
       "defense": 5
@@ -5287,7 +5287,7 @@
     "strength_bonus": 0,
     "defense_bonus": 5,
     "ranged_attack_bonus": 1,
-    "ranged_strength_bonus": 0,
+    "ranged_strength_bonus": 7,
     "requirements": {
       "ranged": 10,
       "defense": 5
@@ -5303,7 +5303,7 @@
     "strength_bonus": 0,
     "defense_bonus": 10,
     "ranged_attack_bonus": 3,
-    "ranged_strength_bonus": 1,
+    "ranged_strength_bonus": 7,
     "requirements": {
       "ranged": 20,
       "defense": 10
@@ -5319,7 +5319,7 @@
     "strength_bonus": 0,
     "defense_bonus": 20,
     "ranged_attack_bonus": 5,
-    "ranged_strength_bonus": 2,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 20,
       "defense": 10
@@ -5335,7 +5335,7 @@
     "strength_bonus": 0,
     "defense_bonus": 17,
     "ranged_attack_bonus": 4,
-    "ranged_strength_bonus": 2,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 20,
       "defense": 10
@@ -5351,7 +5351,7 @@
     "strength_bonus": 0,
     "defense_bonus": 8,
     "ranged_attack_bonus": 2,
-    "ranged_strength_bonus": 1,
+    "ranged_strength_bonus": 7,
     "requirements": {
       "ranged": 20,
       "defense": 10
@@ -5367,7 +5367,7 @@
     "strength_bonus": 0,
     "defense_bonus": 14,
     "ranged_attack_bonus": 4,
-    "ranged_strength_bonus": 2,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 30,
       "defense": 15
@@ -5383,7 +5383,7 @@
     "strength_bonus": 0,
     "defense_bonus": 29,
     "ranged_attack_bonus": 7,
-    "ranged_strength_bonus": 3,
+    "ranged_strength_bonus": 12,
     "requirements": {
       "ranged": 30,
       "defense": 15
@@ -5399,7 +5399,7 @@
     "strength_bonus": 0,
     "defense_bonus": 25,
     "ranged_attack_bonus": 6,
-    "ranged_strength_bonus": 2,
+    "ranged_strength_bonus": 12,
     "requirements": {
       "ranged": 30,
       "defense": 15
@@ -5415,7 +5415,7 @@
     "strength_bonus": 0,
     "defense_bonus": 11,
     "ranged_attack_bonus": 3,
-    "ranged_strength_bonus": 1,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 30,
       "defense": 15
@@ -5431,7 +5431,7 @@
     "strength_bonus": 0,
     "defense_bonus": 20,
     "ranged_attack_bonus": 5,
-    "ranged_strength_bonus": 2,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 40,
       "defense": 20
@@ -5447,7 +5447,7 @@
     "strength_bonus": 0,
     "defense_bonus": 40,
     "ranged_attack_bonus": 9,
-    "ranged_strength_bonus": 4,
+    "ranged_strength_bonus": 13,
     "requirements": {
       "ranged": 40,
       "defense": 20
@@ -5463,7 +5463,7 @@
     "strength_bonus": 0,
     "defense_bonus": 34,
     "ranged_attack_bonus": 8,
-    "ranged_strength_bonus": 3,
+    "ranged_strength_bonus": 13,
     "requirements": {
       "ranged": 40,
       "defense": 20
@@ -5479,7 +5479,7 @@
     "strength_bonus": 0,
     "defense_bonus": 15,
     "ranged_attack_bonus": 4,
-    "ranged_strength_bonus": 2,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 40,
       "defense": 20
@@ -5495,7 +5495,7 @@
     "strength_bonus": 0,
     "defense_bonus": 27,
     "ranged_attack_bonus": 6,
-    "ranged_strength_bonus": 3,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 50,
       "defense": 25
@@ -5511,7 +5511,7 @@
     "strength_bonus": 0,
     "defense_bonus": 55,
     "ranged_attack_bonus": 11,
-    "ranged_strength_bonus": 5,
+    "ranged_strength_bonus": 13,
     "requirements": {
       "ranged": 50,
       "defense": 25
@@ -5527,7 +5527,7 @@
     "strength_bonus": 0,
     "defense_bonus": 46,
     "ranged_attack_bonus": 10,
-    "ranged_strength_bonus": 4,
+    "ranged_strength_bonus": 13,
     "requirements": {
       "ranged": 50,
       "defense": 25
@@ -5543,7 +5543,7 @@
     "strength_bonus": 0,
     "defense_bonus": 21,
     "ranged_attack_bonus": 5,
-    "ranged_strength_bonus": 2,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 50,
       "defense": 25
@@ -5559,7 +5559,7 @@
     "strength_bonus": 0,
     "defense_bonus": 40,
     "ranged_attack_bonus": 9,
-    "ranged_strength_bonus": 4,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 70,
       "defense": 35
@@ -5575,7 +5575,7 @@
     "strength_bonus": 0,
     "defense_bonus": 83,
     "ranged_attack_bonus": 15,
-    "ranged_strength_bonus": 7,
+    "ranged_strength_bonus": 13,
     "requirements": {
       "ranged": 70,
       "defense": 35
@@ -5591,7 +5591,7 @@
     "strength_bonus": 0,
     "defense_bonus": 69,
     "ranged_attack_bonus": 13,
-    "ranged_strength_bonus": 6,
+    "ranged_strength_bonus": 13,
     "requirements": {
       "ranged": 70,
       "defense": 35
@@ -5607,7 +5607,7 @@
     "strength_bonus": 0,
     "defense_bonus": 31,
     "ranged_attack_bonus": 7,
-    "ranged_strength_bonus": 3,
+    "ranged_strength_bonus": 8,
     "requirements": {
       "ranged": 70,
       "defense": 35
