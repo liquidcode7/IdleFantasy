@@ -36,7 +36,7 @@ class LightArmorTest {
     @Test
     fun `every hide and robe recipe makes wearable armour of its style`() {
         val armour = recipes.filterValues { it.type in armourTypes }
-        assertEquals("7 tiers x 4 pieces x 2 styles", 56, armour.size)
+        assertEquals("7 tiers x 4 pieces x 2 styles, plus the 4-piece Elder hide set", 60, armour.size)
         for ((key, recipe) in armour) {
             val item = equipment[key] ?: error("$key has a recipe but no equipment entry")
             val style = armourTypes.getValue(recipe.type)
@@ -49,9 +49,16 @@ class LightArmorTest {
 
     @Test
     fun `every armour material can be obtained`() {
-        val dropped = Json.parseToJsonElement(dataFile("enemies.json").readText()).jsonObject.values.flatMap { enemy ->
+        val enemyDrops = Json.parseToJsonElement(dataFile("enemies.json").readText()).jsonObject.values.flatMap { enemy ->
             enemy.jsonObject["drop_table"]?.jsonArray.orEmpty().map { it.jsonObject.getValue("item").jsonPrimitive.content }
-        }.toSet()
+        }
+        // Dungeon clear drops (ancient_sigil comes from the Elder Isle dungeons' rare_drops).
+        val dungeonDrops = File(dataFile("enemies.json").parentFile, "dungeons").listFiles { f -> f.extension == "json" }.orEmpty()
+            .flatMap { f ->
+                Json.parseToJsonElement(f.readText()).jsonObject["rare_drops"]?.jsonArray.orEmpty()
+                    .map { it.jsonObject.getValue("item").jsonPrimitive.content }
+            }
+        val dropped = (enemyDrops + dungeonDrops).toSet()
         val runes = Json.parseToJsonElement(dataFile("runes.json").readText()).jsonObject.keys
         val crafted = recipes.keys
         val inputs = recipes.filterValues { it.type in armourTypes || it.type == "material" }.values.flatMap { it.materials.keys }.toSet()

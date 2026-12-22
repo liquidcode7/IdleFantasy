@@ -12,8 +12,8 @@ import java.util.Locale
  * then. Every test runs without potions and with each style's best potion, and its failure
  * message lists every stage outside its band, not just the first.
  *
- * Tasks 7 and 8 add the Elder hide and robe sets; [enchantedBeatsElder] must be extended then to
- * compare against those sets (today it uses the Elder-era loadouts from endgameTiers).
+ * The enchanted-vs-Elder check compares each style's primary loadout in the two endgame tiers;
+ * for ranged the Elder tier wears the Elder hide set (Task 7). Task 8 does the same for the robes.
  */
 @Ignore("enabled in Task 9 once tuning lands")
 class CombatBalanceBandsTest {

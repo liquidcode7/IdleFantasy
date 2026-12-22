@@ -902,11 +902,11 @@
     "attack_bonus": 0,
     "strength_bonus": 0,
     "defense_bonus": 0,
-    "ranged_attack_bonus": 78,
+    "ranged_attack_bonus": 100,
     "requirements": {
       "ranged": 70
     },
-    "ranged_strength_bonus": 52
+    "ranged_strength_bonus": 110
   },
   "basic_staff": {
     "name": "basic_staff",
@@ -2264,6 +2264,32 @@
     "ranged_strength_bonus": 10,
     "requirements": {}
   },
+  "runite_emerald_ring": {
+    "name": "runite_emerald_ring",
+    "display_name": "Runite Emerald Ring",
+    "slot": "ring",
+    "combat_style": "ranged",
+    "description": "A runite ring set with an emerald. Enhances ranged.",
+    "attack_bonus": 5,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "ranged_attack_bonus": 9,
+    "ranged_strength_bonus": 7,
+    "requirements": {}
+  },
+  "runite_emerald_necklace": {
+    "name": "runite_emerald_necklace",
+    "display_name": "Runite Emerald Necklace",
+    "slot": "necklace",
+    "combat_style": "ranged",
+    "description": "A runite necklace set with an emerald. Enhances ranged.",
+    "attack_bonus": 6,
+    "strength_bonus": 0,
+    "defense_bonus": 6,
+    "ranged_attack_bonus": 13,
+    "ranged_strength_bonus": 12,
+    "requirements": {}
+  },
   "platinum_ruby_necklace": {
     "name": "platinum_ruby_necklace",
     "display_name": "Platinum Ruby Necklace",
@@ -2808,8 +2834,8 @@
     "requirements": {
       "attack": 70
     },
-    "ranged_attack_bonus": 12,
-    "ranged_strength_bonus": 10,
+    "ranged_attack_bonus": 14,
+    "ranged_strength_bonus": 14,
     "magic_attack_bonus": 12,
     "magic_damage_bonus": 5
   },
@@ -4769,12 +4795,12 @@
     "strength_bonus": 0,
     "defense_bonus": 0,
     "ranged_attack_bonus": 150,
-    "ranged_strength_bonus": 120,
+    "ranged_strength_bonus": 160,
     "requirements": {},
     "heirloom_skill": "ranged",
     "heirloom_base": {
       "ranged_attack_bonus": 9,
-      "ranged_strength_bonus": 7
+      "ranged_strength_bonus": 9
     }
   },
   "heirloom_staff": {
@@ -5040,6 +5066,84 @@
     "defense_bonus": 30,
     "requirements": {}
   },
+  "elder_coif": {
+    "name": "elder_coif",
+    "display_name": "Elder Coif",
+    "slot": "head",
+    "combat_style": "ranged",
+    "description": "The Elders' hunting hood. Wyvernhide cured in elder essence.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 60,
+    "ranged_attack_bonus": 18,
+    "ranged_strength_bonus": 22,
+    "requirements": {}
+  },
+  "elder_hide_body": {
+    "name": "elder_hide_body",
+    "display_name": "Elder Hide Body",
+    "slot": "body",
+    "combat_style": "ranged",
+    "description": "Sigil-stitched hide that never creaks at the draw.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 105,
+    "ranged_attack_bonus": 20,
+    "ranged_strength_bonus": 25,
+    "requirements": {}
+  },
+  "elder_chaps": {
+    "name": "elder_chaps",
+    "display_name": "Elder Chaps",
+    "slot": "legs",
+    "combat_style": "ranged",
+    "description": "Elder-cured chaps, light enough to run all day.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 95,
+    "ranged_attack_bonus": 20,
+    "ranged_strength_bonus": 25,
+    "requirements": {}
+  },
+  "elder_hide_boots": {
+    "name": "elder_hide_boots",
+    "display_name": "Elder Hide Boots",
+    "slot": "boots",
+    "combat_style": "ranged",
+    "description": "Soft boots from the isle's hunters. Isle-cured.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 55,
+    "ranged_attack_bonus": 18,
+    "ranged_strength_bonus": 22,
+    "requirements": {}
+  },
+  "elder_ranger_ring": {
+    "name": "elder_ranger_ring",
+    "display_name": "Elder Ranger Ring",
+    "slot": "ring",
+    "combat_style": "ranged",
+    "description": "An emerald from the isle, set to steady the bow hand.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 20,
+    "ranged_attack_bonus": 15,
+    "ranged_strength_bonus": 15,
+    "requirements": {}
+  },
+  "elder_ranger_amulet": {
+    "name": "elder_ranger_amulet",
+    "display_name": "Elder Ranger Amulet",
+    "slot": "necklace",
+    "combat_style": "ranged",
+    "description": "An Elder emerald on a starforged chain. It pulls toward the target.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 15,
+    "ranged_attack_bonus": 15,
+    "ranged_strength_bonus": 15,
+    "requirements": {}
+  },
   "ancient_signet": {
     "name": "ancient_signet",
     "display_name": "Ancient Signet",
@@ -5049,6 +5153,8 @@
     "attack_bonus": 25,
     "strength_bonus": 30,
     "defense_bonus": 25,
+    "ranged_attack_bonus": 25,
+    "ranged_strength_bonus": 30,
     "requirements": {}
   },
   "sunstone_ring": {

@@ -439,6 +439,10 @@
     <string name="item_platinum_emerald_ring_desc">A platinum ring set with an emerald.</string>
     <string name="item_platinum_emerald_necklace_name">Platinum Emerald Necklace</string>
     <string name="item_platinum_emerald_necklace_desc">A platinum necklace set with an emerald.</string>
+    <string name="item_runite_emerald_ring_name">Runite Emerald Ring</string>
+    <string name="item_runite_emerald_ring_desc">A runite ring set with an emerald. Enhances ranged.</string>
+    <string name="item_runite_emerald_necklace_name">Runite Emerald Necklace</string>
+    <string name="item_runite_emerald_necklace_desc">A runite necklace set with an emerald. Enhances ranged.</string>
 
     <!-- Jewellery — ruby -->
     <string name="item_gold_ruby_ring_name">Gold Ruby Ring</string>
@@ -1389,6 +1393,18 @@
     <string name="item_wyvernhide_chaps_desc">Light ranged armour made from wyvernhide.</string>
     <string name="item_wyvernhide_boots_name">Wyvernhide Boots</string>
     <string name="item_wyvernhide_boots_desc">Light ranged armour made from wyvernhide.</string>
+    <string name="item_elder_coif_name">Elder Coif</string>
+    <string name="item_elder_coif_desc">The Elders\' hunting hood. Wyvernhide cured in elder essence.</string>
+    <string name="item_elder_hide_body_name">Elder Hide Body</string>
+    <string name="item_elder_hide_body_desc">Sigil-stitched hide that never creaks at the draw.</string>
+    <string name="item_elder_chaps_name">Elder Chaps</string>
+    <string name="item_elder_chaps_desc">Elder-cured chaps, light enough to run all day.</string>
+    <string name="item_elder_hide_boots_name">Elder Hide Boots</string>
+    <string name="item_elder_hide_boots_desc">Soft boots from the isle\'s hunters. Isle-cured.</string>
+    <string name="item_elder_ranger_ring_name">Elder Ranger Ring</string>
+    <string name="item_elder_ranger_ring_desc">An emerald from the isle, set to steady the bow hand.</string>
+    <string name="item_elder_ranger_amulet_name">Elder Ranger Amulet</string>
+    <string name="item_elder_ranger_amulet_desc">An Elder emerald on a starforged chain. It pulls toward the target.</string>
     <string name="item_wool_hat_name">Wool Hat</string>
     <string name="item_wool_hat_desc">A wool robe piece woven from cloth.</string>
     <string name="item_wool_robe_top_name">Wool Robe Top</string>

@@ -243,18 +243,23 @@ object StageLoadouts {
     private val celestial = listOf("celestial_hat", "celestial_robe_top", "celestial_robe_bottom", "celestial_boots")
     private val elderPlate = listOf("elder_helm", "elder_platebody", "elder_platelegs", "elder_boots")
     private val wyvernhide = listOf("wyvernhide_coif", "wyvernhide_body", "wyvernhide_chaps", "wyvernhide_boots")
+    private val elderHide = listOf("elder_coif", "elder_hide_body", "elder_chaps", "elder_hide_boots",
+        "elder_ranger_amulet", "elder_ranger_ring")
     private val elderJewelry = listOf("elder_shield", "amulet_of_the_void", "midas_band", "tower_cape", "ancient_signet")
 
     /**
      * The old harness's level-99 tiers: [ELDER] (maxed heirlooms, Elder armor, unenchanted) and
      * [ENCHANTED] (double Empowered on every enchantable piece). In each list the order is
      * melee, ranged, magic paying runes (primary), extra magic rows, then the free-rune Void Staff.
+     * Ranged: the Elder tier wears the Elder hide set and its jewelry; the enchanted tier is
+     * enchanted wyvernhide and the top crafted (runite emerald) jewelry on the Tower Crossbow,
+     * the ranged counterpart of melee's raid Void Reaver (no crafted bow can carry the tier).
      */
     fun endgameTiers(data: BalanceData, withPotions: Boolean): Map<String, List<Loadout>> {
         val tiers = mapOf(
             ELDER to listOf(
                 Loadout("melee", MAX_LEVEL, listOf("heirloom_greathammer") + elderPlate + elderJewelry),
-                Loadout("ranged", MAX_LEVEL, listOf("heirloom_longbow") + wyvernhide + elderJewelry.drop(1), arrow = "runite_arrow"),
+                Loadout("ranged", MAX_LEVEL, listOf("heirloom_longbow") + elderHide + listOf("tower_cape", "ancient_signet"), arrow = "runite_arrow"),
                 Loadout("magic", MAX_LEVEL, listOf("heirloom_staff") + celestial + elderJewelry, spell = "blood_wave", paysRunes = true),
                 Loadout("magic", MAX_LEVEL, listOf("heirloom_staff") + elderPlate + elderJewelry, spell = "blood_wave", paysRunes = true),
                 Loadout("magic", MAX_LEVEL, listOf("void_staff") + celestial + elderJewelry, spell = "blood_wave"),
@@ -262,8 +267,8 @@ object StageLoadouts {
             ENCHANTED to listOf(
                 Loadout("melee", MAX_LEVEL, listOf("void_reaver", "volcanic_helm", "volcanic_platebody", "volcanic_platelegs", "volcanic_boots",
                     "amulet_of_the_void", "ring_of_flame", "tower_cape", "ancient_signet"), enchanted = true),
-                Loadout("ranged", MAX_LEVEL, listOf("elven_longbow") + wyvernhide +
-                    listOf("amulet_of_the_void", "ring_of_the_seas", "tower_cape", "ancient_signet"), enchanted = true, arrow = "runite_arrow"),
+                Loadout("ranged", MAX_LEVEL, listOf("tower_crossbow") + wyvernhide +
+                    listOf("runite_emerald_necklace", "runite_emerald_ring", "tower_cape", "ancient_signet"), enchanted = true, arrow = "runite_arrow"),
                 Loadout("magic", MAX_LEVEL, listOf("trident_of_the_seas") + celestial +
                     listOf("amulet_of_the_void", "kraken_tentacle", "tower_cape", "ancient_signet"), enchanted = true, spell = "blood_wave", paysRunes = true),
                 Loadout("magic", MAX_LEVEL, listOf("heirloom_staff") + celestial +
