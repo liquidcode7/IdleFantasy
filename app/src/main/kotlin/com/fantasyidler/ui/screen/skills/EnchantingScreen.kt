@@ -217,6 +217,7 @@ fun EnchantingScreen(
         FuseDialog(
             tier      = tier,
             have      = enchantState.scrolls[tier] ?: 0,
+            inventory = craftState.inventory,
             onFuse    = { times -> enchantViewModel.fuse(tier, times); fuseTier = null },
             onDismiss = { fuseTier = null },
         )
@@ -341,7 +342,8 @@ private fun ScribeTab(
             val nextLevel = tier.next()?.let { next -> recipes.firstOrNull { it.key == next.scrollKey }?.levelRequired }
             val owned = craftState.inventory[recipe.outputKey] ?: 0
             ScrollTierCard(
-                canFuse  = !onElderIsle && nextLevel != null && level >= nextLevel && owned >= Enchanting.FUSE_COST,
+                canFuse  = !onElderIsle && nextLevel != null && level >= nextLevel && owned >= Enchanting.FUSE_COST &&
+                    Enchanting.fuseExtraFor(tier.next()!!).all { (key, need) -> (craftState.inventory[key] ?: 0) >= need },
                 onFuse   = { onFuse(tier) },
                 recipe   = recipe,
                 tier     = tier,

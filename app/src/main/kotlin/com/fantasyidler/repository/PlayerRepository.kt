@@ -180,7 +180,7 @@ class PlayerRepository @Inject constructor(
 
     /**
      * Fuses [Enchanting.FUSE_COST] scrolls of [tier] into one of the next tier, [times] times
-     * (fewer if scrolls run out). Needs the next tier's scribing level. Returns how many were made.
+     * (fewer if scrolls or extras run out). Needs the next tier's scribing level. Returns how many were made.
      */
     suspend fun fuseScrolls(tier: EnchantTier, times: Int): Int = playerMutex.withLock {
         val next = tier.next() ?: return@withLock 0
@@ -188,14 +188,10 @@ class PlayerRepository @Inject constructor(
         val player = getOrCreatePlayer()
         val levels: Map<String, Int> = json.decodeFromString(player.skillLevels)
         if ((levels[Skills.ENCHANTING] ?: 1) < needLevel) return@withLock 0
-        val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
-        val have = inventory[tier.scrollKey] ?: 0
-        val made = minOf(times, have / Enchanting.FUSE_COST)
+        val inventory: Map<String, Int> = json.decodeFromString(player.inventory)
+        val (made, fused) = Enchanting.fuseResult(inventory, tier, times)
         if (made <= 0) return@withLock 0
-        val left = have - made * Enchanting.FUSE_COST
-        if (left <= 0) inventory.remove(tier.scrollKey) else inventory[tier.scrollKey] = left
-        inventory[next.scrollKey] = (inventory[next.scrollKey] ?: 0) + made
-        playerDao.upsert(player.copy(inventory = json.encode<Map<String, Int>>(inventory)))
+        playerDao.upsert(player.copy(inventory = json.encode<Map<String, Int>>(fused)))
         made
     }
 

@@ -59,7 +59,8 @@
     "level_required": 99,
     "materials": {
       "redwood_log": 3,
-      "blood_rune": 20
+      "blood_rune": 20,
+      "elder_essence": 3
     },
     "output_quantity": 1,
     "xp_per_item": 15000,

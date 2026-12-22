@@ -111,6 +111,35 @@ object Enchanting {
     /** Scrolls of one tier fused into one scroll of the next. */
     const val FUSE_COST = 4
 
+    /** Extra items each fuse into Legendary eats, so Legendary scrolls come after Elder Isle. */
+    val LEGENDARY_FUSE_EXTRA: Map<String, Int> = mapOf("elder_essence" to 3)
+
+    /** Extra items one fuse into [next] eats, besides the [FUSE_COST] scrolls. */
+    fun fuseExtraFor(next: EnchantTier): Map<String, Int> =
+        if (next == EnchantTier.LEGENDARY) LEGENDARY_FUSE_EXTRA else emptyMap()
+
+    /**
+     * Fuses up to [times] scrolls of [tier] into the next tier. Returns how many were made and the
+     * inventory after: scrolls and extras are spent together, so none are spent when none are made.
+     */
+    fun fuseResult(inventory: Map<String, Int>, tier: EnchantTier, times: Int): Pair<Int, Map<String, Int>> {
+        val next = tier.next() ?: return 0 to inventory
+        val extra = fuseExtraFor(next)
+        val made = extra.entries.fold(minOf(times, (inventory[tier.scrollKey] ?: 0) / FUSE_COST)) { acc, (key, need) ->
+            minOf(acc, (inventory[key] ?: 0) / need)
+        }
+        if (made <= 0) return 0 to inventory
+        val result = inventory.toMutableMap()
+        fun spend(key: String, amount: Int) {
+            val left = (result[key] ?: 0) - amount
+            if (left <= 0) result.remove(key) else result[key] = left
+        }
+        spend(tier.scrollKey, made * FUSE_COST)
+        extra.forEach { (key, need) -> spend(key, made * need) }
+        result[next.scrollKey] = (result[next.scrollKey] ?: 0) + made
+        return made to result
+    }
+
     /**
      * Session minutes one scroll takes to scribe. Slowing scribing (rather than cutting scroll
      * XP) stretches 1 to 99 (issue #2226) without multiplying the logs and runes it eats or the

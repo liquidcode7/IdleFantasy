@@ -945,22 +945,28 @@ private fun CompareCell(label: String, line: EnchantLine?, strengthMult: Double,
 // ---------------------------------------------------------------------------
 
 @Composable
-internal fun FuseDialog(tier: EnchantTier, have: Int, onFuse: (Int) -> Unit, onDismiss: () -> Unit) {
+internal fun FuseDialog(tier: EnchantTier, have: Int, inventory: Map<String, Int>, onFuse: (Int) -> Unit, onDismiss: () -> Unit) {
     val next = tier.next() ?: return
-    val canMake = have / Enchanting.FUSE_COST
+    val extra = Enchanting.fuseExtraFor(next)
+    val canMake = extra.entries.fold(have / Enchanting.FUSE_COST) { acc, (key, need) -> minOf(acc, (inventory[key] ?: 0) / need) }
     AlertDialog(
         onDismissRequest = onDismiss,
         icon  = { Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = next.color()) },
         title = { Text(stringResource(R.string.enchant_fuse_title, tier.label())) },
         text  = {
-            Text(stringResource(
-                R.string.enchant_fuse_body,
-                Enchanting.FUSE_COST,
-                tier.label(),
-                next.label(),
-                "%,d".format(have),
-                "%,d".format(canMake),
-            ))
+            Column {
+                Text(stringResource(
+                    R.string.enchant_fuse_body,
+                    Enchanting.FUSE_COST,
+                    tier.label(),
+                    next.label(),
+                    "%,d".format(have),
+                    "%,d".format(canMake),
+                ))
+                extra["elder_essence"]?.let {
+                    Text(stringResource(R.string.enchant_fuse_extra, it, "%,d".format(inventory["elder_essence"] ?: 0)))
+                }
+            }
         },
         confirmButton = {
             Button(
