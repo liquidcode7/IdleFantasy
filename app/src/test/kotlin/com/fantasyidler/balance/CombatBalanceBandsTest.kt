@@ -10,7 +10,11 @@ import java.util.Locale
  * The target curve for melee, ranged and magic, as DPS ratios against melee at the same stage.
  * Ships ignored: it is the goal tuning Tasks 7-9 drive to green, so the suite stays green until
  * then. Every test runs without potions and with each style's best potion, and its failure
- * message lists every stage outside its band, not just the first.
+ * message lists every miss, not just the first.
+ *
+ * Dungeon bands are checked per level bucket: the median ratio of a style across the bucket's
+ * dungeons must sit inside the band, and each single dungeon must sit inside the band widened by
+ * [DUNGEON_ENVELOPE]. Tower stages are still checked one by one against the band.
  *
  * The enchanted-vs-Elder check compares each style's primary loadout in the two endgame tiers;
  * for ranged the Elder tier wears the Elder hide set (Task 7). Task 8 does the same for the robes.
@@ -31,6 +35,14 @@ class CombatBalanceBandsTest {
         val MID = BandRow(Band(0.85, 1.05), Band(0.85, 1.05), Band(0.78, 0.98))     // levels 31-59
         val CROSSOVER = BandRow(Band(0.95, 1.08), Band(0.95, 1.08), Band(0.85, 1.00)) // levels 60-70
         val LATE = BandRow(Band(1.03, 1.17), Band(1.03, 1.17), Band(0.93, 1.07))    // 71-99, Tower Elder + enchanted
+
+        /**
+         * How far one dungeon may stray outside its bucket's band. Enemy defenses differ per
+         * dungeon, so dungeons of the same level legitimately favor different styles: a magic-weak
+         * crowd at level 20 sits well above a magic-resistant one. The bucket median holds the
+         * curve; this envelope only stops outliers.
+         */
+        const val DUNGEON_ENVELOPE = 0.12
 
         val BLADE_OIL_BAND = Band(1.07, 1.13)
         val BOSS_TTK_BAND = Band(0.80, 1.05) // style kill time as a share of melee's
@@ -93,8 +105,42 @@ class CombatBalanceBandsTest {
 
     private fun dungeons(withPotions: Boolean) = StageLoadouts.dungeonStages(data, withPotions)
 
+    private fun median(values: List<Double>): Double {
+        val sorted = values.sorted()
+        val mid = sorted.size / 2
+        return if (sorted.size % 2 == 1) sorted[mid] else (sorted[mid - 1] + sorted[mid]) / 2.0
+    }
+
+    /**
+     * Dungeon misses for levels [lo]..[hi] in both potion modes: per style, the bucket median must
+     * lie in its band and every dungeon within the band widened by [DUNGEON_ENVELOPE].
+     */
+    private fun dungeonBucketMisses(lo: Int, hi: Int, row: BandRow): List<String> {
+        val medianMisses = mutableListOf<String>()
+        val envelopeMisses = mutableListOf<String>()
+        for ((mode, withPotions) in POTION_MODES) {
+            val stages = dungeons(withPotions).filter { it.level in lo..hi }
+            val styles = listOf(
+                Triple("ranged", row.ranged) { st: Stage -> st.ranged },
+                Triple("magic(runes)", row.magicRunes) { st: Stage -> st.magicRunes },
+                Triple("magic(free)", row.magicFree) { st: Stage -> st.magicFree },
+            )
+            for ((style, band, loadout) in styles) {
+                val ratios = stages.mapNotNull { st -> ratio(loadout(st), st)?.let { st to it } }
+                if (ratios.isEmpty()) continue
+                val med = median(ratios.map { it.second })
+                if (med !in band) medianMisses += "[$mode] L$lo-$hi $style median ${fmt(med)} band $band"
+                val envelope = Band(band.lo - DUNGEON_ENVELOPE, band.hi + DUNGEON_ENVELOPE)
+                for ((st, r) in ratios) {
+                    if (r !in envelope) envelopeMisses += "[$mode] ${st.where} (L${st.level}) $style ratio ${fmt(r)} envelope $envelope"
+                }
+            }
+        }
+        return medianMisses.map { "median: $it" } + envelopeMisses.map { "envelope: $it" }
+    }
+
     private fun dungeonBands(lo: Int, hi: Int, row: BandRow, what: String) =
-        checkBands(::dungeons, { st -> row.takeIf { st.level in lo..hi } }, what)
+        check(dungeonBucketMisses(lo, hi, row), what)
 
     @Test
     fun `early dungeons ranged and magic sit 80 to 95 percent of melee`() =
@@ -116,7 +162,8 @@ class CombatBalanceBandsTest {
                 misses += e.message.orEmpty()
             }
         }
-        run("dungeons L71-99", ::dungeons) { it.level >= 71 }
+        dungeonBucketMisses(71, 99, LATE).takeIf { it.isNotEmpty() }
+            ?.let { misses += "dungeons L71-99: ${it.size} out of band\n" + it.joinToString("\n") }
         run("tower elder era", { StageLoadouts.towerStages(data, it) }) { it.where.endsWith(":${StageLoadouts.ELDER}") }
         run("tower fully enchanted", { StageLoadouts.towerStages(data, it) }) { it.where.endsWith(":${StageLoadouts.ENCHANTED}") }
         assertTrue(misses.joinToString("\n\n"), misses.isEmpty())
