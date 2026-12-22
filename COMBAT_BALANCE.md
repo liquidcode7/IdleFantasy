@@ -2,6 +2,52 @@
 
 Hi Tristin. I play Idle Fantasy as a wizard, and I've enjoyed it a lot. This is a write-up of something that bugged me the whole way up, what I found when I measured it, and a branch that fixes it. The short version: I can't have my wizard fantasy and eat it too.
 
+The patch notes come first if you just want to skim. The story, the numbers and the reasoning follow, starting at [What I noticed](#what-i-noticed).
+
+## Patch notes
+
+**In one line:** melee leads early, ranged and magic catch up around level 60–70 and finish about 10% ahead, and at the top every style pays for its best damage.
+
+| Share of melee's damage, no potions | Ranged | Magic, paying runes |
+|---|---|---|
+| Dungeons, levels 6–30 | 49% → 89% | 142% → 89% |
+| Dungeons, levels 71–99 | 124% → 110% | 144% → 104% |
+| Tower floor 250, Elder gear | 48% → 114% | 48% → 110% |
+
+**New**
+- Elder hide set for ranged and Elder robe set for magic, each with a ring and amulet (crafting 85–90).
+- Runite sapphire, emerald and ruby rings and necklaces (crafting 80 and 84).
+- Elder Blade Oil (herblore 93): +10% melee max hit. Each melee session burns one, and it stacks with potions.
+
+**Magic**
+- Magic level and gear now both raise spell damage, the way strength works for melee.
+- Paying runes gives a bigger hit than using a free-rune staff.
+- Magic potions raise damage as well as accuracy.
+- Robes, magic jewelry and endgame staves have much higher damage stats.
+- Some spell base hits moved a little. Wind strike drops from 3 to 1, so mages at levels 1–5 are much weaker.
+- Staff of Blood, the arcane staff and the bloomwood staff attack every 2.0s, up from 1.5s, and lose some damage.
+
+**Ranged**
+- Most bow strength moved into hides and emerald jewelry. A shortbow without hides hits for less than before.
+- Tower Crossbow and the heirloom longbow are stronger.
+- Glacial Longbow drops to about maple tier. Its level requirement is unchanged.
+
+**Melee**
+- Existing melee gear and the melee formula are unchanged.
+
+**Enchanting and Elder Isle**
+- Legendary scrolls now cost 3 Elder Essence, whether crafted or fused.
+- The Last Elder gate and the full-set quest accept any one complete Elder style set.
+- Sigil bonuses count one stone per slot across all three Elder sets, so owning more sets doesn't raise the cap.
+
+**Fixes**
+- The dungeon survival rating now counts magic damage gear. It was rating mages too low.
+- Embedding or removing a sigil stone is now a single save, so a double tap or a crash can't duplicate or lose one.
+
+**Saves:** no migrations and no renamed items. Existing enchants stay, but a Power roll on a bow is now worth less, and one on hides or robes is worth more.
+
+The smaller nerfs and trade-offs are in [Things you might not like](#things-you-might-not-like).
+
 ## What I noticed
 
 Leveling a mage feels amazing. My spells out-damaged melee in all but two dungeons, from level 1 to 99. Then I got to the Elder era, and on the Tower and against bosses my wizard did about half of what a melee character in the same seat would do.
