@@ -3,6 +3,13 @@ package com.fantasyidler.balance
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import com.fantasyidler.balance.BalanceBands.BLADE_OIL_BAND
+import com.fantasyidler.balance.BalanceBands.BOSS_TTK_BAND
+import com.fantasyidler.balance.BalanceBands.CROSSOVER
+import com.fantasyidler.balance.BalanceBands.EARLY
+import com.fantasyidler.balance.BalanceBands.EARLY_LEVELS_MAX
+import com.fantasyidler.balance.BalanceBands.LATE
+import com.fantasyidler.balance.BalanceBands.MID
 import java.util.Locale
 
 /**
@@ -20,32 +27,8 @@ import java.util.Locale
  */
 class CombatBalanceBandsTest {
 
-    private data class Band(val lo: Double, val hi: Double) {
-        operator fun contains(v: Double) = v in lo..hi
-        override fun toString() = "%.2f-%.2f".format(Locale.ROOT, lo, hi)
-    }
-
-    private data class BandRow(val ranged: Band, val magicRunes: Band, val magicFree: Band)
-
     private companion object {
-        // Band targets (global-constraints.md), as ratios of melee DPS at the same stage.
-        val EARLY = BandRow(Band(0.80, 0.95), Band(0.80, 0.95), Band(0.72, 0.90))   // levels 6-30
-        val MID = BandRow(Band(0.85, 1.05), Band(0.85, 1.05), Band(0.78, 0.98))     // levels 31-59
-        val CROSSOVER = BandRow(Band(0.95, 1.08), Band(0.95, 1.08), Band(0.85, 1.00)) // levels 60-70
-        val LATE = BandRow(Band(1.03, 1.17), Band(1.03, 1.17), Band(0.93, 1.07))    // 71-99, Tower Elder + enchanted
-
-        /**
-         * How far one dungeon may stray outside its bucket's band. Enemy defenses differ per
-         * dungeon, so dungeons of the same level legitimately favor different styles: a magic-weak
-         * crowd at level 20 sits well above a magic-resistant one. The bucket median holds the
-         * curve; this envelope only stops outliers.
-         */
-        const val DUNGEON_ENVELOPE = 0.12
-
-        val BLADE_OIL_BAND = Band(1.07, 1.13)
-        val BOSS_TTK_BAND = Band(0.80, 1.05) // style kill time as a share of melee's
         const val MELEE_BIS_MAX_RISE = 1.05
-        const val EARLY_LEVELS_MAX = 5
         const val BASELINE_FLOOR = "floor_250"
 
         val POTION_MODES = listOf("no potions" to false, "best potions" to true)
@@ -95,15 +78,10 @@ class CombatBalanceBandsTest {
 
     private fun dungeons(withPotions: Boolean) = StageLoadouts.dungeonStages(data, withPotions)
 
-    private fun median(values: List<Double>): Double {
-        val sorted = values.sorted()
-        val mid = sorted.size / 2
-        return if (sorted.size % 2 == 1) sorted[mid] else (sorted[mid - 1] + sorted[mid]) / 2.0
-    }
-
     /**
      * Dungeon misses for levels [lo]..[hi] in both potion modes: per style, the bucket median must
-     * lie in its band and every dungeon within the band widened by [DUNGEON_ENVELOPE].
+     * lie in its band and every dungeon within the band widened by DUNGEON_ENVELOPE
+     * (the rule lives in [BalanceBands.judge], shared with the report).
      */
     private fun dungeonBucketMisses(lo: Int, hi: Int, row: BandRow): List<String> {
         val medianMisses = mutableListOf<String>()
@@ -118,11 +96,11 @@ class CombatBalanceBandsTest {
             for ((style, band, loadout) in styles) {
                 val ratios = stages.mapNotNull { st -> ratio(loadout(st), st)?.let { st to it } }
                 if (ratios.isEmpty()) continue
-                val med = median(ratios.map { it.second })
-                if (med !in band) medianMisses += "[$mode] L$lo-$hi $style median ${fmt(med)} band $band"
-                val envelope = Band(band.lo - DUNGEON_ENVELOPE, band.hi + DUNGEON_ENVELOPE)
-                for ((st, r) in ratios) {
-                    if (r !in envelope) envelopeMisses += "[$mode] ${st.where} (L${st.level}) $style ratio ${fmt(r)} envelope $envelope"
+                val verdict = BalanceBands.judge(ratios.map { (st, r) -> "${st.where} (L${st.level})" to r }, band)
+                if (!verdict.medianInBand) medianMisses += "[$mode] L$lo-$hi $style median ${fmt(verdict.median)} band $band"
+                val envelope = band.widened(BalanceBands.DUNGEON_ENVELOPE)
+                for ((where, r) in verdict.outliers) {
+                    envelopeMisses += "[$mode] $where $style ratio ${fmt(r)} envelope $envelope"
                 }
             }
         }

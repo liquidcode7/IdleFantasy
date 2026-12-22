@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="After: max hit by dungeon level">
+<style>
+.bg{fill:#ffffff}.tx{fill:#191919}.tx2{fill:#666666}.grid{stroke:#e6e6e6;stroke-width:1}.axis{stroke:#9a9a9a;stroke-width:1}
+.ref{stroke:#191919;stroke-width:1.5;stroke-dasharray:2 4}
+.k0{color:#666666}.k1{color:#257de0}.k2{color:#f47230}.k3{color:#00b894}.k4{color:#b5b5b5}
+@media (prefers-color-scheme: dark){
+.bg{fill:#191919}.tx{fill:#efefef}.tx2{fill:#9c9c9c}.grid{stroke:#2d2d2d}.axis{stroke:#6a6a6a}.ref{stroke:#efefef}
+.k0{color:#9c9c9c}.k1{color:#338ced}.k2{color:#e76624}.k3{color:#00a888}.k4{color:#5a5a5a}}
+</style>
+<rect class="bg" x="0" y="0" width="900" height="480"/>
+<text class="tx" x="66.0" y="28" font-size="17" font-weight="600">After: max hit by dungeon level</text>
+<text class="tx2" x="66.0" y="48" font-size="12">Each style in the best gear obtainable at that level, no potions; the line is the median across dungeons of that</text>
+<text class="tx2" x="66.0" y="63" font-size="12">level.</text>
+<line class="grid" x1="66.0" x2="700.0" y1="418.0" y2="418.0"/>
+<text class="tx2" x="58.0" y="422.0" text-anchor="end" font-size="12">0</text>
+<line class="grid" x1="66.0" x2="700.0" y1="367.0" y2="367.0"/>
+<text class="tx2" x="58.0" y="371.0" text-anchor="end" font-size="12">20</text>
+<line class="grid" x1="66.0" x2="700.0" y1="316.0" y2="316.0"/>
+<text class="tx2" x="58.0" y="320.0" text-anchor="end" font-size="12">40</text>
+<line class="grid" x1="66.0" x2="700.0" y1="265.0" y2="265.0"/>
+<text class="tx2" x="58.0" y="269.0" text-anchor="end" font-size="12">60</text>
+<line class="grid" x1="66.0" x2="700.0" y1="214.0" y2="214.0"/>
+<text class="tx2" x="58.0" y="218.0" text-anchor="end" font-size="12">80</text>
+<line class="grid" x1="66.0" x2="700.0" y1="163.0" y2="163.0"/>
+<text class="tx2" x="58.0" y="167.0" text-anchor="end" font-size="12">100</text>
+<line class="grid" x1="66.0" x2="700.0" y1="112.0" y2="112.0"/>
+<text class="tx2" x="58.0" y="116.0" text-anchor="end" font-size="12">120</text>
+<line class="axis" x1="66.0" x2="66.0" y1="418.0" y2="422.0"/>
+<text class="tx2" x="66.0" y="436.0" text-anchor="middle" font-size="12">0</text>
+<line class="axis" x1="192.8" x2="192.8" y1="418.0" y2="422.0"/>
+<text class="tx2" x="192.8" y="436.0" text-anchor="middle" font-size="12">20</text>
+<line class="axis" x1="319.6" x2="319.6" y1="418.0" y2="422.0"/>
+<text class="tx2" x="319.6" y="436.0" text-anchor="middle" font-size="12">40</text>
+<line class="axis" x1="446.4" x2="446.4" y1="418.0" y2="422.0"/>
+<text class="tx2" x="446.4" y="436.0" text-anchor="middle" font-size="12">60</text>
+<line class="axis" x1="573.2" x2="573.2" y1="418.0" y2="422.0"/>
+<text class="tx2" x="573.2" y="436.0" text-anchor="middle" font-size="12">80</text>
+<line class="axis" x1="700.0" x2="700.0" y1="418.0" y2="422.0"/>
+<text class="tx2" x="700.0" y="436.0" text-anchor="middle" font-size="12">100</text>
+<line class="axis" x1="66.0" x2="700.0" y1="418.0" y2="418.0"/>
+<text class="tx2" x="383.0" y="458.0" text-anchor="middle" font-size="13">Dungeon level</text>
+<text class="tx2" transform="translate(16,265.0) rotate(-90)" text-anchor="middle" font-size="13">Max hit (damage per hit)</text>
+<g class="k0">
+<path class="data-line" d="M72.3,412.9 L85.0,410.4 L104.0,400.2 L116.7,400.2 L142.1,395.1 L161.1,392.5 L180.1,392.5 L192.8,379.8 L205.5,379.8 L224.5,377.2 L243.5,374.7 L256.2,361.9 L319.6,336.4 L351.3,333.9 L383.0,318.6 L414.7,313.5 L433.7,298.2 L446.4,285.4 L459.1,282.9 L478.1,244.6 L522.5,237.0 L585.9,206.4 L604.9,196.2 L649.3,186.0 L693.7,127.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><title>Melee</title></path>
+</g>
+<g class="k1">
+<path class="data-line" d="M104.0,402.7 L116.7,400.2 L142.1,397.6 L161.1,395.1 L180.1,395.1 L192.8,390.0 L205.5,390.0 L224.5,387.4 L243.5,384.9 L256.2,374.7 L319.6,359.4 L351.3,349.2 L383.0,344.1 L414.7,339.0 L433.7,331.3 L446.4,318.6 L459.1,318.6 L478.1,316.0 L522.5,285.4 L585.9,249.7 L604.9,254.8 L649.3,270.1 L693.7,203.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><title>Ranged</title></path>
+</g>
+<g class="k2">
+<path class="data-line" d="M72.3,415.5 L85.0,415.5 L104.0,405.3 L116.7,405.3 L142.1,402.7 L161.1,400.2 L180.1,400.2 L192.8,390.0 L205.5,390.0 L224.5,387.4 L243.5,387.4 L256.2,382.3 L319.6,356.8 L351.3,346.6 L383.0,344.1 L414.7,328.8 L433.7,316.0 L446.4,318.6 L459.1,313.5 L478.1,285.4 L522.5,275.2 L585.9,252.3 L604.9,239.5 L649.3,234.4 L693.7,206.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><title>Magic (runes)</title></path>
+</g>
+<g class="k3">
+<path class="data-line" d="M72.3,415.5 L85.0,415.5 L104.0,405.3 L116.7,405.3 L142.1,405.3 L161.1,400.2 L180.1,400.2 L192.8,395.1 L205.5,392.5 L224.5,390.0 L243.5,390.0 L256.2,384.9 L319.6,359.4 L351.3,351.7 L383.0,349.2 L414.7,333.9 L433.7,323.7 L446.4,323.7 L459.1,323.7 L478.1,290.5 L522.5,280.3 L585.9,257.4 L604.9,247.2 L649.3,242.1 L693.7,216.6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><title>Magic (free runes)</title></path>
+</g>
+<text class="tx" x="708.0" y="131.3" font-size="12" font-weight="600">Melee</text>
+<text class="tx" x="708.0" y="207.8" font-size="12" font-weight="600">Ranged</text>
+<text class="tx" x="708.0" y="222.8" font-size="12" font-weight="600">Magic (runes)</text>
+<text class="tx" x="708.0" y="237.8" font-size="12" font-weight="600">Magic (free runes)</text>
+<g class="k0"><line x1="66.0" x2="88.0" y1="90.0" y2="90.0" stroke="currentColor" stroke-width="2.5"/></g>
+<text class="tx" x="96.0" y="94.0" font-size="12">Melee</text>
+<g class="k1"><line x1="147.0" x2="169.0" y1="90.0" y2="90.0" stroke="currentColor" stroke-width="2.5"/></g>
+<text class="tx" x="177.0" y="94.0" font-size="12">Ranged</text>
+<g class="k2"><line x1="234.6" x2="256.6" y1="90.0" y2="90.0" stroke="currentColor" stroke-width="2.5"/></g>
+<text class="tx" x="264.6" y="94.0" font-size="12">Magic (runes)</text>
+<g class="k3"><line x1="368.4" x2="390.4" y1="90.0" y2="90.0" stroke="currentColor" stroke-width="2.5"/></g>
+<text class="tx" x="398.4" y="94.0" font-size="12">Magic (free runes)</text>
+</svg>
