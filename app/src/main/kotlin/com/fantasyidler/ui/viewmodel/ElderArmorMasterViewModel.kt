@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fantasyidler.R
+import com.fantasyidler.data.model.ElderContent
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.util.withAppLocale
@@ -189,9 +190,9 @@ class ElderArmorMasterViewModel @Inject constructor(
     fun snackbarConsumed() { _snack.value = null }
 }
 
-const val ELDER_STYLE_MELEE  = "melee"
-const val ELDER_STYLE_RANGED = "ranged"
-const val ELDER_STYLE_MAGIC  = "magic"
+const val ELDER_STYLE_MELEE  = ElderContent.STYLE_MELEE
+const val ELDER_STYLE_RANGED = ElderContent.STYLE_RANGED
+const val ELDER_STYLE_MAGIC  = ElderContent.STYLE_MAGIC
 
 /** One Elder piece the Armor Master offers. [materials] must match the game's recipe JSON. */
 internal data class ElderRecipe(

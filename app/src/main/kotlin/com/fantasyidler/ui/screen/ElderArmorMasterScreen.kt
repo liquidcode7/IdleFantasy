@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
+import com.fantasyidler.data.model.ElderContent
 import com.fantasyidler.ui.viewmodel.ELDER_STYLE_MAGIC
 import com.fantasyidler.ui.viewmodel.ELDER_STYLE_MELEE
 import com.fantasyidler.ui.viewmodel.ELDER_STYLE_RANGED
@@ -67,6 +68,7 @@ fun ElderArmorMasterScreen(
     AppBannerEffect(state.snackbarMessage, vm::snackbarConsumed)
 
     val craftedRows = state.rows.filter { it.crafted }
+    val setProgress = ElderContent.bestSetProgress(craftedRows.associate { it.key to 1 })
     var embedTargetPiece by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
@@ -98,13 +100,13 @@ fun ElderArmorMasterScreen(
                     Column(Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text       = "Elder Set Progress",
+                                text       = stringResource(R.string.elder_set_progress_style, stringResource(styleLabelRes(setProgress.style))),
                                 style      = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 modifier   = Modifier.weight(1f),
                             )
                             Text(
-                                text  = "${craftedRows.size} / ${state.rows.size}",
+                                text  = "${setProgress.owned} / ${setProgress.size}",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold,
@@ -112,12 +114,12 @@ fun ElderArmorMasterScreen(
                         }
                         Spacer(Modifier.height(8.dp))
                         LinearProgressIndicator(
-                            progress = { if (state.rows.isEmpty()) 0f else craftedRows.size / state.rows.size.toFloat() },
+                            progress = { setProgress.owned / setProgress.size.toFloat() },
                             modifier = Modifier.fillMaxWidth().height(6.dp),
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text  = "Craft Elder armor via the Smithing skill. This screen embeds sigil stones into the pieces you own.",
+                            text  = stringResource(R.string.elder_armor_craft_hint),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

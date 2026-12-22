@@ -5,7 +5,16 @@ package com.fantasyidler.data.model
  * recipes, and firemaking logs down to isle-only entries when the player is sailed. Mainland
  * items simply won't show up in the isle Skills sheets.
  */
+/** Progress toward one Elder set: [owned] of [size] pieces of [style]. */
+data class ElderSetProgress(val style: String, val owned: Int, val size: Int) {
+    val isComplete: Boolean get() = owned == size
+}
+
 object ElderContent {
+    const val STYLE_MELEE  = "melee"
+    const val STYLE_RANGED = "ranged"
+    const val STYLE_MAGIC  = "magic"
+
     val ORES  = setOf("mythrite_ore", "abyssal_ore", "voidsteel_ore", "starforged_ore")
     val TREES = setOf("coastal_pine", "grove_oak", "abyssal_tree", "starwood_tree")
     val FISH  = setOf("raw_tidepool_crab", "raw_grove_bass", "raw_lavafin", "raw_deepwater_ray")
@@ -51,10 +60,32 @@ object ElderContent {
     )
     val ALL_SETS: List<List<String>> = listOf(MELEE_SET, RANGED_SET, MAGIC_SET)
 
+    fun setFor(style: String): List<String> = when (style) {
+        STYLE_RANGED -> RANGED_SET
+        STYLE_MAGIC  -> MAGIC_SET
+        else         -> MELEE_SET
+    }
+
     /** Every Elder armour piece, all three styles. */
     val ALL_PIECES: Set<String> = ALL_SETS.flatten().toSet()
 
     /** True when [inventory] holds every piece of at least one Elder set (any one style). */
     fun hasFullSet(inventory: Map<String, Int>): Boolean =
         ALL_SETS.any { set -> set.all { (inventory[it] ?: 0) >= 1 } }
+
+    /**
+     * Progress of the set the player is furthest along: highest owned/size ratio, a complete
+     * set always winning. Ties go melee, then ranged, then magic.
+     */
+    fun bestSetProgress(inventory: Map<String, Int>): ElderSetProgress {
+        val styled = listOf(
+            STYLE_MELEE to MELEE_SET, STYLE_RANGED to RANGED_SET, STYLE_MAGIC to MAGIC_SET,
+        ).map { (style, set) ->
+            ElderSetProgress(style, set.count { (inventory[it] ?: 0) >= 1 }, set.size)
+        }
+        return styled.firstOrNull { it.isComplete }
+            ?: styled.reduce { best, next ->
+                if (next.owned * best.size > best.owned * next.size) next else best
+            }
+    }
 }

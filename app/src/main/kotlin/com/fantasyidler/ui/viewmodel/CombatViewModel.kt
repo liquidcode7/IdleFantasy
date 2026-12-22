@@ -217,8 +217,6 @@ class CombatViewModel @Inject constructor(
         val ELDER_DUNGEON_KEYS = setOf("beach_and_cliffs", "ancient_forest", "volcano_peak", "abyssal_depths")
         /** Elder Isle bosses — same swap treatment. */
         val ELDER_BOSS_KEYS    = setOf("last_elder")
-        /** The Elder pieces of all three styles. Owning every piece of any one style set opens the Last Elder fight. */
-        val ELDER_PIECE_KEYS   = ElderContent.ALL_PIECES
     }
 
     /** Enemy keys wanted by active, unclaimed daily/weekly "kill_enemy" quests (target = species, not "any"). */

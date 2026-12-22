@@ -94,6 +94,7 @@ import com.fantasyidler.ui.theme.ScaledSheetContent
 import com.fantasyidler.ui.viewmodel.HomeViewModel
 import com.fantasyidler.ui.viewmodel.StoryViewModel
 import com.fantasyidler.ui.viewmodel.combatLevelFrom
+import com.fantasyidler.data.model.ElderContent
 import com.fantasyidler.data.model.ElderSkills
 import com.fantasyidler.ui.viewmodel.totalLevelFrom
 import com.fantasyidler.util.GameStrings
@@ -1092,18 +1093,12 @@ fun HomeScreen(
  */
 @Composable
 private fun IsleMissionTracker(inventory: Map<String, Int>) {
-    val elderPieces = listOf(
-        "elder_helm"        to "Elder Helm",
-        "elder_platebody"   to "Elder Platebody",
-        "elder_platelegs"   to "Elder Platelegs",
-        "elder_boots"       to "Elder Boots",
-        "elder_cape"        to "Elder Cape",
-        "elder_shield"      to "Elder Shield",
-        "elder_signet_ring" to "Elder Ring",
-        "elder_amulet"      to "Elder Amulet",
-    )
-    val ownedPieces  = elderPieces.count { (inventory[it.first] ?: 0) >= 1 }
-    val setComplete  = ownedPieces == elderPieces.size
+    // Elder tracker follows whichever style set the player is furthest along (melee, ranged or magic).
+    val setProgress = ElderContent.bestSetProgress(inventory)
+    val elderPieces = ElderContent.setFor(setProgress.style)
+        .map { it to GameStrings.itemName(LocalContext.current, it) }
+    val ownedPieces  = setProgress.owned
+    val setComplete  = setProgress.isComplete
     val lastElderKilled = (inventory["ancient_signet"] ?: 0) >= 1
     val actsCompleted = if (lastElderKilled) 4 else 0
     val sigilCount = inventory["ancient_sigil"] ?: 0
@@ -1119,13 +1114,13 @@ private fun IsleMissionTracker(inventory: Map<String, Int>) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text       = "Elder Set Progress",
+                    text       = stringResource(R.string.elder_set_progress_style, stringResource(elderStyleLabelRes(setProgress.style))),
                     style      = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier   = Modifier.weight(1f),
                 )
                 Text(
-                    text  = "$ownedPieces / ${elderPieces.size}",
+                    text  = "$ownedPieces / ${setProgress.size}",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
@@ -1133,7 +1128,7 @@ private fun IsleMissionTracker(inventory: Map<String, Int>) {
             }
             Spacer(Modifier.height(8.dp))
             LinearProgressIndicator(
-                progress = { ownedPieces / elderPieces.size.toFloat() },
+                progress = { ownedPieces / setProgress.size.toFloat() },
                 modifier = Modifier.fillMaxWidth().height(6.dp),
             )
             Spacer(Modifier.height(12.dp))
@@ -1230,19 +1225,12 @@ private fun IsleHomeContent(
     val essence    = inv["elder_essence"] ?: 0
     val bones      = inv["elder_bone"] ?: 0
 
-    // Elder BIS tracker — 8 pieces, "owned" = at least one in inventory.
-    val elderPieces = listOf(
-        "elder_helm"        to "Elder Helm",
-        "elder_platebody"   to "Elder Platebody",
-        "elder_platelegs"   to "Elder Platelegs",
-        "elder_boots"       to "Elder Boots",
-        "elder_cape"        to "Elder Cape",
-        "elder_shield"      to "Elder Shield",
-        "elder_signet_ring" to "Elder Ring",
-        "elder_amulet"      to "Elder Amulet",
-    )
-    val ownedPieces  = elderPieces.count { (inv[it.first] ?: 0) >= 1 }
-    val setComplete  = ownedPieces == elderPieces.size
+    // Elder tracker follows whichever style set the player is furthest along (melee, ranged or magic).
+    val setProgress = ElderContent.bestSetProgress(inv)
+    val elderPieces = ElderContent.setFor(setProgress.style)
+        .map { it to GameStrings.itemName(LocalContext.current, it) }
+    val ownedPieces  = setProgress.owned
+    val setComplete  = setProgress.isComplete
 
     // Story arc — Act IV completes when Last Elder drops the Ancient Signet. Placeholder
     // until per-act quest tracking lands.
@@ -1275,13 +1263,13 @@ private fun IsleHomeContent(
             Column(Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text       = "Elder Set Progress",
+                        text       = stringResource(R.string.elder_set_progress_style, stringResource(elderStyleLabelRes(setProgress.style))),
                         style      = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         modifier   = Modifier.weight(1f),
                     )
                     Text(
-                        text  = "$ownedPieces / ${elderPieces.size}",
+                        text  = "$ownedPieces / ${setProgress.size}",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold,
@@ -1289,7 +1277,7 @@ private fun IsleHomeContent(
                 }
                 Spacer(Modifier.height(8.dp))
                 androidx.compose.material3.LinearProgressIndicator(
-                    progress = { ownedPieces / elderPieces.size.toFloat() },
+                    progress = { ownedPieces / setProgress.size.toFloat() },
                     modifier = Modifier.fillMaxWidth().height(6.dp),
                 )
                 Spacer(Modifier.height(12.dp))
@@ -1512,4 +1500,11 @@ private fun TownGridCard(
             )
         }
     }
+}
+
+/** Label string for an Elder set style, shared by the Elder progress displays. */
+internal fun elderStyleLabelRes(style: String): Int = when (style) {
+    ElderContent.STYLE_RANGED -> R.string.label_ranged_style
+    ElderContent.STYLE_MAGIC  -> R.string.label_magic_style
+    else                      -> R.string.label_melee
 }
