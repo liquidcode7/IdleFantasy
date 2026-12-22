@@ -61,21 +61,24 @@ class SvgChartTest {
     }
 
     @Test
-    fun `points map inside the plot area`() {
+    fun `points, lines and rects stay inside the canvas`() {
         val root = parse(chart())
-        val numbers = mutableListOf<Double>()
-        root.all("circle").forEach { numbers += listOf(it.getAttribute("cx").toDouble(), it.getAttribute("cy").toDouble()) }
+        val xs = mutableListOf<Double>()
+        val ys = mutableListOf<Double>()
+        root.all("circle").forEach { xs += it.getAttribute("cx").toDouble(); ys += it.getAttribute("cy").toDouble() }
         root.all("path").filter { it.getAttribute("class") == "data-line" }.forEach { p ->
-            numbers += Regex("-?\\d+(\\.\\d+)?").findAll(p.getAttribute("d")).map { it.value.toDouble() }
+            val points = Regex("[ML](-?[\\d.]+),(-?[\\d.]+)").findAll(p.getAttribute("d")).toList()
+            assertTrue("no points parsed from ${p.getAttribute("d")}", points.size > 1)
+            points.forEach { m -> xs += m.groupValues[1].toDouble(); ys += m.groupValues[2].toDouble() }
         }
         root.all("rect").forEach { r ->
             val x = r.getAttribute("x").toDouble(); val y = r.getAttribute("y").toDouble()
-            numbers += listOf(x, y, x + r.getAttribute("width").toDouble(), y + r.getAttribute("height").toDouble())
+            xs += listOf(x, x + r.getAttribute("width").toDouble())
+            ys += listOf(y, y + r.getAttribute("height").toDouble())
         }
-        assertTrue(numbers.isNotEmpty())
-        assertTrue("coordinate outside canvas: ${numbers.filter { it < 0 || it > width.coerceAtLeast(height) }}",
-            numbers.all { it in 0.0..width.toDouble() })
-        root.all("circle").forEach { assertTrue(it.getAttribute("cy").toDouble() in 0.0..height.toDouble()) }
+        assertTrue(xs.isNotEmpty() && ys.isNotEmpty())
+        assertTrue("x outside canvas: ${xs.filter { it !in 0.0..width.toDouble() }}", xs.all { it in 0.0..width.toDouble() })
+        assertTrue("y outside canvas: ${ys.filter { it !in 0.0..height.toDouble() }}", ys.all { it in 0.0..height.toDouble() })
     }
 
     @Test
