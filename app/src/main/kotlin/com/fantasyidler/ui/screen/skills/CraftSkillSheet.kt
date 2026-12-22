@@ -57,6 +57,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
+import com.fantasyidler.data.json.HerbloreCatalyst
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
@@ -184,7 +185,7 @@ internal fun CraftSkillSheet(
             hasActiveSession  = hasActiveSession,
             sessionDurationMs = sessionDurationMs,
             context           = context,
-            onSetAsh          = if (selected.skillName == Skills.HERBLORE) craftingViewModel::setHerbloreAsh else null,
+            onSetAsh          = if (selected.skillName == Skills.HERBLORE && HerbloreCatalyst.applies(selected.effects)) craftingViewModel::setHerbloreAsh else null,
             onCraft           = { qty ->
                 craftingViewModel.craft(selected, qty, if (selected.skillName == Skills.HERBLORE) craftState.herbloreAshKey else null)
             },

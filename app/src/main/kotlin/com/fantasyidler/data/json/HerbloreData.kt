@@ -13,3 +13,15 @@ data class HerbloreRecipe(
     @SerialName("time_per_item")  val timePerItem:    Int = 120,
     val effects:                   Map<String, Int>,
 )
+
+/**
+ * Ash catalysts turn a potion into its `enhanced_` form. Recipes with no effects (Elder Blade
+ * Oil) have no enhanced form, so ash is not offered for them and is ignored if passed.
+ */
+object HerbloreCatalyst {
+    fun applies(effects: Map<String, Int>): Boolean = effects.isNotEmpty()
+
+    /** Output item key for [recipeKey] crafted with [catalystKey] (null when no ash is used). */
+    fun outputKey(recipeKey: String, effects: Map<String, Int>, catalystKey: String?): String =
+        if (catalystKey != null && applies(effects)) "enhanced_$recipeKey" else recipeKey
+}

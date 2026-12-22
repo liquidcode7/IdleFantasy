@@ -1,6 +1,7 @@
 package com.fantasyidler.repository
 
 import com.fantasyidler.data.json.CookingRecipe
+import com.fantasyidler.data.json.HerbloreCatalyst
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.QueuedAction
@@ -253,8 +254,8 @@ class WorkerQueuedSessionStarter @Inject constructor(
             Skills.HERBLORE -> {
                 val r           = gameData.herbloreRecipes[action.activityKey] ?: return
                 val qty         = action.qty.takeIf { it > 0 } ?: return
-                val catalystKey = action.catalystKey
-                val outputKey   = if (catalystKey != null) "enhanced_${action.activityKey}" else action.activityKey
+                val catalystKey = action.catalystKey?.takeIf { HerbloreCatalyst.applies(r.effects) }
+                val outputKey   = HerbloreCatalyst.outputKey(action.activityKey, r.effects, catalystKey)
                 if (catalystKey != null) playerRepo.consumeItemsUnlocked(mapOf(catalystKey to qty))
                 val frames = buildCraftFrames(xpMap[Skills.HERBLORE] ?: 0L, qty, r.xpPerItem, r.outputQuantity, outputKey)
                 // Record the just-consumed catalyst so dismiss can refund it (issue #2013).

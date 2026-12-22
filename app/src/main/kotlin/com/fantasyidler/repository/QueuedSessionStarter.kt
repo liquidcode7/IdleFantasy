@@ -9,6 +9,7 @@ import com.fantasyidler.util.withAppLocale
 import android.content.Context
 import com.fantasyidler.R
 import com.fantasyidler.data.json.CookingRecipe
+import com.fantasyidler.data.json.HerbloreCatalyst
 import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EnemyData
 import com.fantasyidler.data.json.SpellData
@@ -864,7 +865,7 @@ class QueuedSessionStarter @Inject constructor(
                 val r   = gameData.herbloreRecipes[action.activityKey] ?: return
                 val qty = action.qty.takeIf { it > 0 } ?: return
                 val catalystKey = action.catalystKey
-                val outputKey   = if (catalystKey != null) "enhanced_${action.activityKey}" else action.activityKey
+                val outputKey   = HerbloreCatalyst.outputKey(action.activityKey, r.effects, catalystKey)
                 // Ash is already consumed at enqueue time (CraftingViewModel);
                 // action.catalystQty carries that amount through for the refund-on-abandon path.
                 val ashCost   = action.catalystQty

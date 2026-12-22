@@ -22,6 +22,7 @@ import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.GuildRepository
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.QuestRepository
+import com.fantasyidler.data.json.HerbloreCatalyst
 import com.fantasyidler.data.json.SeasonalBountyTaskData
 import com.fantasyidler.repository.SeasonalEventRepository
 import com.fantasyidler.repository.SessionRepository
@@ -347,8 +348,10 @@ class CraftingViewModel @Inject constructor(
     }
 
     /** Starts or enqueues [qty] crafts of [recipe]. */
-    fun craft(recipe: CraftableRecipe, qty: Int, ashKey: String? = null) {
+    fun craft(recipe: CraftableRecipe, qty: Int, requestedAshKey: String? = null) {
         val state = uiState.value
+        // Ash only applies to herblore recipes that have an enhanced form.
+        val ashKey = requestedAshKey?.takeIf { recipe.skillName == Skills.HERBLORE && HerbloreCatalyst.applies(recipe.effects) }
         if (recipe.key in state.hiddenRecipeKeys) return
 
         viewModelScope.launch {
@@ -423,8 +426,7 @@ class CraftingViewModel @Inject constructor(
             val totalXpGain = (qty * recipe.xpPerItem * efficiency * (1.0 + petPct / 100.0)).toInt()
             val xpAfter     = startXp + totalXpGain
             val levelAfter  = XpTable.levelForXp(xpAfter)
-            val outputKey = if (ashKey != null && recipe.skillName == Skills.HERBLORE)
-                "enhanced_${recipe.outputKey}" else recipe.outputKey
+            val outputKey = HerbloreCatalyst.outputKey(recipe.outputKey, recipe.effects, ashKey)
             // Cooking's pet (baby_kraken) is raid-only; every other craft skill rolls its pet
             // once per minute the craft runs at 1/1000, matching queued crafts.
             val petDropKey = if (recipe.skillName == Skills.COOKING) null
